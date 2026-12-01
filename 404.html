@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>404 · 页面不存在</title>
+<style>
+    :root {
+        --bg: #06070d;
+        --text: #e8ecf1;
+        --muted: #8b93a1;
+        --accent: #00f0ff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        padding: 24px;
+    }
+    main { text-align: center; max-width: 480px; }
+    .code {
+        font-size: clamp(72px, 18vw, 120px);
+        font-weight: 700;
+        line-height: 1;
+        background: linear-gradient(90deg, #00f0ff, #9d6bff, #ff4d8d);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    h1 { font-size: 20px; font-weight: 600; margin: 20px 0 10px; }
+    p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .links { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .links a {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 240, 255, .35);
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 14px;
+        transition: background .2s, border-color .2s;
+    }
+    .links a:hover { background: rgba(0, 240, 255, .08); border-color: var(--accent); }
+    .links a.primary { background: var(--accent); color: #06070d; border-color: var(--accent); }
+    .links a.primary:hover { opacity: .85; }
+</style>
+</head>
+<body>
+<script>
+/* 目录迁移兼容：旧地址自动跳转到新地址（GitHub Pages 无服务端重定向） */
+(function () {
+    var path = location.pathname;
+    var lower = path.toLowerCase();
+
+    function go(target) {
+        location.replace(target + location.search + location.hash);
+    }
+
+    // 旧的无扩展名路径（如 /content/cetscore）补上 .html
+    function withExt(rest) {
+        if (rest && rest.slice(-1) !== '/' && rest.indexOf('.') === -1) {
+            return rest + '.html';
+        }
+        return rest;
+    }
+
+    // 原 content/：根目录是导航页，其余是工具页
+    if (lower === '/content' || lower === '/content/index.html') return go('/nav/');
+    if (lower.indexOf('/content/') === 0) {
+        return go('/apps/tools/' + withExt(path.slice('/content/'.length)));
+    }
+
+    var DIRS = [
+        ['/pdf_tools', '/apps/pdf-tools/'],
+        ['/beer', '/apps/beer/'],
+        ['/countdown', '/apps/countdown/'],
+        ['/mdide', '/apps/mdide/'],
+        ['/linux', '/apps/linux/'],
+        ['/mirror', '/apps/mirror/'],
+        ['/lmz', '/private/lmz/'],
+        ['/login', '/private/login/'],
+        ['/love', '/private/love/'],
+        ['/bgs', '/projects/bgs/'],
+        ['/bsg_web', '/projects/bsg-web/']
+    ];
+
+    for (var i = 0; i < DIRS.length; i++) {
+        var from = DIRS[i][0];
+        var to = DIRS[i][1];
+        if (lower === from) return go(to);
+        if (lower.indexOf(from + '/') === 0) {
+            var rest = path.slice(from.length);
+            if (rest.charAt(0) === '/') rest = rest.slice(1);
+            return go(to + withExt(rest));
+        }
+    }
+})();
+</script>
+<main>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>页面不存在</h1>
+    <p>你访问的地址可能已移动、拼写有误，或者从未存在。<br>可以回到首页或导航页继续浏览。</p>
+    <div class="links">
+        <a class="primary" href="/">返回首页</a>
+        <a href="/nav/">网址导航</a>
+        <a href="/download.html">资料下载</a>
+    </div>
+</main>
+</body>
+</html>

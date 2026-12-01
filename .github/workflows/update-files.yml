@@ -22,13 +22,13 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install cos-python-sdk-v5
+        run: pip install -r scripts/requirements.txt
 
       - name: Generate files.json
         env:
           COS_SECRET_ID: ${{ secrets.COS_SECRET_ID }}
           COS_SECRET_KEY: ${{ secrets.COS_SECRET_KEY }}
-        run: python gen_list.py
+        run: python scripts/gen_list.py
 
       - name: Commit and push (only if changed)
         run: |

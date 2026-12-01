@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" id="themeColorMeta" content="#0a0a0a" />
+<meta name="description" content="免费在线二维码生成器：支持网址、文本、WiFi、批量生成、Logo、渐变、圆点与 A4 打印排版，全部在本地浏览器完成。" />
+<title>QR Studio · 二维码生成器</title>
+
+<link id="favicon" rel="icon" type="image/svg+xml" />
+
+<!-- 本地依赖，不依赖 CDN，可离线使用 -->
+<script src="vendor/qrcode-generator.js"></script>
+
+<!-- ==================== 主题初始化（防白闪） ==================== -->
+<script>
+(function() {
+  const stored = localStorage.getItem('qr-theme') || 'auto';
+  let theme = stored;
+  if (stored === 'auto') {
+    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+  const colors = { light: '#0f172a', dark: '#f5f5f5', hc: '#ffff00' };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="${colors[theme]||'#0f172a'}"/><rect x="6" y="6" width="8" height="8" rx="2" fill="${theme==='hc'?'#000':theme==='dark'?'#0a0a0a':'#fff'}"/><rect x="18" y="6" width="8" height="8" rx="2" fill="${theme==='hc'?'#000':theme==='dark'?'#0a0a0a':'#fff'}"/><rect x="6" y="18" width="8" height="8" rx="2" fill="${theme==='hc'?'#000':theme==='dark'?'#0a0a0a':'#fff'}"/><rect x="18" y="18" width="4" height="4" rx="1" fill="${theme==='hc'?'#000':theme==='dark'?'#0a0a0a':'#fff'}"/><rect x="24" y="18" width="4" height="4" rx="1" fill="${theme==='hc'?'#000':theme==='dark'?'#0a0a0a':'#fff'}"/><rect x="18" y="24" width="10" height="4" rx="1" fill="${theme==='hc'?'#000':theme==='dark'?'#0a0a0a':'#fff'}"/></svg>`;
+  document.getElementById('favicon').href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+})();
+</script>
+
+<style>
+/* ==================== 设计系统 ==================== */
+:root, [data-theme="light"] {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f9fafb;
+  --border: #e5e7eb;
+  --border-light: #f0f1f3;
+  --text: #111827;
+  --text-2: #6b7280;
+  --text-3: #9ca3af;
+  --accent: #0f172a;
+  --accent-hover: #1e293b;
+  --accent-light: #e8ecf1;
+  --danger: #b91c1c;
+  --warn: #b45309;
+  --ok: #15803d;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+  --transition: .2s cubic-bezier(.4,0,.2,1);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", Roboto, Helvetica, Arial, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --surface: #171717;
+  --surface-2: #1f1f1f;
+  --border: #2a2a2a;
+  --border-light: #222;
+  --text: #f5f5f5;
+  --text-2: #a3a3a3;
+  --text-3: #666;
+  --accent: #f5f5f5;
+  --accent-hover: #e5e5e5;
+  --accent-light: #262626;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --ok: #4ade80;
+  --shadow: 0 1px 3px rgba(0,0,0,.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.4);
+}
+[data-theme="hc"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #111111;
+  --border: #ffff00;
+  --border-light: #333300;
+  --text: #ffff00;
+  --text-2: #ffff00;
+  --text-3: #cccc00;
+  --accent: #ffff00;
+  --accent-hover: #ffffff;
+  --accent-light: #222200;
+  --danger: #ff5555;
+  --warn: #ffff00;
+  --ok: #55ff55;
+  --shadow: none;
+  --shadow-md: 0 0 0 2px #ffff00;
+}
+
+/* ==================== Reset ==================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ==================== 顶部栏 ==================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition), border-color var(--transition);
+  position: relative;
+  z-index: 30;
+  height: 48px;
+  flex-shrink: 0;
+}
+.topbar-left {
+  display: flex; align-items: center; gap: 8px;
+}
+.back-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  color: var(--text-2); text-decoration: none;
+  font-size: 16px; line-height: 1;
+  transition: background var(--transition), color var(--transition);
+}
+.back-link:hover { background: var(--accent-light); color: var(--text); }
+.brand-dot {
+  width: 22px; height: 22px;
+  background: var(--accent);
+  border-radius: 5px;
+  position: relative;
+  transition: background var(--transition);
+}
+.brand-dot::after {
+  content: ''; position: absolute; inset: 5px;
+  background: var(--surface); border-radius: 2px; transition: background var(--transition);
+}
+.topbar h1 { font-size: 15px; font-weight: 700; letter-spacing: -.3px; }
+.topbar .ver { font-size: 10px; color: var(--text-3); font-weight: 400; margin-left: 2px; }
+
+/* 主题按钮 */
+.theme-btn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--text); }
+.theme-btn .theme-icon { font-size: 13px; }
+
+/* 主题弹出面板 */
+.theme-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 16px;
+  width: 220px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: all .2s cubic-bezier(.4,0,.2,1);
+  z-index: 100;
+}
+.theme-popover.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.theme-popover::before {
+  content: '';
+  position: absolute;
+  top: -5px; right: 18px;
+  width: 10px; height: 10px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+.theme-opt {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--transition);
+  font-size: 12px;
+  color: var(--text-2);
+}
+.theme-opt:hover { background: var(--accent-light); }
+.theme-opt.active { color: var(--text); font-weight: 600; background: var(--accent-light); }
+.theme-opt .dot-preview {
+  width: 16px; height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid;
+  flex-shrink: 0;
+}
+.theme-opt .check { margin-left: auto; font-size: 11px; opacity: 0; }
+.theme-opt.active .check { opacity: 1; }
+
+/* ==================== 主区域（可拖拽分隔） ==================== */
+.main {
+  display: flex;
+  height: calc(100vh - 48px);
+  height: calc(100dvh - 48px);
+  overflow: hidden;
+}
+
+/* 设置面板 */
+.panel {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: max(env(safe-area-inset-top), 16px) 16px max(env(safe-area-inset-bottom), 16px);
+  overflow-y: auto;
+  height: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition);
+}
+.panel::-webkit-scrollbar { width: 4px; }
+.panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* 拖拽分隔条 */
+.resizer {
+  width: 5px;
+  cursor: col-resize;
+  background: transparent;
+  position: relative;
+  flex-shrink: 0;
+  z-index: 10;
+  transition: background .15s;
+}
+.resizer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 40px;
+  border-radius: 2px;
+  background: var(--border);
+  transition: background .15s, height .15s;
+}
+.resizer:hover::after,
+.resizer.dragging::after {
+  background: var(--accent);
+  height: 60px;
+}
+.resizer:hover,
+.resizer.dragging {
+  background: var(--accent-light);
+}
+
+/* 预览 */
+.preview {
+  flex: 1;
+  padding: 20px 24px;
+  overflow-y: auto;
+  min-width: 200px;
+}
+
+/* ==================== 折叠组 ==================== */
+.group { margin-top: 14px; }
+.group-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition), border-color var(--transition);
+}
+.group-header:hover { background: var(--accent-light); }
+.group-header .gh-label {
+  font-size: 11px; font-weight: 600; color: var(--text-2);
+  text-transform: uppercase; letter-spacing: .8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.group-header .gh-icon { transition: transform var(--transition); font-size: 10px; color: var(--text-3); }
+.group-header.open .gh-icon { transform: rotate(180deg); }
+.group-body { max-height: 0; overflow: hidden; transition: max-height .35s cubic-bezier(.4,0,.2,1); }
+.group-body.open { max-height: 900px; }
+.group-body-inner { padding: 10px 2px 4px; }
+
+/* ==================== 表单 ==================== */
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 12px; font-weight: 500; color: var(--text-2); margin-bottom: 4px; transition: color var(--transition); }
+.field label .hint { color: var(--text-3); font-weight: 400; font-size: 10px; }
+
+select, input[type="text"], input[type="number"], input[type="password"], textarea {
+  width: 100%; padding: 7px 10px;
+  border: 1.5px solid var(--border); border-radius: 6px;
+  font-size: 13px; font-family: var(--font);
+  background: var(--surface); color: var(--text);
+  transition: border var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+}
+select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+input:disabled { opacity: .5; cursor: not-allowed; }
+textarea { resize: vertical; min-height: 60px; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.checkbox {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--text-2); cursor: pointer; margin-bottom: 6px; transition: color var(--transition);
+}
+.checkbox input { accent-color: var(--accent); width: 14px; height: 14px; }
+
+/* 颜色 */
+.color-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.color-pick {
+  display: flex; align-items: center; gap: 5px;
+  padding: 3px 6px 3px 3px;
+  border: 1.5px solid var(--border); border-radius: 6px;
+  background: var(--surface); transition: border-color var(--transition);
+}
+.color-pick input[type="color"] { width: 24px; height: 24px; border: none; border-radius: 3px; cursor: pointer; background: none; flex-shrink: 0; }
+.color-pick input[type="text"] { border: none; padding: 2px 0; font-size: 10px; font-family: monospace; min-width: 0; flex: 1; background: transparent; color: var(--text); }
+.color-pick input[type="text"]:focus { outline: none; }
+
+/* 滑块 */
+.slider-row { display: flex; align-items: center; gap: 8px; }
+.slider-row input[type="range"] { flex: 1; height: 3px; accent-color: var(--accent); }
+.slider-val { font-size: 10px; font-weight: 600; color: var(--text); background: var(--surface-2); padding: 1px 5px; border-radius: 3px; min-width: 26px; text-align: center; }
+
+/* 定位角 */
+.corner-styles { display: flex; gap: 5px; }
+.corner-opt {
+  flex: 1; text-align: center; padding: 6px 2px;
+  border: 1.5px solid var(--border); border-radius: 6px;
+  font-size: 10px; color: var(--text-2); cursor: pointer;
+  transition: all var(--transition); font-family: monospace;
+}
+.corner-opt.active { border-color: var(--accent); background: var(--accent-light); color: var(--text); font-weight: 600; }
+.corner-opt:hover:not(.active) { border-color: var(--text-3); }
+
+/* 文件 */
+.file-btn {
+  display: block; padding: 7px; border: 1.5px dashed var(--border);
+  border-radius: 6px; text-align: center;
+  font-size: 11px; color: var(--text-2); cursor: pointer; transition: all var(--transition);
+}
+.file-btn:hover { border-color: var(--accent); color: var(--accent); }
+.file-btn input { display: none; }
+
+/* ==================== 按钮 ==================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 8px 14px; border: none; border-radius: 6px;
+  font-size: 13px; font-weight: 500; font-family: var(--font);
+  cursor: pointer; transition: all var(--transition); touch-action: manipulation;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--accent); color: var(--bg); width: 100%; padding: 10px; font-size: 14px; margin-top: 14px; }
+.btn-primary:hover { opacity: .85; }
+.btn-outline { background: var(--surface); color: var(--text-2); border: 1px solid var(--border); transition: all var(--transition); }
+.btn-outline:hover { background: var(--surface-2); }
+.btn-sm { padding: 4px 8px; font-size: 11px; }
+
+.actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.actions .btn { flex: 1; min-width: 72px; }
+
+/* 状态提示 */
+.status {
+  min-height: 17px;
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-3);
+  word-break: break-word;
+}
+.status.error { color: var(--danger); }
+.status.warn { color: var(--warn); }
+.status.ok { color: var(--ok); }
+
+/* ==================== 预览 ==================== */
+.preview-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+.preview-bar h2 { font-size: 14px; font-weight: 600; color: var(--text-2); }
+.preview-bar .count { font-size: 11px; color: var(--text-3); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.card {
+  background: var(--surface); border-radius: 10px; padding: 14px;
+  text-align: center; box-shadow: var(--shadow);
+  break-inside: avoid; page-break-inside: avoid;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.card-wrap { display: inline-block; position: relative; }
+.card canvas, .card svg { max-width: 100%; height: auto; display: block; }
+.card canvas { cursor: zoom-in; }
+.card-title { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--text); }
+.card-meta { margin-top: 2px; font-size: 10px; color: var(--text-3); word-break: break-all; }
+.card-acts { margin-top: 8px; }
+
+.a4-page {
+  background: white; margin: 0 auto 20px; box-shadow: var(--shadow-md);
+  position: relative; overflow: hidden;
+  grid-column: 1 / -1;
+}
+.a4-page canvas, .a4-page svg { display: block; margin: 0 auto; }
+.crop-line { position: absolute; background: #ccc; }
+.crop-line-t { top: 0; left: 0; right: 0; height: 1px; }
+.crop-line-b { bottom: 0; left: 0; right: 0; height: 1px; }
+.crop-line-l { left: 0; top: 0; bottom: 0; width: 1px; }
+.crop-line-r { right: 0; top: 0; bottom: 0; width: 1px; }
+
+.empty { text-align: center; padding: 80px 20px; color: var(--text-3); }
+.empty-icon { font-size: 40px; margin-bottom: 8px; }
+
+/* ==================== 大图查看 ==================== */
+.lightbox {
+  display: none;
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,.74);
+  align-items: center; justify-content: center;
+  padding: 20px;
+  cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox canvas {
+  width: auto; height: auto;
+  max-width: 86vmin; max-height: 86vmin;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 48px rgba(0,0,0,.5);
+  image-rendering: pixelated;
+}
+
+/* ==================== 移动端 ==================== */
+.panel-toggle {
+  display: none; position: fixed;
+  bottom: max(env(safe-area-inset-bottom), 16px); right: 16px;
+  z-index: 100; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--accent); color: var(--bg); font-size: 20px;
+  border: none; box-shadow: 0 4px 16px rgba(0,0,0,.2);
+  cursor: pointer; align-items: center; justify-content: center;
+  transition: background var(--transition), color var(--transition);
+}
+.panel-mask {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.4); z-index: 49; backdrop-filter: blur(2px);
+}
+
+/* ==================== 打印 ==================== */
+@media print {
+  body { background: white; height: auto; overflow: visible; }
+  .topbar, .panel, .resizer, .panel-toggle, .panel-mask, .preview-bar, .card-acts, .lightbox, .no-print { display: none !important; }
+  .main { display: block; height: auto; }
+  .preview { padding: 0; overflow: visible; }
+  .a4-page { box-shadow: none; margin: 0; page-break-after: always; break-after: always; }
+  .cards { display: block; }
+  .card { box-shadow: none; border: 1px solid #ddd; margin-bottom: 10px; page-break-inside: avoid; break-inside: avoid; }
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 900px) {
+  .main { display: block; height: calc(100vh - 48px); height: calc(100dvh - 48px); overflow: hidden; }
+  .resizer { display: none; }
+  .panel {
+    position: fixed; top: 48px; left: 0;
+    width: 86%; max-width: 340px; height: calc(100vh - 48px); height: calc(100dvh - 48px);
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform .3s cubic-bezier(.4,0,.2,1);
+    border-right: none; box-shadow: 4px 0 24px rgba(0,0,0,.15);
+  }
+  .panel.open { transform: translateX(0); }
+  .panel-mask.open { display: block; }
+  .panel-toggle { display: flex; }
+  .preview { padding: 14px 12px 80px; overflow-y: auto; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .theme-popover { right: 12px; }
+}
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .preview-bar h2 { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== 顶部栏 ===== -->
+<div class="topbar">
+  <div class="topbar-left">
+    <a class="back-link" href="../../nav/" title="返回网址导航" aria-label="返回网址导航">←</a>
+    <div class="brand-dot"></div>
+    <h1>QR Studio <span class="ver">2.0</span></h1>
+  </div>
+  <button class="theme-btn" id="themeBtn" onclick="toggleThemePopover()" aria-haspopup="true" aria-expanded="false">
+    <span class="theme-icon" id="themeBtnIcon">🌓</span>
+    <span id="themeBtnLabel">自动</span>
+    <span style="font-size:9px;opacity:.5;">▼</span>
+  </button>
+
+  <!-- 主题弹出面板 -->
+  <div class="theme-popover" id="themePopover">
+    <div class="theme-opt active" data-theme="auto" onclick="applyTheme('auto', this)">
+      <span class="dot-preview" style="background:linear-gradient(135deg,#0f172a 50%,#f5f5f5 50%);border-color:#999;"></span>
+      跟随系统
+      <span class="check">✓</span>
+    </div>
+    <div class="theme-opt" data-theme="light" onclick="applyTheme('light', this)">
+      <span class="dot-preview" style="background:#fff;border-color:#d0d0d0;"></span>
+      白天
+      <span class="check">✓</span>
+    </div>
+    <div class="theme-opt" data-theme="dark" onclick="applyTheme('dark', this)">
+      <span class="dot-preview" style="background:#1a1a2e;border-color:#555;"></span>
+      黑夜
+      <span class="check">✓</span>
+    </div>
+    <div class="theme-opt" data-theme="hc" onclick="applyTheme('hc', this)">
+      <span class="dot-preview" style="background:#000;border-color:#ff0;"></span>
+      高对比度
+      <span class="check">✓</span>
+    </div>
+  </div>
+</div>
+
+<!-- 遮罩（移动端） -->
+<div class="panel-mask" id="mask" onclick="togglePanel()"></div>
+
+<!-- ===== 主区域 ===== -->
+<div class="main">
+
+  <!-- 设置面板 -->
+  <div class="panel" id="panel">
+    <!-- 基础设置 -->
+    <div class="group">
+      <div class="group-header open" onclick="toggleGroup(this)">
+        <span class="gh-label">⚙️ 基础设置</span>
+        <span class="gh-icon">▼</span>
+      </div>
+      <div class="group-body open open-default">
+        <div class="group-body-inner">
+          <div class="field">
+            <label>模式</label>
+            <select id="mode" onchange="onModeChange()">
+              <option value="single">单条</option>
+              <option value="batch">批量</option>
+            </select>
+          </div>
+          <div class="field" id="typeField">
+            <label>类型</label>
+            <select id="type" onchange="switchType()">
+              <option value="url">🌐 网址</option>
+              <option value="text">📝 文本</option>
+              <option value="wifi">📶 WiFi</option>
+            </select>
+          </div>
+          <div id="singleInputs">
+            <div id="textBox" style="display:none" class="field"><textarea id="text" rows="2" placeholder="输入文本…">Hello</textarea></div>
+            <div id="urlBox" class="field"><input id="url" type="text" inputmode="url" autocomplete="url" value="https://example.com" /></div>
+            <div id="wifiBox" style="display:none">
+              <div class="row">
+                <div class="field"><input id="ssid" type="text" placeholder="WiFi 名称（SSID）" value="MyWiFi" /></div>
+                <div class="field"><input id="pwd" type="password" placeholder="密码" value="12345678" autocomplete="off" /></div>
+              </div>
+              <select id="enc" onchange="updateWifiFields()">
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">无密码</option>
+              </select>
+            </div>
+          </div>
+          <div id="batchInputs" style="display:none" class="field">
+            <textarea id="batchText" rows="5"></textarea>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label>尺寸 <span class="hint">(px)</span></label>
+              <input id="size" type="number" value="320" min="128" max="1024" step="32" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label title="容错级别越高，二维码越密，但被遮挡或磨损时更易识别">容错</label>
+              <select id="level">
+                <option value="L">L · 7%</option>
+                <option value="M">M · 15%</option>
+                <option value="Q">Q · 25%</option>
+                <option value="H" selected>H · 30%</option>
+              </select>
+            </div>
+          </div>
+          <label class="checkbox"><input type="checkbox" id="showTitle" checked onchange="toggleTitleField()"> 显示标题</label>
+          <div class="field" id="titleField"><input id="titleText" type="text" value="扫码访问" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 样式 -->
+    <div class="group">
+      <div class="group-header open" onclick="toggleGroup(this)">
+        <span class="gh-label">🎨 样式</span>
+        <span class="gh-icon">▼</span>
+      </div>
+      <div class="group-body open open-default">
+        <div class="group-body-inner">
+          <div class="field">
+            <label>圆角 <span class="hint" id="dotRadiusVal">0%</span></label>
+            <div class="slider-row">
+              <input id="dotRadius" type="range" min="0" max="50" value="0" oninput="document.getElementById('dotRadiusVal').textContent=this.value+'%'" />
+            </div>
+          </div>
+          <div class="field">
+            <label>前景 / 背景</label>
+            <div class="color-row">
+              <div class="color-pick"><input type="color" id="fgColor" value="#000000" /><input type="text" id="fgText" value="#000000" /></div>
+              <div class="color-pick"><input type="color" id="bgColor" value="#ffffff" /><input type="text" id="bgText" value="#ffffff" /></div>
+            </div>
+          </div>
+          <label class="checkbox"><input type="checkbox" id="useGrad" onchange="toggleGrad()"> 渐变前景</label>
+          <div id="gradBox" style="display:none">
+            <div class="color-row">
+              <div class="color-pick"><input type="color" id="g1" value="#0f172a" /><input type="text" id="g1Text" value="#0f172a" /></div>
+              <div class="color-pick"><input type="color" id="g2" value="#38bdf8" /><input type="text" id="g2Text" value="#38bdf8" /></div>
+            </div>
+            <div class="row" style="margin-top:6px">
+              <select id="gType"><option value="linear">线性</option><option value="radial">径向</option></select>
+              <input id="gAngle" type="number" min="0" max="360" step="15" value="135" placeholder="角度" title="线性渐变角度" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 高级 -->
+    <div class="group">
+      <div class="group-header" onclick="toggleGroup(this)">
+        <span class="gh-label">🔧 定位角 & 艺术</span>
+        <span class="gh-icon">▼</span>
+      </div>
+      <div class="group-body">
+        <div class="group-body-inner">
+          <div class="field">
+            <label>定位角样式</label>
+            <div class="corner-styles">
+              <div class="corner-opt active" data-style="square" onclick="selectCorner(this)">▢ 方</div>
+              <div class="corner-opt" data-style="round" onclick="selectCorner(this)">▢ 圆</div>
+              <div class="corner-opt" data-style="dot" onclick="selectCorner(this)">◉ 点</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>中心挖空 <span class="hint">(艺术二维码)</span></label>
+            <div class="slider-row">
+              <input id="centerHole" type="range" min="0" max="30" value="0" oninput="document.getElementById('holeVal').textContent=this.value+'%'" />
+              <span class="slider-val" id="holeVal">0%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Logo</label>
+            <label class="file-btn">
+              📁 选择图片
+              <input type="file" accept="image/*" onchange="onLogo(this)" />
+            </label>
+            <div id="logoName" style="font-size:10px;color:var(--text-3);margin-top:2px;"></div>
+            <button class="btn btn-outline btn-sm" id="logoClear" type="button" style="display:none;margin-top:6px;" onclick="clearLogo()">✕ 移除 Logo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A4 -->
+    <div class="group">
+      <div class="group-header" onclick="toggleGroup(this)">
+        <span class="gh-label">🖨️ 印刷排版</span>
+        <span class="gh-icon">▼</span>
+      </div>
+      <div class="group-body">
+        <div class="group-body-inner">
+          <div class="row">
+            <div class="field">
+              <label>纸张</label>
+              <select id="paperSize">
+                <option value="a4">A4</option>
+                <option value="a5">A5</option>
+                <option value="4x6">4×6"</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>每页个数</label>
+              <select id="perPage">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="4" selected>4</option>
+                <option value="6">6</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+              </select>
+            </div>
+          </div>
+          <label class="checkbox"><input type="checkbox" id="showCrop"> 显示裁剪线</label>
+          <div class="actions">
+            <button class="btn btn-outline btn-sm" onclick="layoutA4()">📐 排版预览</button>
+            <button class="btn btn-outline btn-sm" onclick="showCardView()">↩ 卡片视图</button>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ 打印</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="generate()">🚀 生成二维码</button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- 拖拽分隔条 -->
+  <div class="resizer" id="resizer"></div>
+
+  <!-- 预览 -->
+  <div class="preview" id="preview">
+    <div class="preview-bar no-print">
+      <h2 id="prevTitle">预览</h2>
+      <span class="count" id="prevCount"></span>
+    </div>
+    <div id="cards" class="cards">
+      <div class="empty"><div class="empty-icon">🔲</div><div style="font-size:13px;">点击「生成二维码」开始</div></div>
+    </div>
+  </div>
+</div>
+
+<button class="panel-toggle" onclick="togglePanel()" aria-label="打开设置面板">☰</button>
+
+<!-- 大图查看 -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="二维码大图">
+  <canvas id="lightboxCanvas"></canvas>
+</div>
+
+<script>
+'use strict';
+
+/* ==================== 二维码库初始化 ==================== */
+// qrcode-generator 默认按 Latin-1 编码；中文/WiFi 名称需要 UTF-8
+qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+
+const $ = id => document.getElementById(id);
+const state = {
+  logoImg: null,
+  cornerStyle: 'square',
+  cards: []   // { content, title, canvas }
+};
+
+const TYPE_TITLES = { url: '扫码访问', text: '扫码查看', wifi: '扫码连WiFi' };
+
+/* ==================== 主题 ==================== */
+const themeLabels = { auto: '自动', light: '白天', dark: '黑夜', hc: '高对比' };
+const themeIcons = { auto: '🌓', light: '☀️', dark: '🌙', hc: '🔴' };
+const themeMetaColors = { light: '#f4f5f7', dark: '#0a0a0a', hc: '#000000' };
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+function resolveTheme(mode) {
+  return mode === 'auto' ? (mq.matches ? 'dark' : 'light') : mode;
+}
+
+function updateFavicon(theme) {
+  const fgMap = { light: '#0f172a', dark: '#f5f5f5', hc: '#ffff00' };
+  const bgMap = { light: '#f5f5f5', dark: '#0a0a0a', hc: '#000000' };
+  const fg = fgMap[theme] || fgMap.light;
+  const bg = bgMap[theme] || bgMap.light;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="${fg}"/><rect x="5" y="5" width="9" height="9" rx="2" fill="${bg}"/><rect x="18" y="5" width="9" height="9" rx="2" fill="${bg}"/><rect x="5" y="18" width="9" height="9" rx="2" fill="${bg}"/><circle cx="22.5" cy="22.5" r="4" fill="${bg}"/><rect x="18" y="18" width="4" height="4" rx="1" fill="${bg}"/></svg>`;
+  $('favicon').href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function syncThemeChrome(mode, resolved) {
+  $('themeBtnLabel').textContent = themeLabels[mode] || '自动';
+  $('themeBtnIcon').textContent = themeIcons[mode] || '🌓';
+  $('themeColorMeta').content = themeMetaColors[resolved] || '#0a0a0a';
+  document.querySelectorAll('.theme-opt').forEach(o => {
+    o.classList.toggle('active', o.dataset.theme === mode);
+    o.setAttribute('aria-selected', o.dataset.theme === mode ? 'true' : 'false');
+  });
+  updateFavicon(resolved);
+}
+
+function toggleThemePopover() {
+  const pop = $('themePopover');
+  pop.classList.toggle('open');
+  $('themeBtn').setAttribute('aria-expanded', pop.classList.contains('open') ? 'true' : 'false');
+}
+
+function closeThemePopover(e) {
+  const pop = $('themePopover');
+  const btn = $('themeBtn');
+  if (!pop.contains(e.target) && !btn.contains(e.target)) {
+    pop.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function applyTheme(mode, el) {
+  if (el) {
+    document.querySelectorAll('.theme-opt').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+  }
+  const resolved = resolveTheme(mode);
+  document.documentElement.setAttribute('data-theme', resolved);
+  localStorage.setItem('qr-theme', mode);
+  syncThemeChrome(mode, resolved);
+  $('themePopover').classList.remove('open');
+  $('themeBtn').setAttribute('aria-expanded', 'false');
+}
+
+document.addEventListener('click', closeThemePopover);
+
+mq.addEventListener('change', () => {
+  const stored = localStorage.getItem('qr-theme') || 'auto';
+  if (stored === 'auto') {
+    const resolved = resolveTheme('auto');
+    document.documentElement.setAttribute('data-theme', resolved);
+    syncThemeChrome('auto', resolved);
+  }
+});
+
+/* ==================== 拖拽分隔条 ==================== */
+(function initResizer() {
+  const resizer = $('resizer');
+  const panel = $('panel');
+  let startX = 0, startW = 0;
+
+  const savedW = +localStorage.getItem('qr-panel-width');
+  const desktop = window.innerWidth > 900;
+  panel.style.width = (savedW && desktop) ? Math.max(220, Math.min(savedW, window.innerWidth * 0.7)) + 'px' : '320px';
+
+  function begin(x) {
+    startX = x;
+    startW = panel.offsetWidth;
+    resizer.classList.add('dragging');
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  }
+  function move(x) {
+    const newW = Math.max(220, Math.min(startW + x - startX, window.innerWidth * 0.7));
+    panel.style.width = newW + 'px';
+  }
+  function end() {
+    resizer.classList.remove('dragging');
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+    localStorage.setItem('qr-panel-width', panel.offsetWidth);
+  }
+
+  resizer.addEventListener('mousedown', e => {
+    e.preventDefault();
+    begin(e.clientX);
+    const onMove = ev => move(ev.clientX);
+    const onUp = () => {
+      end();
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+    };
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+  });
+
+  resizer.addEventListener('touchstart', e => {
+    begin(e.touches[0].clientX);
+    const onMove = ev => move(ev.touches[0].clientX);
+    const onEnd = () => {
+      end();
+      document.removeEventListener('touchmove', onMove);
+      document.removeEventListener('touchend', onEnd);
+    };
+    document.addEventListener('touchmove', onMove, { passive: true });
+    document.addEventListener('touchend', onEnd);
+  }, { passive: true });
+})();
+
+/* ==================== 面板交互 ==================== */
+function toggleGroup(el) {
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+
+function togglePanel() {
+  $('panel').classList.toggle('open');
+  $('mask').classList.toggle('open');
+}
+
+function toggleGrad() {
+  $('gradBox').style.display = $('useGrad').checked ? 'block' : 'none';
+}
+
+function toggleTitleField() {
+  $('titleField').style.display = $('showTitle').checked ? 'block' : 'none';
+}
+
+function selectCorner(el) {
+  document.querySelectorAll('.corner-opt').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  state.cornerStyle = el.dataset.style;
+  scheduleRegen();
+}
+
+function onModeChange() {
+  const batch = $('mode').value === 'batch';
+  $('singleInputs').style.display = batch ? 'none' : 'block';
+  $('batchInputs').style.display = batch ? 'block' : 'none';
+  updateBatchPlaceholder();
+}
+
+function switchType() {
+  const t = $('type').value;
+  $('textBox').style.display = t === 'text' ? 'block' : 'none';
+  $('urlBox').style.display = t === 'url' ? 'block' : 'none';
+  $('wifiBox').style.display = t === 'wifi' ? 'block' : 'none';
+  $('titleText').value = TYPE_TITLES[t] || '扫码';
+  updateWifiFields();
+  updateBatchPlaceholder();
+}
+
+function updateWifiFields() {
+  const noPass = $('enc').value === 'nopass';
+  $('pwd').disabled = noPass;
+  $('pwd').placeholder = noPass ? '无需密码' : '密码';
+}
+
+function updateBatchPlaceholder() {
+  const wifi = $('type').value === 'wifi';
+  $('batchText').placeholder = wifi
+    ? '每行一个：SSID,密码,加密(WPA/WEP/nopass)\n例：Coffee,12345678,WPA\n可用「标题|SSID,密码,加密」指定标题'
+    : '每行一个内容，可用「标题|内容」指定标题\n例：官网|https://example.com\n例：第二张|任意文本';
+}
+
+function onLogo(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  if (!/^image\//.test(f.type)) {
+    input.value = '';
+    setStatus('请选择图片文件', 'error');
+    return;
+  }
+  if (f.size > 3 * 1024 * 1024) {
+    input.value = '';
+    setStatus('图片过大，请选择 3MB 以内的图片', 'error');
+    return;
+  }
+  $('logoName').textContent = f.name;
+  $('logoClear').style.display = 'inline-flex';
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      state.logoImg = img;
+      if (state.cards.length) generate(true);
+    };
+    img.onerror = () => {
+      state.logoImg = null;
+      setStatus('图片读取失败，请换一张试试', 'error');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(f);
+}
+
+function clearLogo() {
+  state.logoImg = null;
+  const input = document.querySelector('input[type="file"]');
+  if (input) input.value = '';
+  $('logoName').textContent = '';
+  $('logoClear').style.display = 'none';
+  scheduleRegen();
+}
+
+/* ==================== 内容收集 ==================== */
+function escWifi(s) {
+  return String(s).replace(/([\\;,":])/g, '\\$1');
+}
+
+function buildWifi(ssid, pwd, enc) {
+  const t = (enc || 'WPA').toLowerCase() === 'nopass' ? 'nopass' : (enc || 'WPA').toUpperCase();
+  const p = t === 'nopass' ? '' : pwd;
+  return `WIFI:T:${t};S:${escWifi(ssid)};P:${escWifi(p)};;`;
+}
+
+function collectItems() {
+  const mode = $('mode').value;
+  const type = $('type').value;
+  const showTitle = $('showTitle').checked;
+  const baseTitle = $('titleText').value.trim();
+  const defaultTitle = baseTitle || TYPE_TITLES[type] || '扫码';
+
+  if (mode === 'single') {
+    let content;
+    if (type === 'wifi') {
+      const ssid = $('ssid').value.trim();
+      if (!ssid) return { error: '请输入 WiFi 名称（SSID）' };
+      content = buildWifi(ssid, $('pwd').value, $('enc').value);
+    } else {
+      content = $(type === 'url' ? 'url' : 'text').value.trim();
+    }
+    if (!content) return { error: '请输入要生成的内容' };
+    return { items: [{ content, title: showTitle ? defaultTitle : '' }] };
+  }
+
+  const lines = $('batchText').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  if (!lines.length) return { error: '请输入批量内容，每行一条' };
+  if (lines.length > 100) return { error: '单次最多生成 100 条，请分批处理' };
+
+  const items = [];
+  lines.forEach((line, i) => {
+    let title = '';
+    let body = line;
+    const sep = line.indexOf('|');
+    if (sep > -1) {
+      title = line.slice(0, sep).trim();
+      body = line.slice(sep + 1).trim();
+    }
+    if (!body) return;
+
+    let content = body;
+    if (type === 'wifi') {
+      const p = body.split(',').map(s => s.trim());
+      if (!p[0]) return;
+      content = buildWifi(p[0], p[1] || '', p[2] || 'WPA');
+    }
+    items.push({
+      content,
+      title: showTitle ? (title || `${defaultTitle} ${i + 1}`) : ''
+    });
+  });
+
+  if (!items.length) return { error: '批量内容中没有有效条目' };
+  return { items };
+}
+
+/* ==================== 样式参数 ==================== */
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+function readStyle() {
+  const rawSize = +$('size').value || 320;
+  const size = clamp(Math.round(rawSize), 128, 1024);
+  if (+$('size').value !== size) $('size').value = size;
+  const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+  return {
+    size,
+    level: $('level').value,
+    dotRadius: +$('dotRadius').value,
+    hole: +$('centerHole').value,
+    bg: $('bgColor').value,
+    gradient: $('useGrad').checked,
+    fg: $('fgColor').value,
+    c1: $('g1').value,
+    c2: $('g2').value,
+    gType: $('gType').value,
+    angle: +$('gAngle').value || 135,
+    corner: state.cornerStyle,
+    // 大尺寸时不再放大，避免批量生成占用过多内存
+    scale: size >= 512 ? 1 : dpr
+  };
+}
+
+/* ==================== 绘制 ==================== */
+const QUIET_ZONE = 4;   // 标准要求至少 4 个模块的静区
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  if (r <= 0) { ctx.rect(x, y, w, h); return; }
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function makeGradient(ctx, px, s) {
+  const half = px / 2;
+  if (s.gType === 'radial') {
+    const g = ctx.createRadialGradient(half, half, px * 0.04, half, half, px * 0.72);
+    g.addColorStop(0, s.c1);
+    g.addColorStop(1, s.c2);
+    return g;
+  }
+  const a = (s.angle || 135) * Math.PI / 180;
+  const dx = Math.cos(a) * half;
+  const dy = Math.sin(a) * half;
+  const g = ctx.createLinearGradient(half - dx, half - dy, half + dx, half + dy);
+  g.addColorStop(0, s.c1);
+  g.addColorStop(1, s.c2);
+  return g;
+}
+
+function isFinderModule(row, col, modules) {
+  return (row < 7 && col < 7) ||
+         (row < 7 && col >= modules - 7) ||
+         (row >= modules - 7 && col < 7);
+}
+
+function drawFinder(ctx, x, y, cell, style, dark, bg) {
+  const size = cell * 7;
+  ctx.fillStyle = dark;
+  if (style === 'dot') {
+    const cx = x + size / 2, cy = y + size / 2;
+    ctx.beginPath(); ctx.arc(cx, cy, cell * 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(cx, cy, cell * 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = dark;
+    ctx.beginPath(); ctx.arc(cx, cy, cell * 1.5, 0, Math.PI * 2); ctx.fill();
+    return;
+  }
+  const radius = style === 'round' ? cell * 2 : 0;
+  ctx.beginPath(); roundRectPath(ctx, x, y, size, size, radius); ctx.fill();
+  ctx.fillStyle = bg;
+  ctx.beginPath(); roundRectPath(ctx, x + cell, y + cell, cell * 5, cell * 5, Math.max(0, radius - cell)); ctx.fill();
+  ctx.fillStyle = dark;
+  ctx.beginPath(); roundRectPath(ctx, x + cell * 2, y + cell * 2, cell * 3, cell * 3, Math.max(0, radius - cell * 1.4)); ctx.fill();
+}
+
+function drawQR(qr, s) {
+  const modules = qr.getModuleCount();
+  const total = modules + QUIET_ZONE * 2;
+  const px = Math.round(s.size * s.scale);
+  const cell = px / total;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = px;
+  canvas.height = px;
+
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = s.bg;
+  ctx.fillRect(0, 0, px, px);
+
+  const dark = s.gradient ? makeGradient(ctx, px, s) : s.fg;
+  const radius = cell * (Math.min(s.dotRadius, 50) / 100);
+
+  // 普通数据模块（定位角单独绘制）
+  ctx.fillStyle = dark;
+  ctx.beginPath();
+  for (let row = 0; row < modules; row++) {
+    for (let col = 0; col < modules; col++) {
+      if (!qr.isDark(row, col) || isFinderModule(row, col, modules)) continue;
+      roundRectPath(ctx, (col + QUIET_ZONE) * cell, (row + QUIET_ZONE) * cell, cell, cell, radius);
+    }
+  }
+  ctx.fill();
+
+  // 三个定位角
+  const finders = [[0, 0], [modules - 7, 0], [0, modules - 7]];
+  finders.forEach(([row, col]) => {
+    drawFinder(ctx, (col + QUIET_ZONE) * cell, (row + QUIET_ZONE) * cell, cell, s.corner, dark, s.bg);
+  });
+
+  const cx = px / 2, cy = px / 2;
+  const body = modules * cell;
+
+  // 中心挖空
+  if (s.hole > 0) {
+    const holeR = body * Math.min(s.hole, 30) / 200;
+    ctx.fillStyle = s.bg;
+    ctx.beginPath();
+    ctx.arc(cx, cy, holeR, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Logo
+  if (state.logoImg) {
+    const logoSize = Math.min(body * 0.22, px * 0.3);
+    const pad = Math.max(cell, logoSize * 0.1);
+    ctx.fillStyle = s.bg;
+    ctx.beginPath();
+    roundRectPath(ctx, cx - logoSize / 2 - pad, cy - logoSize / 2 - pad, logoSize + pad * 2, logoSize + pad * 2, pad);
+    ctx.fill();
+    ctx.drawImage(state.logoImg, cx - logoSize / 2, cy - logoSize / 2, logoSize, logoSize);
+  }
+
+  return canvas;
+}
+
+function renderQR(content, style) {
+  const qr = qrcode(0, style.level);
+  qr.addData(content);
+  qr.make();
+  return drawQR(qr, style);
+}
+
+/* ==================== 对比度提示 ==================== */
+function relLum(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
+  if (!m) return 0;
+  const v = parseInt(m[1], 16);
+  const rgb = [(v >> 16) & 255, (v >> 8) & 255, v & 255].map(c => {
+    c /= 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+}
+
+function contrastRatio(a, b) {
+  const l1 = relLum(a), l2 = relLum(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+function lowContrast(style) {
+  const fgs = style.gradient ? [style.c1, style.c2] : [style.fg];
+  return fgs.some(f => contrastRatio(f, style.bg) < 3);
+}
+
+/* ==================== 状态 ==================== */
+function setStatus(msg, type) {
+  const el = $('status');
+  el.textContent = msg || '';
+  el.className = 'status' + (type ? ' ' + type : '');
+}
+
+/* ==================== 生成 ==================== */
+function generate(quiet) {
+  const res = collectItems();
+  if (res.error) {
+    setStatus(res.error, 'error');
+    return;
+  }
+
+  const style = readStyle();
+  const frag = document.createDocumentFragment();
+  const rendered = [];
+  let failed = 0;
+
+  res.items.forEach(item => {
+    let canvas;
+    try {
+      canvas = renderQR(item.content, style);
+    } catch (e) {
+      failed++;
+      return;
+    }
+    rendered.push({ content: item.content, title: item.title, canvas });
+    frag.appendChild(makeCard(item, canvas));
+  });
+
+  const container = $('cards');
+
+  if (!rendered.length) {
+    container.innerHTML = '';
+    state.cards = [];
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.innerHTML = '<div class="empty-icon">⚠️</div><div style="font-size:13px;">生成失败，请缩短内容或降低容错级别</div>';
+    container.appendChild(empty);
+    $('prevCount').textContent = '';
+    setStatus('生成失败：内容过长，无法编码为二维码', 'error');
+    return;
+  }
+
+  container.innerHTML = '';
+  container.appendChild(frag);
+  state.cards = rendered;
+  $('prevTitle').textContent = '预览';
+  $('prevCount').textContent = `${rendered.length} 个` + (failed ? `（跳过 ${failed} 条）` : '');
+
+  const notices = [];
+  if (failed) notices.push(`${failed} 条内容过长已跳过`);
+  if ((style.hole > 0 || state.logoImg) && style.level !== 'H') notices.push('使用 Logo / 挖空时建议选择 H 级容错');
+  if (lowContrast(style)) notices.push('前景与背景对比度偏低，可能影响识别');
+
+  if (notices.length) {
+    setStatus(notices.join('；'), 'warn');
+  } else if (!quiet) {
+    setStatus(`已生成 ${rendered.length} 个二维码`, 'ok');
+  } else {
+    setStatus('');
+  }
+
+  if (!quiet && window.innerWidth <= 900 && $('panel').classList.contains('open')) {
+    togglePanel();
+  }
+}
+
+/* ==================== 卡片 ==================== */
+function makeCard(item, canvas) {
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const wrap = document.createElement('div');
+  wrap.className = 'card-wrap';
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', '二维码：' + (item.title || item.content).slice(0, 60));
+  canvas.title = '点击放大';
+  canvas.tabIndex = 0;
+  canvas.onclick = () => openLightbox(canvas);
+  canvas.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openLightbox(canvas);
+    }
+  };
+  wrap.appendChild(canvas);
+  card.appendChild(wrap);
+
+  if (item.title) {
+    const t = document.createElement('div');
+    t.className = 'card-title';
+    t.textContent = item.title;
+    card.appendChild(t);
+  }
+
+  const meta = document.createElement('div');
+  meta.className = 'card-meta';
+  meta.textContent = item.content.length > 60 ? item.content.slice(0, 60) + '…' : item.content;
+  meta.title = item.content;
+  card.appendChild(meta);
+
+  const acts = document.createElement('div');
+  acts.className = 'card-acts';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn btn-outline btn-sm';
+  btn.textContent = '⬇ 下载 PNG';
+  btn.onclick = () => downloadCanvas(canvas, fileNameFor(item));
+  acts.appendChild(btn);
+  card.appendChild(acts);
+
+  return card;
+}
+
+function fileNameFor(item) {
+  const raw = (item.title || item.content || 'qrcode').slice(0, 40);
+  const safe = raw.replace(/[\\/:*?"<>|\s]+/g, '-').replace(/^-+|-+$/g, '');
+  return safe || 'qrcode';
+}
+
+function downloadCanvas(canvas, name) {
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = name + '.png';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+/* ==================== 大图查看 ==================== */
+let lastFocus = null;
+
+function openLightbox(canvas) {
+  const lb = $('lightbox');
+  const lc = $('lightboxCanvas');
+  lc.width = canvas.width;
+  lc.height = canvas.height;
+  lc.getContext('2d').drawImage(canvas, 0, 0);
+  lastFocus = document.activeElement;
+  lb.classList.add('open');
+}
+
+function closeLightbox() {
+  $('lightbox').classList.remove('open');
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+/* ==================== A4 排版 ==================== */
+function layoutA4() {
+  if (!state.cards.length) {
+    setStatus('请先生成二维码，再进行排版预览', 'error');
+    return;
+  }
+
+  const paper = $('paperSize').value;
+  const perPage = +$('perPage').value;
+  const showCrop = $('showCrop').checked;
+  const dims = { a4: [210, 297, 10], a5: [148, 210, 8], '4x6': [154, 102, 5] }[paper];
+  const [paperW, paperH, margin] = dims;
+
+  const cols = Math.ceil(Math.sqrt(perPage));
+  const rows = Math.ceil(perPage / cols);
+  const cellW = (paperW - margin * 2) / cols;
+  const cellH = (paperH - margin * 2) / rows;
+  const hasTitle = state.cards.some(c => c.title);
+  const qrSize = Math.min(cellW, cellH - (hasTitle ? 7 : 2)) * 0.92;
+  const totalPages = Math.ceil(state.cards.length / perPage);
+
+  const container = $('cards');
+  container.innerHTML = '';
+
+  for (let p = 0; p < totalPages; p++) {
+    const page = document.createElement('div');
+    page.className = 'a4-page';
+    page.style.width = paperW + 'mm';
+    page.style.height = paperH + 'mm';
+    page.style.padding = margin + 'mm';
+
+    if (showCrop) {
+      ['t', 'b', 'l', 'r'].forEach(d => {
+        const line = document.createElement('div');
+        line.className = 'crop-line crop-line-' + d;
+        page.appendChild(line);
+      });
+    }
+
+    const grid = document.createElement('div');
+    grid.style.cssText = `display:grid;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr);gap:3mm;width:100%;height:100%;`;
+
+    for (let i = 0; i < perPage; i++) {
+      const idx = p * perPage + i;
+      if (idx >= state.cards.length) break;
+      const item = state.cards[idx];
+
+      const cell = document.createElement('div');
+      cell.style.cssText = 'display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;';
+
+      const wrap = document.createElement('div');
+      wrap.style.cssText = `width:${qrSize}mm;height:${qrSize}mm;`;
+
+      const clone = document.createElement('canvas');
+      clone.width = item.canvas.width;
+      clone.height = item.canvas.height;
+      clone.getContext('2d').drawImage(item.canvas, 0, 0);
+      clone.style.cssText = 'width:100%;height:100%;display:block;';
+      wrap.appendChild(clone);
+      cell.appendChild(wrap);
+
+      if (item.title) {
+        const t = document.createElement('div');
+        t.style.cssText = 'font-size:3mm;font-weight:600;margin-top:1.5mm;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+        t.textContent = item.title;
+        cell.appendChild(t);
+      }
+
+      grid.appendChild(cell);
+    }
+
+    page.appendChild(grid);
+    container.appendChild(page);
+  }
+
+  $('prevTitle').textContent = '印刷排版预览';
+  $('prevCount').textContent = `${state.cards.length} 个 → ${totalPages} 页`;
+  setStatus('已生成印刷排版，可直接打印', 'ok');
+}
+
+function showCardView() {
+  if (!state.cards.length) {
+    generate();
+    return;
+  }
+  const container = $('cards');
+  container.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  state.cards.forEach(item => frag.appendChild(makeCard(item, item.canvas)));
+  container.appendChild(frag);
+  $('prevTitle').textContent = '预览';
+  $('prevCount').textContent = `${state.cards.length} 个`;
+}
+
+/* ==================== 自动刷新 ==================== */
+let regenTimer = null;
+
+function scheduleRegen() {
+  if (!state.cards.length) return;
+  clearTimeout(regenTimer);
+  regenTimer = setTimeout(() => generate(true), 350);
+}
+
+/* ==================== 快捷键 ==================== */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    $('panel').classList.remove('open');
+    $('mask').classList.remove('open');
+    $('themePopover').classList.remove('open');
+    $('themeBtn').setAttribute('aria-expanded', 'false');
+    closeLightbox();
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    generate();
+  }
+});
+
+/* ==================== 初始化 ==================== */
+(function init() {
+  const stored = localStorage.getItem('qr-theme') || 'auto';
+  const resolved = resolveTheme(stored);
+  document.documentElement.setAttribute('data-theme', resolved);
+  syncThemeChrome(stored, resolved);
+
+  // 颜色选择器 ⇄ 十六进制输入框 双向同步
+  [
+    ['fgColor', 'fgText'],
+    ['bgColor', 'bgText'],
+    ['g1', 'g1Text'],
+    ['g2', 'g2Text']
+  ].forEach(([pickerId, textId]) => {
+    $(pickerId).addEventListener('input', () => {
+      $(textId).value = $(pickerId).value;
+      scheduleRegen();
+    });
+    $(textId).addEventListener('change', () => {
+      const v = $(textId).value.trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+        $(pickerId).value = v;
+        scheduleRegen();
+      } else {
+        setStatus('颜色格式应为 #RRGGBB', 'error');
+      }
+    });
+  });
+
+  // 参数变化后，如已生成过则自动重绘
+  ['input', 'change'].forEach(evt => $('panel').addEventListener(evt, scheduleRegen));
+
+  switchType();
+  onModeChange();
+  toggleTitleField();
+  updateWifiFields();
+})();
+</script>
+
+</body>
+</html>

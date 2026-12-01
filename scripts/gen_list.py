@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
-import os
+"""扫描腾讯云 COS 存储桶，生成资料下载中心的 files.json。
+
+用法（在仓库任意目录执行均可）:
+    COS_SECRET_ID=... COS_SECRET_KEY=... python scripts/gen_list.py
+
+输出固定写入仓库根目录的 files.json，由 GitHub Actions
+(.github/workflows/update-files.yml) 每 6 小时自动更新。
+"""
 import json
-import subprocess
+import os
+from pathlib import Path
 from urllib.parse import quote
+
 from qcloud_cos import CosConfig, CosS3Client
 
-secret_id = os.environ['COS_SECRET_ID']
-secret_key = os.environ['COS_SECRET_KEY']
+ROOT = Path(__file__).resolve().parent.parent
+OUT_PATH = ROOT / "files.json"
+TMP_PATH = ROOT / "files.json.tmp"
 
 BUCKETS = [
     {"bucket": "lmz-1375687844", "region": "ap-nanjing"},
@@ -37,6 +47,7 @@ TYPE_MAP = {
     'webp': ('image', 'image', 'WEBP'),
 }
 
+
 def human_size(bytes_val):
     bytes_val = int(bytes_val)
     if bytes_val >= 1024**3:
@@ -48,7 +59,8 @@ def human_size(bytes_val):
     else:
         return f"{bytes_val} B"
 
-def scan_bucket(bucket_name, region):
+
+def scan_bucket(bucket_name, region, secret_id, secret_key):
     config = CosConfig(Region=region, SecretId=secret_id, SecretKey=secret_key)
     client = CosS3Client(config)
 
@@ -85,12 +97,18 @@ def scan_bucket(bucket_name, region):
 
     return all_files
 
+
 def main():
+    secret_id = os.environ.get('COS_SECRET_ID')
+    secret_key = os.environ.get('COS_SECRET_KEY')
+    if not secret_id or not secret_key:
+        raise SystemExit("缺少环境变量 COS_SECRET_ID / COS_SECRET_KEY")
+
     all_files = []
     for cfg in BUCKETS:
         print(f"Scanning {cfg['bucket']}...")
         try:
-            files = scan_bucket(cfg['bucket'], cfg['region'])
+            files = scan_bucket(cfg['bucket'], cfg['region'], secret_id, secret_key)
             all_files.extend(files)
             print(f"  Found {len(files)} files")
         except Exception as e:
@@ -99,28 +117,16 @@ def main():
     # 按日期倒序
     all_files.sort(key=lambda x: x['date'], reverse=True)
 
-    # 写入临时文件，和现有 files.json 对比
-    tmp_path = "files.json.tmp"
-    with open(tmp_path, "w", encoding="utf-8") as f:
-        json.dump(all_files, f, ensure_ascii=False, indent=2)
+    # 写入临时文件，和现有 files.json 对比，无变化则跳过
+    content = json.dumps(all_files, ensure_ascii=False, indent=2)
+    if OUT_PATH.exists() and OUT_PATH.read_text(encoding='utf-8') == content:
+        print("No changes detected, skipping commit")
+        return
 
-    # 检查是否有变化
-    try:
-        with open("files.json", "r", encoding="utf-8") as f:
-            existing = f.read()
-        with open(tmp_path, "r", encoding="utf-8") as f:
-            new_content = f.read()
+    TMP_PATH.write_text(content, encoding='utf-8')
+    os.replace(TMP_PATH, OUT_PATH)
+    print(f"Updated {len(all_files)} files -> {OUT_PATH.name}")
 
-        if existing == new_content:
-            print("No changes detected, skipping commit")
-            os.remove(tmp_path)
-            return
-    except FileNotFoundError:
-        pass  # files.json 不存在，需要写入
-
-    # 有变化，替换 files.json
-    os.replace(tmp_path, "files.json")
-    print(f"Updated {len(all_files)} files -> files.json")
 
 if __name__ == "__main__":
     main()
