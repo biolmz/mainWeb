@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末英语复习 · 交互练习册</title>
+<style>
+:root{
+  --bg:#f3f5fa; --card:#fff; --ink:#1c2333; --muted:#6b7488; --line:#e4e8f0;
+  --pri:#3d5afe; --pri-2:#2f49d1; --pri-soft:#eef1ff;
+  --ok:#128a5b; --ok-soft:#e6f6ef; --bad:#d92d20; --bad-soft:#fdeceb; --warn:#b25e09; --warn-soft:#fff3dc;
+  --side:#161d33; --side-ink:#aab4d4;
+  --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -18px rgba(16,24,40,.28);
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:#dbe3ff}
+
+/* ---------- 侧栏 ---------- */
+#side{position:fixed;left:0;top:0;bottom:0;width:236px;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:22px 14px 16px;gap:18px;z-index:20}
+.brand{display:flex;gap:11px;align-items:center;padding:0 6px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#6b86ff,#3d5afe);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:.5px;flex:none}
+.brand h1{font-size:15px;margin:0;color:#fff;font-weight:700;letter-spacing:.2px}
+.brand p{margin:1px 0 0;font-size:11px;color:#7d89ad;letter-spacing:.1em}
+#nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow:auto}
+#nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;color:var(--side-ink);text-decoration:none;font-size:14px;transition:.15s}
+#nav a:hover{background:#1e2742;color:#fff}
+#nav a.on{background:#2a3a6e;color:#fff;font-weight:600}
+#nav a .n{font-size:11px;padding:1px 7px;border-radius:99px;background:#242f4f;color:#9fb0e0;font-variant-numeric:tabular-nums}
+#nav a.on .n{background:#3d5afe;color:#fff}
+#nav a .n.alert{background:#7a2b25;color:#ffc9c4}
+.side-foot{background:#1c2540;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
+.side-foot .meta{font-size:12px;color:#8e9bc0;line-height:1.5}
+.side-foot .meta b{color:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+.side-foot .meta span{color:#fff}
+.ring{flex:none}
+
+/* ---------- 主区 ---------- */
+main{margin-left:236px;padding:28px 34px 70px;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--pri);margin-bottom:4px}
+.page-head h2{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
+.page-head .sub{margin:0;color:var(--muted);font-size:13.5px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13.5px;color:var(--muted);display:inline-flex;gap:7px;align-items:center;text-decoration:none;transition:.15s}
+.tab:hover{border-color:#c3cdea;color:var(--ink)}
+.tab.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600;box-shadow:0 6px 16px -8px rgba(61,90,254,.8)}
+.tab .p{font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums}
+.tab .dot{width:6px;height:6px;border-radius:50%;background:#d3d9e8;flex:none}
+.tab .dot.full{background:#25b47e}
+.tab.on .dot{background:#fff}
+.tab.on .dot.full{background:#8effc9}
+
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.prog{height:7px;background:#e6eaf4;border-radius:99px;flex:1;min-width:110px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#6b86ff,#3d5afe);border-radius:99px;transition:width .35s ease}
+.cnt{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnt b{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:9px;font-size:13px;cursor:pointer;transition:.15s;text-decoration:none;line-height:1.4}
+.btn:hover{border-color:#c3cdea;background:#fafbff}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{background:var(--pri-2);border-color:var(--pri-2)}
+.btn.sm{padding:5px 11px;font-size:12.5px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.ghost:hover{background:#eceff7;color:var(--ink)}
+.btn.on{background:var(--pri-soft);border-color:#c3cffd;color:var(--pri-2);font-weight:600}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+
+/* ---------- 题目卡片 ---------- */
+.q{margin-bottom:14px;transition:border-color .2s,background .2s}
+.q.done{border-color:#bfe6d2;background:#fbfefc}
+.q.failed{border-color:#f3c3be}
+.q-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:var(--muted)}
+.q-no{width:24px;height:24px;border-radius:8px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none;font-variant-numeric:tabular-nums}
+.q.done .q-no{background:var(--ok-soft);color:var(--ok)}
+.q.failed .q-no{background:var(--bad-soft);color:var(--bad)}
+.q-tag{font-size:11.5px;letter-spacing:.06em;color:#8a93a8}
+.q-status{margin-left:auto;font-weight:600;font-size:12px}
+.q-status.ok{color:var(--ok)}
+.q-status.bad{color:var(--bad)}
+.sent{font-family:var(--serif);font-size:17px;line-height:2.15;margin:0 0 12px;letter-spacing:.1px;color:#1a2135}
+.q-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.blank{font-family:var(--serif);font-size:16px;border:0;border-bottom:2px solid #a5b4f7;background:#f3f5ff;border-radius:7px 7px 0 0;padding:1px 7px;margin:0 3px;color:#2b3fc4;text-align:center;outline:none;transition:.15s;line-height:1.45;vertical-align:baseline}
+.blank:focus{border-bottom-color:var(--pri);background:#e9edff;box-shadow:0 0 0 3px rgba(61,90,254,.13)}
+.blank.ok{border-bottom-color:var(--ok);background:var(--ok-soft);color:#0b6b45}
+.blank.bad{border-bottom-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.blank:read-only{cursor:default}
+
+.fb{display:none;margin-top:10px;font-size:13.5px;border-radius:10px;padding:9px 12px;line-height:1.65}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:#0b6b45}
+.fb.bad{background:var(--bad-soft);color:#a31d13}
+.fb.hint{background:var(--warn-soft);color:#8a4a06}
+.fb b{font-weight:700}
+.fb .btn{margin-left:8px;vertical-align:middle}
+
+.seg{background:#fff1a8;border-bottom:2px solid #f0b429;border-radius:4px 4px 0 0;padding:1px 4px;color:#5c3d00;font-weight:600}
+.rewrite{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--ok-soft);color:#0b6b45;font-family:var(--serif);font-size:16px;line-height:1.9;display:none}
+.rewrite.show{display:block}
+.rewrite mark{background:#b9f0d3;color:#085c3b;border-radius:4px;padding:0 4px}
+.given{font-size:13px;color:var(--muted)}
+.given b{display:inline-block;margin-right:5px;background:var(--pri-soft);color:var(--pri-2);border:1px solid #cfd9fd;border-radius:7px;padding:1px 9px;font-family:var(--serif);font-size:14.5px;margin-left:3px;font-weight:600}
+.rep-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.rep-row .blank{width:22ch;max-width:60vw;margin:0}
+
+/* ---------- 完型 ---------- */
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:#f7f8fc;border:1px dashed #d2d9ea;border-radius:12px;margin-bottom:16px}
+.chip{font-family:var(--serif);font-size:14.5px;padding:5px 12px;border-radius:9px;border:1px solid #d3daea;background:#fff;cursor:pointer;color:#2b3350;transition:.15s;line-height:1.5}
+.chip:hover{border-color:var(--pri);color:var(--pri)}
+.chip.sel{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 14px -6px rgba(61,90,254,.8)}
+.chip.used{opacity:.32;text-decoration:line-through;pointer-events:none;background:#f1f3f9}
+.passage{font-family:var(--serif);font-size:17px;line-height:2.25;margin:0 0 14px;color:#1a2135}
+.bk{display:inline-block;min-width:5.6em;border-bottom:2px solid #a5b4f7;background:#f3f5ff;border-radius:7px 7px 0 0;padding:0 8px;text-align:center;cursor:pointer;color:#2b3fc4;font-size:16px;margin:0 3px;line-height:1.6;transition:.15s;vertical-align:baseline}
+.bk:empty::before{content:attr(data-n);color:#a3aecb;font-size:12.5px;font-weight:700}
+.bk:hover{background:#e6ebff}
+.bk.ok{border-bottom-color:var(--ok);background:var(--ok-soft);color:#0b6b45;cursor:default}
+.bk.bad{border-bottom-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.bk .fix{display:inline-block;margin-left:5px;color:var(--ok);font-weight:700;font-size:14px}
+.bank-info{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+
+/* ---------- 英译汉 ---------- */
+.modes{display:inline-flex;background:#e9edf7;border-radius:11px;padding:3px;gap:2px;margin-bottom:16px}
+.mode{border:0;background:transparent;padding:6px 14px;border-radius:9px;font-size:13px;color:var(--muted);cursor:pointer;transition:.15s}
+.mode:hover{color:var(--ink)}
+.mode.on{background:#fff;color:var(--pri-2);font-weight:600;box-shadow:0 2px 6px rgba(16,24,40,.08)}
+mark{background:#fff1a8;color:#4a3200;padding:0 4px;border-radius:4px}
+textarea.draft{width:100%;min-height:190px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:var(--serif);font-size:16px;line-height:1.9;color:#1a2135;resize:vertical;outline:none;background:#fbfcff;margin:10px 0}
+textarea.draft:focus{border-color:#b9c6fb;box-shadow:0 0 0 3px rgba(61,90,254,.1)}
+.cn-block{font-size:15.5px;line-height:2;color:#2a3145;background:#f7f8fc;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.cn-block .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--pri);background:var(--pri-soft);border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.ref{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.ref h4{margin:0 0 8px;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.kw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.kw-chips span{font-family:var(--serif);font-size:13.5px;background:#fff7dd;border:1px solid #f2dfa4;color:#5c3d00;border-radius:7px;padding:2px 9px}
+.hidden{display:none!important}
+
+/* 英译汉（英 → 汉） */
+.tr-en{font-family:var(--serif);font-size:17px;line-height:2.05;color:#1a2135}
+.tr-cn{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.tr-cn-label{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:5px}
+.tr-cn-text{font-size:15.5px;line-height:2;color:#2a3145}
+.kw-en{font-family:var(--serif);font-size:25px;line-height:1.5;color:#1a2135;margin:2px 0 8px;font-weight:600}
+.kw-ctx{font-family:var(--serif);font-size:15px;line-height:1.95;color:#5b6478}
+.kw-gloss{font-size:21px;font-weight:700;color:#0b6b45;margin:2px 0 10px;letter-spacing:.02em}
+.kw-cnsent{font-size:14.5px;line-height:1.9;color:#2a3145;background:#f7f8fc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kw-cnsent b{color:var(--muted);font-weight:600}
+.en-para{font-family:var(--serif);font-size:16.5px;line-height:2.1;color:#1a2135}
+.cn-ref{font-size:15.5px;line-height:2.05;color:#2a3145}
+.assess.on{background:var(--ok-soft);border-color:#9fdcc0;color:#0b6b45;font-weight:700}
+.assess.on[data-ok="0"]{background:var(--bad-soft);border-color:#f0b4ae;color:#a31d13}
+.kw-chips span b{font-family:var(--serif);font-weight:700;margin-right:6px;color:#5c3d00}
+
+/* ---------- 首页 ---------- */
+.hero{background:linear-gradient(135deg,#182142 0%,#1d2a57 55%,#243a7a 100%);color:#fff;border-radius:20px;padding:26px 28px;display:flex;gap:22px;align-items:center;justify-content:space-between;margin-bottom:18px;box-shadow:0 18px 40px -24px rgba(24,33,66,.9);flex-wrap:wrap}
+.hero .eyebrow{color:#8fa6ff}
+.hero h2{margin:0 0 8px;font-size:25px;letter-spacing:-.01em;line-height:1.3}
+.hero p{margin:0 0 16px;color:#b9c4e4;font-size:13.5px;max-width:520px;line-height:1.75}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#fff}
+.hero .btn:hover{background:rgba(255,255,255,.18)}
+.hero .btn.pri{background:#4d6bff;border-color:#4d6bff}
+.hero .btn.pri:hover{background:#3d5afe}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:.18s;position:relative;overflow:hidden}
+.mod:hover{transform:translateY(-2px);border-color:#c9d4fb;box-shadow:0 16px 34px -22px rgba(24,33,66,.55)}
+.mod .m-top{display:flex;align-items:center;gap:10px}
+.mod .m-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none;background:var(--pri-soft)}
+.mod h3{margin:0;font-size:16px}
+.mod .m-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.mod .m-desc{font-size:13px;color:var(--muted);line-height:1.65;margin:0}
+.mod .units{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.unit-row{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.unit-row .u{width:26px;font-weight:700;color:#3a4560}
+.unit-row .prog{height:5px;min-width:40px}
+.unit-row .c{font-variant-numeric:tabular-nums;width:44px;text-align:right}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--pri-soft);color:var(--pri-2)}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.foot-note{margin-top:20px;font-size:12.5px;color:#8a93a8;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.empty{text-align:center;padding:46px 20px;color:var(--muted);font-size:14px}
+.empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
+
+/* 错题本 */
+.wrow{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:9px}
+.wrow .w-main{flex:1;min-width:0}
+.wrow .w-meta{font-size:11.5px;color:var(--muted);margin-bottom:3px;letter-spacing:.03em}
+.wrow .w-txt{font-family:var(--serif);font-size:15.5px;line-height:1.85;color:#1a2135;word-break:break-word}
+.wrow .w-ans{margin-top:6px;font-size:13px;color:var(--ok);display:none}
+.wrow .w-ans.show{display:block}
+.wrow .w-btns{display:flex;flex-direction:column;gap:6px;flex:none}
+
+@media (max-width:900px){
+  #side{position:static;width:auto;height:auto;padding:12px 14px;gap:10px;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .brand p{display:none}
+  .brand h1{font-size:14px}
+  #nav{flex-direction:row;flex-wrap:wrap;gap:4px;flex:1 1 100%;overflow:visible}
+  #nav a{padding:6px 10px;font-size:13px}
+  #nav a .n{display:none}
+  .side-foot{display:none}
+  main{margin-left:0;padding:18px 16px 50px}
+  .mods{grid-template-columns:1fr}
+  .sent,.passage{font-size:16px}
+  .hero{padding:20px}
+  .hero h2{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div id="side">
+  <div class="brand">
+    <div class="logo">EN</div>
+    <div><h1>期末英语复习</h1><p>INTERACTIVE REVIEW</p></div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="side-foot">
+    <svg id="sideRing" class="ring" width="56" height="56" viewBox="0 0 56 56"></svg>
+    <div class="meta">已掌握<br><b id="sideOk">0</b> <span>/ <span id="sideTotal">0</span></span></div>
+  </div>
+</div>
+<main><div class="wrap" id="view"></div></main>
+
+<script>
+const DATA = {"cloze": [{"unit": "U1", "items": [{"id": "c1-1", "no": 1, "text": "Accidentally, the whole incident was {{}} by a young American photographer.", "answers": ["captured"]}, {"id": "c1-2", "no": 2, "text": "Those who had been kidnapped (绑架) described how they were scared and in physical and {{}} pain.", "answers": ["emotional"]}, {"id": "c1-3", "no": 3, "text": "It was not long before help arrived {{}} ten police officers.", "answers": ["in the form of"]}, {"id": "c1-4", "no": 4, "text": "Despite a great deal of practice, Alice remained a(n) {{}} dancer.", "answers": ["awkward"]}, {"id": "c1-5", "no": 5, "text": "A few hours ago, there was a head-on {{}} on Highway 20, involving three cars.", "answers": ["crash"]}, {"id": "c1-6", "no": 6, "text": "I am wondering when Tom is going to {{}} and get married.", "answers": ["settle down"]}, {"id": "c1-7", "no": 7, "text": "The event features a large indoor display of local {{}} and agricultural products.", "answers": ["crafts"]}, {"id": "c1-8", "no": 8, "text": "There are some birds {{}} in the eaves (屋檐) of our house at the moment.", "answers": ["nesting"]}, {"id": "c1-9", "no": 9, "text": "A chill (恐惧) {{}} me when I heard the terrible news.", "answers": ["ran through"]}, {"id": "c1-10", "no": 10, "text": "True, Linda makes almost no typing errors, but {{}} she's very slow.", "answers": ["but then"]}, {"id": "c1-11", "no": 11, "text": "It seems like everyone writes a(n) {{}} these days, or sets up a website that's used as a personal diary for posting photos and stories.", "answers": ["blog"]}, {"id": "c1-12", "no": 12, "text": "I often watch the sports events broadcast on {{}} networks like ESPN and TNT.", "answers": ["cable"]}, {"id": "c1-13", "no": 13, "text": "Michael was always late for class, but that day he, {{}}, came much earlier than usual.", "answers": ["for once"]}, {"id": "c1-14", "no": 14, "text": "During my mother's last days, I spent many hours {{}}, holding her hand.", "answers": ["by her side"]}, {"id": "c1-15", "no": 15, "text": "He knows it's quite strange for a grown man to {{}} a video-game character, but he just can't help it.", "answers": ["be obsessed with"]}]}, {"unit": "U2", "items": [{"id": "c2-1", "no": 1, "text": "Technology may be traditionally {{}} as a male-dominated industry, but it won't always be that way.", "answers": ["perceived"]}, {"id": "c2-2", "no": 2, "text": "I've experimented with different ways to {{}} as an artist over the last few years, including selling online, as well as selling at local craft fairs (集市) and art markets.", "answers": ["make a living"]}, {"id": "c2-3", "no": 3, "text": "Today the first step in learning about a school's culture, mission and priority (优先考虑的事) isn't through a school visit, but through the school's {{}}.", "answers": ["website"]}, {"id": "c2-4", "no": 4, "text": "Having been in the real estate business for a long time, I started wondering the other day who really owns the moon — and outer space (太空), {{}}.", "answers": ["for that matter"]}, {"id": "c2-5", "no": 5, "text": "More than a third of British clerks say their job is {{}} as they spend their days performing tasks they believe do not really need to be performed.", "answers": ["meaningless"]}, {"id": "c2-6", "no": 6, "text": "Shocking figures have shown that half of the animals in the world {{}} since 1970 because of uncontrollable human activities.", "answers": ["have vanished", "vanished"]}, {"id": "c2-7", "no": 7, "text": "Whenever my father tells his story of how he learned to play the violin to please my mother, my mother would {{}} him and the three of us would laugh.", "answers": ["poked fun at", "poke fun at"]}, {"id": "c2-8", "no": 8, "text": "There is no agreement on the exact date when the modern Internet {{}}, but sometime in the early to mid-1980s is considered reasonable.", "answers": ["came into being"]}, {"id": "c2-9", "no": 9, "text": "It's a nice hotel, casual, comfortable and chic. The room is larger than expected, the breakfast is perfect, and {{}}, it's within walking distance to the city center.", "answers": ["most of all"]}, {"id": "c2-10", "no": 10, "text": "In traditional cultures, the {{}} of the seasons was — and often still is — recognized and celebrated with ceremonies.", "answers": ["cycle"]}, {"id": "c2-11", "no": 11, "text": "Although expanding into new markets can seem like a daunting process because it involves risk taking, it can {{}} new opportunities for your business.", "answers": ["open up"]}, {"id": "c2-12", "no": 12, "text": "Our business model is {{}}. It is not going to work as well as it used to.", "answers": ["out of date"]}, {"id": "c2-13", "no": 13, "text": "Albert Einstein {{}} when he said, “Everybody is a genius (天才). But if you judge a fish by its ability to climb a tree, it will live its whole life believing that it is stupid.”", "answers": ["put it best"]}, {"id": "c2-14", "no": 14, "text": "CEO Smith often {{}} the success of his company {{}} the collective efforts of the entire staff rather than his excellent leadership only.", "answers": ["attributed/attributes", "to"]}, {"id": "c2-15", "no": 15, "text": "{{}} values are the fundamental beliefs of a person or an organization. They are the guiding principles that determine their behavior and action.", "answers": ["Core"]}, {"id": "c2-16", "no": 16, "text": "— Did anybody watch last night's final {{}} of China's Got Talent? — I think everybody did. It's said to have been the most watched TV show since it was first aired three months ago.", "answers": ["episode"]}]}, {"unit": "U3", "items": [{"id": "c3-1", "no": 1, "text": "It is not uncommon for a star athlete to {{}} manage a sports team.", "answers": ["go on to"]}, {"id": "c3-2", "no": 2, "text": "Creating new technologies to clean up the air could actually {{}} economic growth rather than burden it.", "answers": ["spur"]}, {"id": "c3-3", "no": 3, "text": "What approaches {{}} you {{}} to encourage your students to actively participate in class?", "answers": ["do/did/have", "adopt/adopted"]}, {"id": "c3-4", "no": 4, "text": "UNESCO's “Educating for a Sustainable Future” program states that economic development forms the {{}} of human development.", "answers": ["basis"]}, {"id": "c3-5", "no": 5, "text": "The position of the arrow on the computer screen {{}} your movement of the mouse.", "answers": ["corresponds with", "correspond with"]}, {"id": "c3-6", "no": 6, "text": "The unlawful killing of George Floyd {{}} anger and highlighted the continuing racism that affects black people in the US.", "answers": ["ignited", "has ignited"]}, {"id": "c3-7", "no": 7, "text": "The flat pack approach, or putting parts of furniture into {{}} boxes for customers to assemble by themselves, not only lowers the cost of furniture, but also makes it easy to ship huge pieces.", "answers": ["slim"]}, {"id": "c3-8", "no": 8, "text": "Criminal Court judges can punish you for breaking the law by sending you to jail. {{}} Court judges can order you to pay money or a fine, or make decisions about your family or your home.", "answers": ["Civil"]}, {"id": "c3-9", "no": 9, "text": "The President's medical team published his latest physical examination results to {{}} doubts about his health.", "answers": ["dispel"]}, {"id": "c3-10", "no": 10, "text": "My long-suffering husband Mikey has a(n) {{}} dislike of his photo being taken.", "answers": ["intense"]}, {"id": "c3-11", "no": 11, "text": "Once children have achieved a certain {{}} as a reader, they prefer to read silently.", "answers": ["proficiency"]}, {"id": "c3-12", "no": 12, "text": "The land use contract contains rules, {{}}, regarding the treatment of waste.", "answers": ["among others"]}, {"id": "c3-13", "no": 13, "text": "We were {{}} surprised {{}} when Tu Youyou won the Nobel Prize.", "answers": ["not", "in the slightest"]}, {"id": "c3-14", "no": 14, "text": "We had to listen to him snore {{}} New York from Rome and didn't sleep at all.", "answers": ["all the way to"]}, {"id": "c3-15", "no": 15, "text": "When your car is {{}} for maintenance, there are some pretty obvious signs.", "answers": ["overdue"]}]}, {"unit": "U4", "items": [{"id": "c4-1", "no": 1, "text": "I find biology {{}}. I have no problem following your lectures, but quite a few of my classmates think it is difficult.", "answers": ["fascinating"]}, {"id": "c4-2", "no": 2, "text": "Although she began as her brother's research assistant, she went on to pursue her own {{}} studies.", "answers": ["independent"]}, {"id": "c4-3", "no": 3, "text": "The optimistic view is that college student {{}} is climbing and will continue to do so, only at a slower-than-anticipated rate.", "answers": ["enrollment"]}, {"id": "c4-4", "no": 4, "text": "She's just {{}} to have landed a fairly secure job, and doesn't have to look at the want ads all day.", "answers": ["relieved"]}, {"id": "c4-5", "no": 5, "text": "Parents have a legal {{}} to ensure that their child receives nine years of compulsory education.", "answers": ["obligation"]}, {"id": "c4-6", "no": 6, "text": "The company had $2.1 billion in net cash at the end of last year, {{}} about 51% of its market value.", "answers": ["equal to"]}, {"id": "c4-7", "no": 7, "text": "Peter and Jane begin to feel more like roommates rather than a couple. It might be a sign that their marriage is {{}} trouble.", "answers": ["heading for"]}, {"id": "c4-8", "no": 8, "text": "Instead of following the career path designed by his parents, he managed to {{}} a successful photographic career for himself.", "answers": ["carve out"]}, {"id": "c4-9", "no": 9, "text": "In my view, Jeff must {{}} his pride and apologize to his wife and children.", "answers": ["put aside"]}, {"id": "c4-10", "no": 10, "text": "If we served more soft drinks, there would be fewer hangovers (宿醉) and, {{}}, fewer drink-driving accidents.", "answers": ["above all"]}, {"id": "c4-11", "no": 11, "text": "He intends to prepare himself to {{}} in the world by first getting a college degree.", "answers": ["make his way"]}, {"id": "c4-12", "no": 12, "text": "I hope that we can {{}} and get the negotiations going again.", "answers": ["move things along"]}, {"id": "c4-13", "no": 13, "text": "Most emerging adults are very {{}}, believing that they have good chances of living better than their parents did.", "answers": ["optimistic"]}, {"id": "c4-14", "no": 14, "text": "John {{}} aimlessly after graduating from college, saying that he wanted to figure out what he wanted to do with his life.", "answers": ["drifted along", "drift along"]}, {"id": "c4-15", "no": 15, "text": "At some colleges and universities, every student completes a(n) {{}} to bridge the gap between academics and the working world.", "answers": ["internship"]}]}], "replace": [{"unit": "U1", "items": [{"id": "s1-1", "no": 1, "text": "Linda is [[now]] developing a number of projects.", "word": "presently", "ans": "presently", "note": "", "alt": []}, {"id": "s1-2", "no": 2, "text": "The dog ran [[by the side of]] me all the way.", "word": "alongside", "ans": "alongside", "note": "", "alt": []}, {"id": "s1-3", "no": 3, "text": "In the weeks and months [[before]] his death, he took some steps to organize his financial (财务的) affairs.", "word": "prior to", "ans": "prior to", "note": "", "alt": []}, {"id": "s1-4", "no": 4, "text": "We made $1,000 [[altogether]], over three days of trading.", "word": "in total", "ans": "in total", "note": "", "alt": []}, {"id": "s1-5", "no": 5, "text": "Companies must [[accept]] the latest technology to stay in business and ahead of other competitors (竞争者).", "word": "embrace", "ans": "embrace", "note": "", "alt": []}, {"id": "s1-6", "no": 6, "text": "At least 38 Indian cities lie in high-risk earthquake [[areas]].", "word": "zones", "ans": "zones", "note": "复数", "alt": []}, {"id": "s1-7", "no": 7, "text": "I [[exchanged]] seats with my friend in the middle of the show.", "word": "traded", "ans": "traded", "note": "过去式", "alt": []}, {"id": "s1-8", "no": 8, "text": "My colleagues and I usually [[come together]] for a quick sandwich and coffee in the morning.", "word": "meet up", "ans": "meet up", "note": "", "alt": []}, {"id": "s1-9", "no": 9, "text": "Mama had the curtains drawn to keep it cool so it was [[a little bit]] dark in there.", "word": "kind of", "ans": "kind of", "note": "kind of + 形容词", "alt": []}]}, {"unit": "U2", "items": [{"id": "s2-1", "no": 1, "text": "Warring (交战的) parents who stay together [[for the purpose of]] their children could do them more harm than good, new research warns.", "word": "for the sake of", "ans": "for the sake of", "note": "", "alt": []}, {"id": "s2-2", "no": 2, "text": "It's still [[not known for sure]] whether the Spring Sports Meet will be held this Friday. According to the weather forecast, it will most probably rain.", "word": "uncertain", "ans": "uncertain", "note": "", "alt": []}, {"id": "s2-3", "no": 3, "text": "Stress is thought to be an important factor in many health problems. Too much stress may eventually [[cause]] serious illnesses such as heart attacks (心脏病发作) and cancer.", "word": "lead to", "ans": "lead to", "note": "to 是介词，后接名词", "alt": []}, {"id": "s2-4", "no": 4, "text": "During Child Protection Week, a campaign to raise awareness and educate communities to put children first, events are held to [[call for]] the protection of children's rights.", "word": "advocate", "ans": "advocate", "note": "", "alt": []}, {"id": "s2-5", "no": 5, "text": "I've seen many people blindly [[believe in]] the “get rich quick” or “lose weight fast” schemes out there only to find out that none of them work.", "word": "buy into", "ans": "buy into", "note": "", "alt": []}, {"id": "s2-6", "no": 6, "text": "As I felt [[very unhappy]] while doing an engineering internship at a top tech company, I think I'll try not to get stuck in corporate life.", "word": "miserable", "ans": "miserable", "note": "", "alt": []}, {"id": "s2-7", "no": 7, "text": "Maybe the easiest way to [[be satisfied with]] your life is to adjust your perspective and learn to appreciate what you have.", "word": "be content with", "ans": "be content with", "note": "", "alt": []}, {"id": "s2-8", "no": 8, "text": "To attain the best version of yourself, you should regularly assess your performance in your professional life and [[make great efforts to achieve]] constant improvement.", "word": "strive for", "ans": "strive for", "note": "strive for + 名词", "alt": []}]}, {"unit": "U3", "items": [{"id": "s3-1", "no": 1, "text": "Liz is the right leader to take on the role as CEO of our company. She is outstanding [[any way you look at her]].", "word": "by any measure", "ans": "by any measure", "note": "", "alt": []}, {"id": "s3-2", "no": 2, "text": "In 1978, the government of China [[launched]] a major program of economic reform that will go down in history.", "word": "embarked on", "ans": "embarked on", "note": "过去式", "alt": []}, {"id": "s3-3", "no": 3, "text": "Shakespeare [[believed the world was like]] a stage, on which all men and women were merely players.", "word": "compared the world to a stage", "ans": "compared the world to", "note": "过去式；compare A to B", "alt": ["compared the world to a stage"]}, {"id": "s3-4", "no": 4, "text": "Several companies [[are involved in]] developing a new flying taxi to overcome congestion (拥塞) in big cities.", "word": "jointly", "ans": "are jointly", "note": "副词作状语，去掉 involved in", "alt": []}, {"id": "s3-5", "no": 5, "text": "Good news never goes beyond the gate while bad news travels [[in all directions]].", "word": "far and wide", "ans": "far and wide", "note": "", "alt": []}, {"id": "s3-6", "no": 6, "text": "I think Paul should get first prize — he [[has certainly earned]] it.", "word": "deserves", "ans": "certainly deserves", "note": "第三人称单数", "alt": []}, {"id": "s3-7", "no": 7, "text": "The Silver Arrow is one of those [[little known]] bands that you might have heard about, but never actually hear.", "word": "obscure", "ans": "obscure", "note": "", "alt": []}, {"id": "s3-8", "no": 8, "text": "We are [[eager]] to listen and communicate continuously with the public to improve and develop e-government services.", "word": "keen", "ans": "keen", "note": "", "alt": []}]}, {"unit": "U4", "items": [{"id": "s4-1", "no": 1, "text": "There's no doubt that this is a market full of potential, but only if you have [[a strong desire]] for risk.", "word": "an appetite", "ans": "an appetite", "note": "元音音素前用 an", "alt": []}, {"id": "s4-2", "no": 2, "text": "We thought the concert in the park would be popular but we didn't [[expect]] so many people to turn up so early.", "word": "anticipate", "ans": "anticipate", "note": "", "alt": []}, {"id": "s4-3", "no": 3, "text": "The research findings show that children normally feel a lot of [[worries]] about their first day at school.", "word": "anxiety", "ans": "anxiety", "note": "不可数名词，用单数", "alt": []}, {"id": "s4-4", "no": 4, "text": "I'm 25 years old and my mother still ends our conversations with “Make sure you [[send a message]] when you get home.”", "word": "text", "ans": "text", "note": "转为动词 text sb.", "alt": []}, {"id": "s4-5", "no": 5, "text": "He said investigators were still trying to determine [[who the man was]] and couldn't immediately provide details about the case.", "word": "the man's identity", "ans": "the man's identity", "note": "名词所有格", "alt": []}, {"id": "s4-6", "no": 6, "text": "The gunman in Wednesday's attack has been [[recognized as]] Lee Giggs, an unemployed truck driver.", "word": "identified", "ans": "identified as", "note": "过去分词", "alt": []}, {"id": "s4-7", "no": 7, "text": "The motor retail business is now enjoying its strongest growth in five years, with its results [[going beyond]] market expectations.", "word": "exceeding", "ans": "exceeding", "note": "现在分词（with 复合结构）", "alt": []}, {"id": "s4-8", "no": 8, "text": "Regardless of salaries starting at about £30,000, none of the children see a job in the steel works as a career [[choice]].", "word": "option", "ans": "option", "note": "", "alt": []}]}], "bank": [{"id": "b0", "title": "Unit 1 · Working Holiday Abroad", "bank": ["alongside", "book", "browse", "capture", "crash", "employment", "sightseeing", "solo", "visa", "paperwork", "prior to", "zone", "be obsessed with", "fill out", "make friends (with sb.)", "stress out"], "passage": "{{0}} taking a working holiday abroad you will need to do a number of things. There is quite a lot of {{1}} to complete. You will need to {{2}} various forms, including a(n) {{3}} application. Make sure it is the sort that allows you to take {{4}}, rather than just being an ordinary tourist type that allows you to do {{5}} only. {{6}} that, of course, you need to {{7}} your ticket. Once that is all done you will be ready to set off. Don't let the thought of stepping outside your comfort {{8}} frighten you, don't let it {{9}}. You may set out on your own, travelling {{10}}, but you will soon {{11}} with many of the new people you meet on the way. So, start {{12}} the Internet to see where you would like to start your adventure!", "blanks": [{"chip": 10, "surface": "Prior to"}, {"chip": 9, "surface": "paperwork"}, {"chip": 13, "surface": "fill out"}, {"chip": 8, "surface": "visa"}, {"chip": 5, "surface": "employment"}, {"chip": 6, "surface": "sightseeing"}, {"chip": 0, "surface": "Alongside"}, {"chip": 1, "surface": "book"}, {"chip": 11, "surface": "zone"}, {"chip": 15, "surface": "stress you out"}, {"chip": 7, "surface": "solo"}, {"chip": 14, "surface": "make friends"}, {"chip": 2, "surface": "browsing"}]}, {"id": "b1", "title": "Unit 2 · Conspicuous Consumption", "bank": ["vanish", "cycle", "debt", "meaningless", "miserable", "keep up with", "vicious", "be content with", "come into being", "derive from", "most of all", "out of date", "poke fun at", "strive for"], "passage": "Do you worry that others might {{0}} you if what you wear is too old-fashioned or your gadgets {{1}}? If you do, you are not alone. For concern about {{2}} the Joneses is widespread. In a way this is not surprising, for we are social animals and {{3}} social approval comes naturally to us. Yet it is easy to take things too far. Conspicuous consumption, spending on expensive items to impress others, can get out of control, leading us into {{4}} and making us feel {{5}}. It can trap us in a(n) {{6}} cycle that is never ending. We shall probably never reach a point where the desire to show off {{7}} altogether, but we need to learn to be a little bit more {{8}} what we already possess.", "blanks": [{"chip": 12, "surface": "poke fun at"}, {"chip": 11, "surface": "out of date"}, {"chip": 5, "surface": "keeping up with"}, {"chip": 13, "surface": "striving for"}, {"chip": 2, "surface": "debt"}, {"chip": 4, "surface": "miserable"}, {"chip": 6, "surface": "vicious"}, {"chip": 0, "surface": "vanishes"}, {"chip": 7, "surface": "content with"}]}, {"id": "b2", "title": "Unit 3 · Marco Polo", "bank": ["basis", "conclusion", "convince", "dispel", "encounter", "exceptional", "glitter", "ignite", "jointly", "obscure", "spur", "superiority", "surround", "by far", "by means of", "embark on", "nothing short of"], "passage": "One of the most famous of early travellers to bridge the gap between Europe and China, Marco Polo (马可·波罗) set out from his native Venice (威尼斯) in 1271, {{0}} with his father and uncle. The long and dangerous overland (经由陆地的) journey to China they {{1}} was to take four years, but eventually in 1275 they reached Kublai Khan (忽必烈)'s {{2}} court. The emperor greeted them all warmly but was {{3}} the most impressed with Marco. Marco's {{4}} in China were to form the {{5}} of the book of his travels, a book full of admiration of China's {{6}} in comparison with Europe. Many were impressed with what they learned from him; it was reading his book that was to {{7}} Christopher Columbus (克里斯托弗·哥伦布) to set sail (启航), {{8}} that he would reach China, only to find himself in America instead. Some contemporaries (同时代的人) of Marco were so startled (使受惊) to read how far more advanced China was than the Europe of their day that they came to the conclusion that his work was {{9}} fiction (杜撰). On his deathbed (临终病榻) they begged him to {{10}} the lies he had made up. But he simply replied that, far from inventing (虚构，编造) the wonders he had witnessed, “I have not told half of what I saw, for I knew I would not be believed.”", "blanks": [{"chip": 8, "surface": "jointly"}, {"chip": 15, "surface": "embarked on"}, {"chip": 6, "surface": "glittering"}, {"chip": 13, "surface": "by far"}, {"chip": 4, "surface": "encounters"}, {"chip": 0, "surface": "basis"}, {"chip": 11, "surface": "superiority"}, {"chip": 10, "surface": "spur"}, {"chip": 2, "surface": "convinced"}, {"chip": 16, "surface": "nothing short of"}, {"chip": 3, "surface": "dispel"}]}, {"id": "b3", "title": "Unit 4 · Emerging Adulthood", "bank": ["adolescence", "anxiety", "breed", "emerging", "fascinating", "internship", "option", "parenthood", "stable", "carve out", "drift along", "figure out", "head for", "put aside", "try out"], "passage": "{{0}}, the period between childhood and adulthood, seems to have stretched out, lasting up to 25 or beyond. Instead of adulthood arriving all at once we find it gradually {{1}} over a much longer period as members of this new {{2}} of in-betweeners try to {{3}} what to do with their lives. They are likely to want to {{4}} various {{5}}, sampling a variety of different jobs. This often leaves their parents feeling some {{6}} as they fear their children may be just {{7}} rather than settling in a(n) {{8}} job. As for taking on the responsibilities of {{9}} themselves, young people typically {{10}} until much later in life than was the case in the past.", "blanks": [{"chip": 0, "surface": "Adolescence"}, {"chip": 3, "surface": "emerging"}, {"chip": 2, "surface": "breed"}, {"chip": 11, "surface": "figure out"}, {"chip": 14, "surface": "try out"}, {"chip": 6, "surface": "options"}, {"chip": 1, "surface": "anxiety"}, {"chip": 10, "surface": "drifting along"}, {"chip": 8, "surface": "stable"}, {"chip": 7, "surface": "parenthood"}, {"chip": 13, "surface": "put that aside"}]}], "trans": [{"id": "t0", "title": "Passage 1 · Working Holiday Abroad", "gloss": ["浏览", "填写", "文件（材料）", "签证", "预订", "在……之前", "工作（就业）", "积攒", "焦虑不安", "有点", "情绪上的", "交朋友", "单独", "观光旅游", "记录；拍下", "跟着感觉走"], "pairs": [{"cn": "如果你准备充分，你的出国打工假期能成为最有益的经历之一。", "en": "If you are fully prepared, your working holiday abroad can be one of the most rewarding experiences you can ever have."}, {"cn": "以下是一些小建议。", "en": "Here are some tips."}, {"cn": "首先，你需要通过浏览相关(relevant)网站来明智地选择目的地。", "en": "First, you need to choose your destination wisely by [browsing] relevant websites."}, {"cn": "然后，尽早地填写所需要的文件、申请签证、预订机票。", "en": "Then [fill out] the necessary [paperwork], apply for a [visa] and [book] your flight as early as possible."}, {"cn": "出发前努力学习新的职业技能，这能让你在国外有更多的工作选择，帮助你积攒足够的钱去旅游。", "en": "Try to learn some new job skills [prior to] your departure, which can give you more [employment] options abroad and help you [save up] enough money for your travel."}, {"cn": "到国外的最初几个星期里，人们经常会感到焦虑不安或者有点困惑，所以你要对这种情绪上的压力有所准备。", "en": "Within weeks of arriving in a foreign country, people often feel [stressed out] or [kind of] confused, so be prepared for the [emotional] stress."}, {"cn": "同当地人交朋友，而不是单独冒险。", "en": "[Make friends] with local people instead of taking the adventure [solo]."}, {"cn": "尽可能多地出去观光旅游，并用文字记录或拍下你去过的地方。", "en": "And whenever possible, go on [sightseeing excursions] and [capture] the places you visit in words or pictures."}, {"cn": "最后一点是跟着感觉走，做自己真心想做的事。", "en": "Last, always [follow your heart] and do what you truly want to do."}]}, {"id": "t1", "title": "Passage 2 · Keeping Up with the Joneses", "gloss": ["跟……一样；赶上", "在这方面", "争取", "坚持（不放手）", "和……比阔（比得上）", "失望", "满足", "赊账购买", "最终", "债务"], "pairs": [{"cn": "你所在的居住区或许住着几户有钱的邻居，他们住着大房子，开着运动型多功能车(SUV)。", "en": "In your neighborhood there may be some wealthy families who live in big houses and ride in SUVs."}, {"cn": "街坊里有些人一点都不在乎，而另一些人可能觉得不仅要跟他们一样，而且在这方面还要超过(outdo)他们。", "en": "While some people in the neighborhood don't care a bit about that, others may feel like not only [keeping up with] them, but outdoing them, [for that matter]."}, {"cn": "你可能以为，一点嫉妒心能够激发你更加努力地工作，争取过更好的生活。", "en": "You might think a little envy can motivate you to work harder and [strive for] a better life."}, {"cn": "然而，如果你坚持要和邻居比阔的想法，你就是在追风。", "en": "But if you [hold onto] the idea of [keeping up with] the Joneses, you are chasing the wind."}, {"cn": "等待你的是失望，而不是满足，因为如果你赊账购买，你最终将陷入深深的债务，即使你一周工作90小时也还不清。", "en": "What lies ahead is [disappointment], not [contentment], because if you [buy on credit], you'll [ultimately] find yourself deeply in [debt] / run into debt that you cannot pay / repay even if you work 90 hours a week."}]}, {"id": "t2", "title": "Passage 3 · William N. Brown & the Chinese Dream", "gloss": ["被派往", "狂热的", "等等（其中之一）", "不凡的；非凡的", "一路穿越", "先于；在……之前", "交流；相遇", "借助；通过", "广泛的；覆盖最广的"], "pairs": [{"cn": "潘威廉（William N. Brown）感谢中国让他见证了中国梦的实现。", "en": "William N. Brown thanks China for allowing him to bear witness to the fulfillment of the Chinese Dream."}, {"cn": "当他作为一名年轻的美国士兵被派往中国时，他对中国一无所知，但很快他就成为中国报纸的狂热读者，惊叹于中国如何全心全意地通过农业、医药等方面的尖端研究来满足人民的需求。", "en": "When he was [dispatched] to China as a young American soldier, he knew nothing about China, but soon he became a [fervent] reader of the Chinese press marveling at how China dedicated itself wholeheartedly to meeting people's needs through cutting-edge research in various fields, including agriculture and medicine, [among others]."}, {"cn": "1988年，他开始在厦门教书，亲身体验中国的不凡变革。", "en": "In 1988, he started teaching in Xiamen, where he could experience China's [exceptional] changes in person."}, {"cn": "1989年1月，他通过骑自行车、乘坐农用拖拉机和步行深入农村，调查改革对农民的影响。", "en": "In January 1989, he traveled deep into the countryside on bicycles, farm tractors and on foot to see the impact of reforms on farmers."}, {"cn": "农民虽不富裕，但对未来持乐观态度。", "en": "They were, though not well-off, optimistic about the future."}, {"cn": "1994年，他和他的家人开车穿越中国。", "en": "In 1994, he and his family drove [all the way across] China."}, {"cn": "他们发现“要想富，先修路”的口号简单却有效。", "en": "They found the slogan “Roads [precede] riches” simple but effective."}, {"cn": "2019年，他再次驾车环游中国，途中跟人交流时发现，即使是最偏远地区的居民，都生活得有滋有味，有了新家，水泥路直达家门口，", "en": "In 2019, he drove around China again. The [encounters] with people during his journey showed that they, even those in the most remote areas, were prospering, with new homes, and concrete roads right to their doorsteps."}, {"cn": "还借助世界上覆盖范围最广的互联网络从事着电子商务。", "en": "And they were engaged in e-commerce [by means of] the world's most [extensive] internet system."}]}, {"id": "t3", "title": "Passage 4 · Emerging Adulthood", "gloss": ["访谈", "形成中的；新兴的", "稳定的", "做父母（的责任）", "找出；确认", "典型的", "身份", "有吸引力的", "配偶"], "pairs": [{"cn": "在五年的时间里，通过对来自全国多个城市的18-29岁的300名年轻人的访谈，阿内特教授提出了一个新的人生阶段，即“成人形成期”。", "en": "Working from the [interviews] with 300 young people aged 18 to 29 in cities around the nation over five years, Professor Arnett proposed a new life stage he calls “[emerging] adulthood.”"}, {"cn": "他说“成人形成期”是从青春末期到年轻成人做一份稳定的工作、结婚并担当起做父母的责任这段时间。", "en": "He describes it as the time from the end of adolescence to the young-adult holding a [stable] job, getting married and taking the responsibilities of [parenthood]."}, {"cn": "他找出了几个成人形成期的典型特征，如：对自己身份的探索，不稳定性，以自我为中心，感觉处于两者之间，觉得万事皆有可能。", "en": "He [identified] several features [typical of] emerging adulthood, such as [identity] explorations, instability, self-focus, feeling in-between, and a sense of possibilities."}, {"cn": "阿内特的研究表明形成期成人想从生活中获取很多——一份有吸引力的且能发挥自己才华的工作，并与配偶维系持久的关系。", "en": "Arnett's research shows that emerging adults want a lot out of life — a [fascinating] and personally fulfilling job and a lasting relationship with a [partner]."}]}]};
+const KEY = 'eng-review-v2';
+const store = { rec:{}, shuffle:false, onlyTodo:false, tmode:'sent', draft:{} };
+try{
+  const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if(o){ store.rec = o.rec || {}; store.shuffle = !!o.shuffle; store.onlyTodo = !!o.onlyTodo; store.tmode = o.tmode || 'sent'; store.draft = o.draft || {}; }
+}catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} };
+
+/* ---------------- 工具 ---------------- */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s||'').toLowerCase()
+  .replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"')
+  .replace(/[.,!?;:"()\[\]]/g,' ').replace(/\s+/g,' ').trim();
+function match(val, ans, alts){
+  const v = norm(val); if(!v) return false;
+  const cands = [];
+  String(ans).split('/').forEach(x => cands.push(x));
+  (alts||[]).forEach(x => cands.push(x));
+  return cands.some(c => norm(c) === v);
+}
+let _mctx = null;
+function measureText(s){
+  if(!_mctx) _mctx = document.createElement('canvas').getContext('2d');
+  _mctx.font = '16px Georgia, "Times New Roman", "Songti SC", "SimSun", serif';
+  return _mctx.measureText(s).width;
+}
+function blankWidth(ans){
+  const s = String(ans).split('/')[0];
+  return Math.max(66, Math.ceil(measureText(s)) + 26);
+}
+function rec(id){ return store.rec[id] || null; }
+function mark(id, ok){
+  const p = store.rec[id] || {};
+  store.rec[id] = { ok: ok ? 1 : 0, n: (p.n||0) + 1 };
+  save();
+}
+function unmark(id){ delete store.rec[id]; save(); }
+function shuffleArr(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; }
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.92; speechSynthesis.speak(u); }catch(e){}
+}
+function hintOf(ans){
+  const first = String(ans).split('/')[0];
+  return first.split(' ').map(w => w ? w[0] + '·'.repeat(Math.max(0, w.length-1)) : '').join(' ') + '（' + first.replace(/ /g,'').length + ' 个字母）';
+}
+/* 把 "a [b] c [d]" 渲染为自定义片段 */
+function renderEn(en, rep){
+  let out='', last=0, k=0;
+  en.replace(/\[([^\]]+)\]/g, (m, ph, off) => {
+    out += esc(en.slice(last, off));
+    out += rep(ph, k++);
+    last = off + m.length;
+    return m;
+  });
+  out += esc(en.slice(last));
+  return out;
+}
+
+/* ---------------- 注册表 ---------------- */
+const IDS = { cloze:[], replace:[], bank:[], trans:[] };
+DATA.cloze.forEach(g => g.items.forEach(it => IDS.cloze.push(it.id)));
+DATA.replace.forEach(g => g.items.forEach(it => IDS.replace.push(it.id)));
+DATA.bank.forEach((p, pi) => p.blanks.forEach((b, bi) => IDS.bank.push('b'+pi+'-'+bi)));
+DATA.trans.forEach((t, pi) => {
+  t.pairs.forEach((p, si) => IDS.trans.push('t'+pi+'-s'+si));
+  let k = 0; t.pairs.forEach(p => p.en.replace(/\[([^\]]+)\]/g, () => { IDS.trans.push('t'+pi+'-k'+(k++)); }));
+});
+const ALL = [].concat(IDS.cloze, IDS.replace, IDS.bank, IDS.trans);
+const TOTAL = ALL.length;
+const countOk = ids => ids.filter(id => rec(id) && rec(id).ok === 1).length;
+const wrongIds = () => ALL.filter(id => rec(id) && rec(id).ok === 0);
+const totalOk = () => countOk(ALL);
+
+/* ---------------- 侧栏 ---------------- */
+let curRoute = 'home';
+function ringSVG(ok, total, size, stroke, color, track){
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, p = total ? ok / total : 0;
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'
+    + '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="'+stroke+'"/>'
+    + '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-p))+'" transform="rotate(-90 '+size/2+' '+size/2+')" style="transition:stroke-dashoffset .5s"/>'
+    + '<text x="50%" y="50%" text-anchor="middle" dy=".36em" fill="#fff" font-size="'+(size*0.23)+'" font-weight="700" font-family="system-ui,sans-serif">'+Math.round(p*100)+'%</text>'
+    + '</svg>';
+}
+function refreshSide(){
+  const w = wrongIds().length;
+  const items = [
+    ['home',    '概览',     ''],
+    ['cloze',   '选词填空', countOk(IDS.cloze)+'/'+IDS.cloze.length],
+    ['replace', '同义替换', countOk(IDS.replace)+'/'+IDS.replace.length],
+    ['bank',    '完型填空', countOk(IDS.bank)+'/'+IDS.bank.length],
+    ['trans',   '英译汉',   countOk(IDS.trans)+'/'+IDS.trans.length],
+    ['wrong',   '错题本',   w ? w+'' : '0'],
+  ];
+  $('#nav').innerHTML = items.map(([k, label, n]) => {
+    const alert = k==='wrong' && w>0 ? ' alert' : '';
+    return '<a href="#/'+k+'" class="'+(curRoute===k?'on':'')+'"><span>'+label+'</span>'+(n!=='' ? '<span class="n'+alert+'">'+n+'</span>' : '')+'</a>';
+  }).join('');
+  const ok = totalOk();
+  $('#sideOk').textContent = ok;
+  $('#sideTotal').textContent = TOTAL;
+  $('#sideRing').innerHTML = ringSVG(ok, TOTAL, 56, 6, '#5b7cff', 'rgba(255,255,255,.14)').replace(/^<svg[^>]*>|<\/svg>$/g,'');
+}
+
+/* ---------------- 路由 ---------------- */
+function parseHash(){
+  const h = (location.hash || '#/home').replace(/^#\/?/, '');
+  const parts = h.split('/').filter(Boolean);
+  return { page: parts[0] || 'home', arg: parts[1] || '', arg2: parts[2] || '' };
+}
+function render(){
+  const { page, arg, arg2 } = parseHash();
+  curRoute = page;
+  curIds = null;
+  let html = '';
+  if(page === 'cloze') html = viewCloze(arg);
+  else if(page === 'replace') html = viewReplace(arg);
+  else if(page === 'bank') html = viewBank(arg);
+  else if(page === 'trans') html = viewTrans(arg, arg2);
+  else if(page === 'wrong') html = viewWrong();
+  else html = viewHome();
+  $('#view').innerHTML = html;
+  refreshSide();
+  if(page === 'bank') initBank(arg);
+  updateProg();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- 通用片段 ---------------- */
+function tabsHTML(kind, units, current, progFn){
+  return '<div class="tabs">' + units.map(u => {
+    const [ok, total] = progFn(u);
+    return '<a class="tab '+(u===current?'on':'')+'" href="#/'+kind+'/'+u+'"><span class="dot '+(total && ok===total?'full':'')+'"></span>'+u+'<span class="p">'+ok+'/'+total+'</span></a>';
+  }).join('') + '</div>';
+}
+function toolbarHTML(kind, ids){
+  const ok = countOk(ids);
+  return '<div class="toolbar">'
+    + '<button class="btn sm '+(store.shuffle?'on':'')+'" data-act="shuffle">⇄ 乱序</button>'
+    + '<button class="btn sm '+(store.onlyTodo?'on':'')+'" data-act="onlyTodo">只练未掌握</button>'
+    + '<div class="prog"><i id="progBar" style="width:'+(ids.length? ok/ids.length*100:0)+'%"></i></div>'
+    + '<span class="cnt" id="progCnt">已掌握 <b>'+ok+'</b> / '+ids.length+'</span>'
+    + '<button class="btn sm ghost" data-act="resetUnit">重做本组</button>'
+    + '</div>';
+}
+function setFeedback(card, cls, html){
+  const fb = $('.fb', card);
+  fb.className = 'fb show ' + cls;
+  fb.innerHTML = html;
+}
+function clearFeedback(card){
+  const fb = $('.fb', card);
+  fb.className = 'fb';
+  fb.innerHTML = '';
+}
+function updateProg(){
+  if(!curIds) return;
+  const ok = countOk(curIds);
+  const bar = $('#progBar'), cnt = $('#progCnt');
+  if(bar) bar.style.width = (curIds.length ? ok/curIds.length*100 : 0) + '%';
+  if(cnt) cnt.innerHTML = '已掌握 <b>'+ok+'</b> / '+curIds.length;
+}
+let curIds = null;
+
+/* ================= 首页 ================= */
+function modCard(icon, title, sub, desc, href, units){
+  const rows = units.map(u => {
+    const pct = u.total ? u.ok/u.total*100 : 0;
+    return '<div class="unit-row"><span class="u">'+u.label+'</span><div class="prog"><i style="width:'+pct+'%"></i></div><span class="c">'+u.ok+'/'+u.total+'</span></div>';
+  }).join('');
+  return '<a class="mod" href="'+href+'">'
+    + '<div class="m-top"><div class="m-ico">'+icon+'</div><div><h3>'+title+'</h3><div class="m-sub">'+sub+'</div></div></div>'
+    + '<p class="m-desc">'+desc+'</p>'
+    + (rows ? '<div class="units">'+rows+'</div>' : '')
+    + '</a>';
+}
+function viewHome(){
+  const ok = totalOk();
+  const w = wrongIds().length;
+  const unitRows = g => g.items.map(it => it.id);
+  const cUnits = DATA.cloze.map(g => ({ label:g.unit, ok:countOk(unitRows(g)), total:g.items.length }));
+  const rUnits = DATA.replace.map(g => ({ label:g.unit, ok:countOk(unitRows(g)), total:g.items.length }));
+  const bUnits = DATA.bank.map((p, pi) => ({ label:'0'+(pi+1), ok:countOk(IDS.bank.filter(id => id.startsWith('b'+pi+'-'))), total:p.blanks.length }));
+  const tUnits = DATA.trans.map((t, pi) => ({ label:'0'+(pi+1), ok:countOk(IDS.trans.filter(id => id.startsWith('t'+pi+'-'))), total:t.pairs.length + t.pairs.reduce((s,p) => s + (p.en.match(/\[/g)||[]).length, 0) }));
+  const acc = (() => { const done = ALL.filter(id => rec(id)); if(!done.length) return null; const right = done.filter(id => rec(id).ok===1).length; return Math.round(right/done.length*100); })();
+
+  return '<div class="hero">'
+    + '<div><div class="eyebrow">FINAL REVIEW · 交互练习册</div>'
+    + '<h2>把 '+TOTAL+' 个考点练到条件反射</h2>'
+    + '<p>选词填空 '+IDS.cloze.length+' 题 · 同义替换 '+IDS.replace.length+' 题 · 完型 '+IDS.bank.length+' 空 · 英译汉 '+IDS.trans.length+' 项（逐句 + 关键词）。答错或自评没译出的题自动进入错题本，进度保存在本机浏览器里。</p>'
+    + '<div class="hero-actions"><a class="btn pri" href="#/cloze/U1">开始练习</a><a class="btn" href="#/wrong">错题本'+(w?'（'+w+'）':'')+'</a><a class="btn" href="#/trans/0">英译汉专项</a></div></div>'
+    + '<div style="text-align:center">'+ringSVG(ok, TOTAL, 132, 11, '#6b86ff', 'rgba(255,255,255,.13)')
+    + '<div style="font-size:12px;color:#9fb0e0;margin-top:6px">已掌握 '+ok+' / '+TOTAL+(acc!==null?' · 正确率 '+acc+'%':'')+'</div></div>'
+    + '</div>'
+    + '<div class="mods">'
+    + modCard('✍️','选词填空','61 题 · 4 个单元','按句意和搭配填出所缺的单词或短语，回车即判。首字母提示可救急。','#/cloze/U1', cUnits)
+    + modCard('🔁','同义替换','33 题 · 4 个单元','用括号里给出的词替换句中划线部分，注意时态、单复数和搭配变化。','#/replace/U1', rUnits)
+    + modCard('🧩','完型填空','4 篇 · 44 空','先点词库里的词，再点文中的空；选错可以再点一下换词，最后统一检查。','#/bank/0', bUnits)
+    + modCard('🌏','英译汉（英 → 汉）','4 篇 · 27 句 + 44 个关键词','给英文写中文译文：逐句英译汉、关键词卡片、整篇自测三种模式，先自己译再对照中文参考译文。','#/trans/0', tUnits)
+    + '</div>'
+    + '<div class="foot-note"><span>内容整理自《英语复习（end）.pdf》，答案以原文红色标注为准。</span><button class="btn sm ghost" data-act="resetAll">重置全部进度</button></div>';
+}
+
+/* ================= 选词填空 ================= */
+const clozeOrder = {};
+function findCloze(id){
+  for(const g of DATA.cloze){ const it = g.items.find(x => x.id === id); if(it) return {item:it, unit:g.unit}; }
+  return null;
+}
+function clozeCardHTML(it, unit){
+  const r = rec(it.id);
+  const ok = r && r.ok === 1, bad = r && r.ok === 0;
+  const parts = it.text.split('{{}}');
+  let sent = '';
+  parts.forEach((seg, i) => {
+    sent += esc(seg);
+    if(i < parts.length - 1){
+      const ans = it.answers[i];
+      const val = ok ? ans.split('/')[0] : '';
+      sent += '<input class="blank '+(ok?'ok':'')+'" data-i="'+i+'" value="'+esc(val)+'" '+(ok?'readonly':'')
+        + ' autocomplete="off" autocapitalize="off" spellcheck="false" style="width:'+blankWidth(ans)+'px">';
+    }
+  });
+  return '<div class="card q cloze '+(ok?'done':bad?'failed':'')+'" data-id="'+it.id+'">'
+    + '<div class="q-top"><span class="q-no">'+it.no+'</span><span class="q-tag">'+unit+'</span>'
+    + '<span class="q-status '+(ok?'ok':bad?'bad':'')+'">'+(ok?'✓ 已掌握':bad?'✗ 待复习':'')+'</span></div>'
+    + '<p class="sent">'+sent+'</p>'
+    + '<div class="q-actions">'
+    + (ok ? '' : '<button class="btn sm pri" data-act="check">检查</button><button class="btn sm" data-act="hint">提示</button><button class="btn sm" data-act="reveal">看答案</button>')
+    + '<button class="btn sm ghost" data-act="speak" title="朗读句子">🔊 朗读</button>'
+    + '</div><div class="fb"></div></div>';
+}
+function viewCloze(unit){
+  const g = DATA.cloze.find(x => x.unit === unit) || DATA.cloze[0];
+  unit = g.unit;
+  let items = g.items.slice();
+  if(store.shuffle){
+    if(!clozeOrder[unit] || clozeOrder[unit].length !== items.length) clozeOrder[unit] = shuffleArr(items.map(i => i.id));
+    items = clozeOrder[unit].map(id => g.items.find(x => x.id === id));
+  }
+  if(store.onlyTodo) items = items.filter(it => !(rec(it.id) && rec(it.id).ok === 1));
+  curIds = g.items.map(it => it.id);
+  const list = items.length ? items.map(it => clozeCardHTML(it, unit)).join('')
+    : '<div class="card empty"><b>本组已全部掌握 🎉</b>关掉「只练未掌握」可以回看全部题目。</div>';
+  return '<div class="page-head"><div><div class="eyebrow">PART 01 · 选词填空</div><h2>选词填空</h2>'
+    + '<p class="sub">根据句意和搭配写出所缺的单词或短语，按回车即可检查；答对后按回车跳到下一题。</p></div></div>'
+    + tabsHTML('cloze', DATA.cloze.map(x => x.unit), unit, u => { const gg = DATA.cloze.find(x => x.unit === u); const ids = gg.items.map(i => i.id); return [countOk(ids), ids.length]; })
+    + toolbarHTML('cloze', curIds)
+    + '<div id="list">' + list + '</div>';
+}
+
+/* ================= 同义替换 ================= */
+const repOrder = {};
+function findRep(id){
+  for(const g of DATA.replace){ const it = g.items.find(x => x.id === id); if(it) return {item:it, unit:g.unit}; }
+  return null;
+}
+function splitSeg(t){
+  const m = t.match(/\[\[(.+?)\]\]/);
+  if(!m) return { pre:t, seg:'', post:'' };
+  return { pre:t.slice(0, m.index), seg:m[1], post:t.slice(m.index + m[0].length) };
+}
+function repRewriteHTML(it){
+  const s = splitSeg(it.text);
+  return esc(s.pre) + '<mark>' + esc(it.ans) + '</mark>' + esc(s.post);
+}
+function repCardHTML(it, unit){
+  const r = rec(it.id);
+  const ok = r && r.ok === 1, bad = r && r.ok === 0;
+  const s = splitSeg(it.text);
+  return '<div class="card q rep '+(ok?'done':bad?'failed':'')+'" data-id="'+it.id+'">'
+    + '<div class="q-top"><span class="q-no">'+it.no+'</span><span class="q-tag">'+unit+'</span>'
+    + '<span class="q-status '+(ok?'ok':bad?'bad':'')+'">'+(ok?'✓ 已掌握':bad?'✗ 待复习':'')+'</span></div>'
+    + '<p class="sent">'+esc(s.pre)+'<span class="seg">'+esc(s.seg)+'</span>'+esc(s.post)+'</p>'
+    + '<div class="rep-row"><span class="given">用<b>'+esc(it.word)+'</b>替换划线部分：</span>'
+    + '<input class="blank '+(ok?'ok':'')+'" value="'+esc(ok?it.ans:'')+'" '+(ok?'readonly':'')
+    + ' autocomplete="off" autocapitalize="off" spellcheck="false" style="width:'+blankWidth(it.ans)+'px"></div>'
+    + '<div class="rewrite '+(ok?'show':'')+'">✔ 改写后：'+repRewriteHTML(it)+'</div>'
+    + '<div class="q-actions" style="margin-top:10px">'
+    + (ok ? '' : '<button class="btn sm pri" data-act="check">检查</button><button class="btn sm" data-act="hint">提示</button><button class="btn sm" data-act="reveal">看答案</button>')
+    + '<button class="btn sm ghost" data-act="speak" title="朗读原句">🔊 朗读</button>'
+    + '</div><div class="fb"></div></div>';
+}
+function viewReplace(unit){
+  const g = DATA.replace.find(x => x.unit === unit) || DATA.replace[0];
+  unit = g.unit;
+  let items = g.items.slice();
+  if(store.shuffle){
+    if(!repOrder[unit] || repOrder[unit].length !== items.length) repOrder[unit] = shuffleArr(items.map(i => i.id));
+    items = repOrder[unit].map(id => g.items.find(x => x.id === id));
+  }
+  if(store.onlyTodo) items = items.filter(it => !(rec(it.id) && rec(it.id).ok === 1));
+  curIds = g.items.map(it => it.id);
+  const list = items.length ? items.map(it => repCardHTML(it, unit)).join('')
+    : '<div class="card empty"><b>本组已全部掌握 🎉</b>关掉「只练未掌握」可以回看全部题目。</div>';
+  return '<div class="page-head"><div><div class="eyebrow">PART 02 · 同义替换</div><h2>同义替换</h2>'
+    + '<p class="sub">用括号里给出的词替换句中划线部分，写出替换后的词或短语（注意时态、单复数、冠词和搭配）。</p></div></div>'
+    + tabsHTML('replace', DATA.replace.map(x => x.unit), unit, u => { const gg = DATA.replace.find(x => x.unit === u); const ids = gg.items.map(i => i.id); return [countOk(ids), ids.length]; })
+    + toolbarHTML('replace', curIds)
+    + '<div id="list">' + list + '</div>';
+}
+
+/* ================= 完型填空 ================= */
+let bank = { pi:0, placed:[], sel:null, checked:false, revealed:false };
+function initBank(arg){
+  const pi = Math.max(0, Math.min(DATA.bank.length - 1, parseInt(arg, 10) || 0));
+  if(bank.pi !== pi || bank.placed.length !== DATA.bank[pi].blanks.length){
+    bank = { pi, placed:new Array(DATA.bank[pi].blanks.length).fill(null), sel:null, checked:false, revealed:false };
+  }
+  curIds = DATA.bank[pi].blanks.map((b, bi) => 'b'+pi+'-'+bi);
+  bankAreaRender();
+  updateProg();
+}
+function bankAreaHTML(){
+  const p = DATA.bank[bank.pi];
+  const chips = p.bank.map((w, i) => {
+    const used = bank.placed.includes(i);
+    return '<button class="chip '+(bank.sel===i?'sel':'')+' '+(used?'used':'')+'" data-c="'+i+'">'+esc(w)+'</button>';
+  }).join('');
+  const passage = p.passage.replace(/\{\{(\d+)\}\}/g, (m, idx) => {
+    const bi = +idx, chip = bank.placed[bi], ans = p.blanks[bi];
+    if(chip == null) return '<span class="bk" data-b="'+bi+'" data-n="'+(bi+1)+'"></span>';
+    if(!bank.checked) return '<span class="bk" data-b="'+bi+'">'+esc(p.bank[chip])+'</span>';
+    if(chip === ans.chip) return '<span class="bk ok" data-b="'+bi+'">'+esc(ans.surface)+'</span>';
+    return '<span class="bk bad" data-b="'+bi+'">'+esc(p.bank[chip])+'<span class="fix">→ '+esc(ans.surface)+'</span></span>';
+  });
+  const total = p.blanks.length;
+  const right = p.blanks.filter((b, bi) => bank.placed[bi] === b.chip).length;
+  const filled = bank.placed.filter(x => x != null).length;
+  let status = '';
+  if(bank.revealed){
+    status = '<div class="fb show hint">已显示全部答案，本题记入错题本。点「清空重填」遮住答案，自己再做一遍。</div>';
+  } else if(bank.checked){
+    const wrongs = p.blanks.map((b, bi) => ({b, bi, got:bank.placed[bi]})).filter(x => x.got !== x.b.chip);
+    status = '<div class="fb show '+(right===total?'ok':'bad')+'">答对 <b>'+right+' / '+total+'</b> 空。'
+      + (wrongs.length ? ' 错空订正：' + wrongs.map(x => {
+          const w = p.bank[x.b.chip];
+          const same = x.b.surface.toLowerCase() === w.toLowerCase();
+          return '第 '+(x.bi+1)+' 空应填 <b>'+esc(x.b.surface)+'</b>' + (same ? '' : '（词库原词：'+esc(w)+'）');
+        }).join('；') : ' 全部正确，太稳了！')
+      + '</div>';
+  } else if(filled === 0){
+    status = '<div class="bank-info">先点上方词库选一个词，再点文章里的空格填入；点已填的空可以取回。</div>';
+  }
+  return '<div class="bank">'+chips+'</div>'
+    + '<p class="passage">'+passage+'</p>'
+    + '<div class="q-actions">'
+    + (bank.revealed ? ''
+        : bank.checked ? '<button class="btn sm pri" data-act="bankReveal">显示全部答案</button>'
+                       : '<button class="btn sm pri" data-act="bankCheck">检查答案</button><button class="btn sm" data-act="bankReveal">显示答案</button>')
+    + '<button class="btn sm ghost" data-act="bankClear">' + (bank.revealed || bank.checked ? '清空重填' : '清空') + '</button>'
+    + '<span class="cnt" style="margin-left:auto">已填 <b>'+filled+'</b> / '+total+' 空</span>'
+    + '</div>' + status;
+}
+function bankAreaRender(){
+  const el = $('#bankArea');
+  if(el) el.innerHTML = bankAreaHTML();
+}
+function viewBank(arg){
+  const pi = Math.max(0, Math.min(DATA.bank.length - 1, parseInt(arg, 10) || 0));
+  curIds = DATA.bank[pi].blanks.map((b, bi) => 'b'+pi+'-'+bi);
+  const tabs = DATA.bank.map((p, i) => {
+    const ids = IDS.bank.filter(id => id.startsWith('b'+i+'-'));
+    const ok = countOk(ids);
+    return '<a class="tab '+(i===pi?'on':'')+'" href="#/bank/'+i+'"><span class="dot '+(ok===ids.length?'full':'')+'"></span>0'+(i+1)+'<span class="p">'+ok+'/'+ids.length+'</span></a>';
+  }).join('');
+  return '<div class="page-head"><div><div class="eyebrow">PART 03 · 完型填空</div><h2>完型填空</h2>'
+    + '<p class="sub">词库里的词比空多，会有干扰项；同一篇里每个词只能用一次。检查后错空会直接标出正确形式。</p></div></div>'
+    + '<div class="tabs">'+tabs+'</div>'
+    + '<div class="card" style="padding:16px 20px 18px"><div class="bank-info" style="margin-bottom:12px;font-weight:600;color:#3a4560;font-size:13.5px">'+esc(DATA.bank[pi].title)+'</div>'
+    + '<div id="bankArea"></div></div>'
+    + '<div class="toolbar" style="margin-top:14px"><div class="prog"><i id="progBar" style="width:0%"></i></div><span class="cnt" id="progCnt"></span><button class="btn sm ghost" data-act="resetUnit">重做本篇</button></div>';
+}
+function bankCheck(){
+  const p = DATA.bank[bank.pi];
+  const empty = bank.placed.filter(x => x == null).length;
+  if(empty > 0 && !confirm('还有 ' + empty + ' 个空没填，确定要检查吗？')) return;
+  bank.checked = true;
+  p.blanks.forEach((b, bi) => mark('b'+bank.pi+'-'+bi, bank.placed[bi] === b.chip));
+  bankAreaRender(); updateProg(); refreshSide();
+}
+function bankReveal(){
+  const p = DATA.bank[bank.pi];
+  bank.placed = p.blanks.map(b => b.chip);
+  bank.checked = true; bank.revealed = true; bank.sel = null;
+  p.blanks.forEach((b, bi) => { const id = 'b'+bank.pi+'-'+bi; if(!(rec(id) && rec(id).ok === 1)) mark(id, false); });
+  bankAreaRender(); updateProg(); refreshSide();
+}
+
+/* ================= 英译汉（英 → 汉） ================= */
+function transKwList(pi){
+  const t = DATA.trans[pi]; const out = [];
+  t.pairs.forEach((p, si) => {
+    let inSent = 0;
+    p.en.replace(/\[([^\]]+)\]/g, (m, ph) => {
+      const k = out.length;
+      out.push({ k, si, inSent: inSent++, ph, gloss: (t.gloss || [])[k] || '', id: 't'+pi+'-k'+k });
+      return m;
+    });
+  });
+  return out;
+}
+function transStats(pi){
+  const ids = IDS.trans.filter(id => id.startsWith('t'+pi+'-'));
+  return [countOk(ids), ids.length];
+}
+function trStatusHTML(r, okText){
+  const ok = r && r.ok === 1, bad = r && r.ok === 0;
+  return '<span class="q-status '+(ok?'ok':bad?'bad':'')+'">'+(ok?okText:bad?'✗ 待复习':'')+'</span>';
+}
+function trSentCard(p, si, pi, t){
+  const id = 't'+pi+'-s'+si, r = rec(id), ok = r && r.ok === 1, bad = r && r.ok === 0;
+  return '<div class="card tr '+(ok?'done':bad?'failed':'')+'" data-id="'+id+'">'
+    + '<div class="q-top"><span class="q-no">'+(si+1)+'</span><span class="q-tag">'+esc(t.title.split(' · ')[0])+'</span>'+trStatusHTML(r,'✓ 译对了')+'</div>'
+    + '<div class="tr-en">'+renderEn(p.en, ph => '<mark>'+esc(ph)+'</mark>')+'</div>'
+    + (r ? '' : '<div class="q-actions" style="margin-top:10px"><button class="btn sm pri" data-act="revealRef">显示参考译文</button><span class="cnt">先自己译成中文，再对照</span></div>')
+    + '<div class="tr-cn'+(r?'':' hidden')+'">'
+    +   '<div class="tr-cn-label">参考译文</div><div class="tr-cn-text">'+esc(p.cn)+'</div>'
+    +   '<div class="q-actions" style="margin-top:10px"><span class="cnt">这句你译出来了吗？</span>'
+    +     '<button class="btn sm assess'+(ok?' on':'')+'" data-act="assess" data-ok="1">✓ 译对了</button>'
+    +     '<button class="btn sm assess'+(bad?' on':'')+'" data-act="assess" data-ok="0">✗ 没译对</button>'
+    +   '</div>'
+    + '</div></div>';
+}
+function trKwCard(kw, pi, t){
+  const r = rec(kw.id), ok = r && r.ok === 1, bad = r && r.ok === 0;
+  const ctx = t.pairs[kw.si].en;
+  const ctxHtml = renderEn(ctx, (ph, idx) => idx === kw.inSent ? '<mark>'+esc(ph)+'</mark>' : esc(ph));
+  return '<div class="card kwc2 '+(ok?'done':bad?'failed':'')+'" data-id="'+kw.id+'">'
+    + '<div class="q-top"><span class="q-no">'+(kw.k+1)+'</span><span class="q-tag">'+esc(t.title.split(' · ')[0])+'</span>'+trStatusHTML(r,'✓ 记住了')+'</div>'
+    + '<div class="kw-en"><mark>'+esc(kw.ph)+'</mark></div>'
+    + '<div class="kw-ctx">'+ctxHtml+'</div>'
+    + (r ? '' : '<div class="q-actions" style="margin-top:10px"><button class="btn sm pri" data-act="revealRef">显示中文</button><span class="cnt">先想它的中文意思</span></div>')
+    + '<div class="kw-cn'+(r?'':' hidden')+'">'
+    +   '<div class="kw-gloss">'+esc(kw.gloss)+'</div>'
+    +   '<div class="kw-cnsent"><b>该句参考译文：</b>'+esc(t.pairs[kw.si].cn)+'</div>'
+    +   '<div class="q-actions" style="margin-top:10px"><span class="cnt">记住了吗？</span>'
+    +     '<button class="btn sm assess'+(ok?' on':'')+'" data-act="assess" data-ok="1">✓ 记住了</button>'
+    +     '<button class="btn sm assess'+(bad?' on':'')+'" data-act="assess" data-ok="0">✗ 没记住</button>'
+    +   '</div>'
+    + '</div></div>';
+}
+function viewTrans(arg, arg2){
+  const pi = Math.max(0, Math.min(DATA.trans.length - 1, parseInt(arg, 10) || 0));
+  if(arg2 === 'kw' || arg2 === 'sent' || arg2 === 'full') store.tmode = arg2;
+  const mode = store.tmode || 'sent';
+  const t = DATA.trans[pi];
+  curIds = IDS.trans.filter(id => id.startsWith('t'+pi+'-'));
+
+  const tabs = DATA.trans.map((tt, i) => {
+    const [ok, total] = transStats(i);
+    return '<a class="tab '+(i===pi?'on':'')+'" href="#/trans/'+i+'/'+mode+'"><span class="dot '+(ok===total?'full':'')+'"></span>第 '+(i+1)+' 篇<span class="p">'+ok+'/'+total+'</span></a>';
+  }).join('');
+  const modes = [['sent','逐句英译汉'],['kw','关键词卡片'],['full','整篇自测']].map(([k, label]) =>
+    '<button class="mode '+(mode===k?'on':'')+'" data-act="tmode" data-mode="'+k+'">'+label+'</button>').join('');
+
+  let body = '';
+  if(mode === 'sent'){
+    body = '<div class="toolbar"><div class="prog"><i id="progBar" style="width:0%"></i></div><span class="cnt" id="progCnt"></span>'
+      + '<button class="btn sm" data-act="revealAllRef">全部显示参考译文</button></div>'
+      + t.pairs.map((p, si) => trSentCard(p, si, pi, t)).join('');
+  } else if(mode === 'kw'){
+    const kws = transKwList(pi);
+    body = '<div class="toolbar"><div class="prog"><i id="progBar" style="width:0%"></i></div><span class="cnt" id="progCnt"></span>'
+      + '<button class="btn sm" data-act="revealAllRef">全部显示中文</button></div>'
+      + kws.map(kw => trKwCard(kw, pi, t)).join('');
+  } else {
+    const enAll = t.pairs.map(p => p.en).join(' ');
+    const cnAll = t.pairs.map(p => p.cn).join('');
+    const kws = transKwList(pi);
+    body = '<div class="card">'
+      + '<div class="cn-block"><span class="tag">英文原文</span><div class="en-para">'+renderEn(enAll, ph => '<mark>'+esc(ph)+'</mark>')+'</div></div>'
+      + '<textarea class="draft" id="draft" placeholder="在这里写出你的中文译文（只保存在本机）……">'+esc(store.draft[pi] || '')+'</textarea>'
+      + '<div class="q-actions"><button class="btn pri" data-act="draftReveal">对照参考译文</button><button class="btn ghost" data-act="draftClear">清空草稿</button></div>'
+      + '<div class="ref hidden" id="ref"><h4>参考译文</h4><div class="cn-ref">'+esc(cnAll)+'</div>'
+      + '<h4 style="margin-top:14px">关键词（'+kws.length+' 个）</h4><div class="kw-chips">'+kws.map(k => '<span><b>'+esc(k.ph)+'</b>'+esc(k.gloss)+'</span>').join('')+'</div></div>'
+      + '</div>';
+  }
+  return '<div class="page-head"><div><div class="eyebrow">PART 04 · 英译汉（最后一题）</div><h2>英译汉</h2>'
+    + '<p class="sub">最后一题是<b>英译汉</b>：给英文句子／段落写出中文译文。黄色高亮是原文重点标注的关键表达，先自己译，再对照中文参考译文自评。</p></div></div>'
+    + '<div class="tabs">'+tabs+'</div>'
+    + '<div class="modes">'+modes+'</div>'
+    + body;
+}
+
+/* ================= 错题本 ================= */
+function itemInfo(id){
+  if(id[0] === 'c'){
+    const unit = 'U' + id[1];
+    const g = DATA.cloze.find(x => x.unit === unit);
+    const it = g.items.find(x => x.id === id);
+    return { kind:'选词填空 · ' + unit, no:'第 ' + it.no + ' 题', href:'#/cloze/' + unit, txt:it.text.replace(/\{\{\}\}/g, ' ______ '), ans:it.answers.join(' / ') };
+  }
+  if(id[0] === 's'){
+    const unit = 'U' + id[1];
+    const g = DATA.replace.find(x => x.unit === unit);
+    const it = g.items.find(x => x.id === id);
+    const s = splitSeg(it.text);
+    return { kind:'同义替换 · ' + unit, no:'第 ' + it.no + ' 题', href:'#/replace/' + unit, txt:s.pre + ' [' + s.seg + '] ' + s.post, ans:it.ans + '（提示词：' + it.word + '）' };
+  }
+  if(id[0] === 'b'){
+    const [pi, bi] = id.slice(1).split('-').map(Number);
+    const p = DATA.bank[pi];
+    const plain = p.passage.replace(/\{\{(\d+)\}\}/g, (m, idx) => +idx === bi ? ' ______ ' : p.blanks[+idx].surface);
+    const pos = plain.indexOf('______');
+    let a = Math.max(0, pos - 130), b = Math.min(plain.length, pos + 130);
+    if(a > 0){ const sp = plain.indexOf(' ', a); if(sp > 0 && sp < pos) a = sp + 1; }
+    if(b < plain.length){ const sp = plain.lastIndexOf(' ', b); if(sp > pos) b = sp; }
+    const txt = (a > 0 ? '… ' : '') + plain.slice(a, b).trim() + (b < plain.length ? ' …' : '');
+    const surface = p.blanks[bi].surface, word = p.bank[p.blanks[bi].chip];
+    return { kind:'完型填空 · 第 ' + (pi+1) + ' 篇', no:'第 ' + (bi+1) + ' 空', href:'#/bank/' + pi, txt,
+      ans: surface + (surface.toLowerCase() === word.toLowerCase() ? '' : '（词库原词：' + word + '）') };
+  }
+  const m = id.match(/^t(\d+)-([sk])(\d+)$/);
+  const pi = +m[1], kind = m[2], idx = +m[3];
+  const t = DATA.trans[pi];
+  if(kind === 's'){
+    const p = t.pairs[idx];
+    return { kind:'英译汉 · 第 ' + (pi+1) + ' 篇', no:'第 ' + (idx+1) + ' 句', href:'#/trans/' + pi + '/sent',
+      txt:p.en.replace(/\[|\]/g, ''), ans:p.cn };
+  }
+  const kw = transKwList(pi)[idx];
+  return { kind:'英译汉 · 第 ' + (pi+1) + ' 篇', no:'关键词 ' + (idx+1), href:'#/trans/' + pi + '/kw',
+    txt:kw.ph, ans:kw.gloss + '　（' + t.pairs[kw.si].cn + '）' };
+}
+function viewWrong(){
+  const ids = wrongIds();
+  curIds = null;
+  if(!ids.length){
+    return '<div class="page-head"><div><div class="eyebrow">REVIEW · 错题本</div><h2>错题本</h2><p class="sub">答错或点过「看答案」的题会自动收进来，重新答对后自动移出。</p></div></div>'
+      + '<div class="card empty"><b>暂时没有错题</b>去练习几组，答错的题会出现在这里。</div>';
+  }
+  const rows = ids.map(id => {
+    const info = itemInfo(id);
+    return '<div class="wrow" data-id="'+id+'">'
+      + '<div class="w-main"><div class="w-meta">'+info.kind+' · '+info.no+'</div>'
+      + '<div class="w-txt">'+esc(info.txt)+'</div>'
+      + '<div class="w-ans">答案：'+esc(info.ans)+'</div></div>'
+      + '<div class="w-btns"><button class="btn sm" data-act="peek">看答案</button><a class="btn sm pri" href="'+info.href+'" data-act="redo" data-id="'+id+'">重练</a></div>'
+      + '</div>';
+  }).join('');
+  return '<div class="page-head"><div><div class="eyebrow">REVIEW · 错题本</div><h2>错题本</h2><p class="sub">共 '+ids.length+' 题待复习。答错或点过「看答案」的题会自动收进来，重新答对后自动移出。</p></div></div>'
+    + '<div class="toolbar"><button class="btn sm" data-act="peekAll">显示全部答案</button><span class="cnt" style="margin-left:auto">共 '+ids.length+' 题</span></div>'
+    + rows;
+}
+
+/* ================= 交互 ================= */
+function checkCloze(card, item){
+  const inputs = $$('.blank', card);
+  let all = true;
+  inputs.forEach((inp, i) => {
+    const ok = match(inp.value, item.answers[i]);
+    inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+    if(!ok) all = false;
+  });
+  if(all){
+    mark(item.id, true);
+    card.classList.add('done'); card.classList.remove('failed');
+    $('.q-status', card).className = 'q-status ok'; $('.q-status', card).textContent = '✓ 已掌握';
+    $('.q-no', card).style.cssText = '';
+    inputs.forEach(inp => inp.readOnly = true);
+    $('.q-actions', card).innerHTML = '<button class="btn sm ghost" data-act="speak">🔊 朗读</button><span class="cnt" style="margin-left:6px">答对了，回车跳到下一题</span>';
+    setFeedback(card, 'ok', '回答正确。');
+    updateProg(); refreshSide();
+  } else {
+    mark(item.id, false);
+    card.classList.add('failed'); card.classList.remove('done');
+    $('.q-status', card).className = 'q-status bad'; $('.q-status', card).textContent = '✗ 待复习';
+    setFeedback(card, 'bad', '还不对，正确答案：<b>'+esc(item.answers.join(' / '))+'</b>'
+      + '<button class="btn sm" data-act="retry">再试一次</button>');
+    updateProg(); refreshSide();
+  }
+}
+function revealCloze(card, item){
+  const inputs = $$('.blank', card);
+  inputs.forEach((inp, i) => { inp.value = item.answers[i].split('/')[0]; inp.classList.remove('ok'); inp.classList.add('bad'); });
+  mark(item.id, false);
+  card.classList.add('failed'); card.classList.remove('done');
+  $('.q-status', card).className = 'q-status bad'; $('.q-status', card).textContent = '✗ 待复习';
+  setFeedback(card, 'bad', '已显示答案（本题记入错题本，稍后要能默写出来）<button class="btn sm" data-act="retry">再试一次</button>');
+  updateProg(); refreshSide();
+}
+function retryCloze(card, item){
+  $$('.blank', card).forEach(inp => { inp.value = ''; inp.classList.remove('ok','bad'); });
+  clearFeedback(card);
+  const first = $('.blank', card); if(first) first.focus();
+}
+function focusNextBlank(card, sel){
+  const cards = $$(sel || '.q.cloze', $('#list'));
+  const i = cards.indexOf(card);
+  for(let j = i + 1; j < cards.length; j++){
+    const inp = $('.blank:not([readonly])', cards[j]);
+    if(inp){ inp.focus(); inp.scrollIntoView({ block:'center', behavior:'smooth' }); return; }
+  }
+}
+function checkRep(card, item){
+  const inp = $('.blank', card);
+  const ok = match(inp.value, item.ans, [item.word].concat(item.alt || []));
+  if(ok){
+    mark(item.id, true);
+    inp.classList.remove('bad'); inp.classList.add('ok'); inp.readOnly = true; inp.value = item.ans;
+    card.classList.add('done'); card.classList.remove('failed');
+    $('.q-status', card).className = 'q-status ok'; $('.q-status', card).textContent = '✓ 已掌握';
+    $('.rewrite', card).classList.add('show');
+    $('.q-actions', card).innerHTML = '<button class="btn sm ghost" data-act="speak">🔊 朗读</button>';
+    setFeedback(card, 'ok', '回答正确。' + (item.note ? '（' + esc(item.note) + '）' : ''));
+    updateProg(); refreshSide();
+  } else {
+    mark(item.id, false);
+    inp.classList.remove('ok'); inp.classList.add('bad');
+    card.classList.add('failed'); card.classList.remove('done');
+    $('.q-status', card).className = 'q-status bad'; $('.q-status', card).textContent = '✗ 待复习';
+    setFeedback(card, 'bad', '还不对，正确答案：<b>'+esc(item.ans)+'</b>' + (item.note ? '　提示：' + esc(item.note) : '')
+      + '<button class="btn sm" data-act="retry">再试一次</button>');
+    updateProg(); refreshSide();
+  }
+}
+function revealRep(card, item){
+  const inp = $('.blank', card);
+  inp.value = item.ans; inp.classList.remove('ok'); inp.classList.add('bad'); inp.readOnly = true;
+  card.classList.add('failed'); card.classList.remove('done');
+  $('.q-status', card).className = 'q-status bad'; $('.q-status', card).textContent = '✗ 待复习';
+  $('.rewrite', card).classList.add('show');
+  mark(item.id, false);
+  setFeedback(card, 'bad', '已显示答案（本题记入错题本）' + (item.note ? '　提示：' + esc(item.note) : '') + '<button class="btn sm" data-act="retry">再试一次</button>');
+  updateProg(); refreshSide();
+}
+function retryRep(card, item){
+  const inp = $('.blank', card);
+  inp.value = ''; inp.classList.remove('ok','bad'); inp.readOnly = false;
+  $('.rewrite', card).classList.remove('show');
+  clearFeedback(card); inp.focus();
+}
+$('#view').addEventListener('click', (e) => {
+  const actEl = e.target.closest('[data-act]');
+  const act = actEl ? actEl.dataset.act : '';
+  const card = e.target.closest('.q');
+  const page = curRoute;
+
+  /* --- 通用 --- */
+  if(act === 'shuffle'){ store.shuffle = !store.shuffle; save(); render(); return; }
+  if(act === 'onlyTodo'){ store.onlyTodo = !store.onlyTodo; save(); render(); return; }
+  if(act === 'resetUnit'){
+    if(!curIds) return;
+    if(!confirm('确定要清空本组的掌握记录吗？')) return;
+    curIds.forEach(id => delete store.rec[id]); save();
+    if(page === 'bank'){ bank.placed = new Array(DATA.bank[bank.pi].blanks.length).fill(null); bank.checked = false; bank.revealed = false; bank.sel = null; bankAreaRender(); updateProg(); }
+    else render();
+    refreshSide(); return;
+  }
+  if(act === 'resetAll'){
+    if(!confirm('确定要重置全部练习进度吗？此操作不可恢复。')) return;
+    store.rec = {}; store.draft = {}; save(); render(); return;
+  }
+  if(act === 'speak'){
+    let text = '';
+    if(card && card.classList.contains('cloze')){
+      const found = findCloze(card.dataset.id);
+      text = found.item.text.split('{{}}').map((seg, i) => i === 0 ? seg : found.item.answers[i-1].split('/')[0] + seg).join('');
+    } else if(card && card.classList.contains('rep')){
+      const found = findRep(card.dataset.id);
+      text = found.item.text.replace(/\[\[(.+?)\]\]/g, (m, s) => found.item.ans);
+    }
+    if(text) speak(text);
+    return;
+  }
+
+  /* --- 选词填空 / 同义替换 --- */
+  if(card && card.classList.contains('cloze')){
+    const found = findCloze(card.dataset.id); const item = found.item;
+    if(act === 'check'){ checkCloze(card, item); return; }
+    if(act === 'hint'){
+      const pat = item.answers.map(a => hintOf(a)).join('　');
+      setFeedback(card, 'hint', '提示：<b>' + esc(pat) + '</b>　（首字母 + 字母数）');
+      const first = $('.blank:not([readonly])', card); if(first) first.focus();
+      return;
+    }
+    if(act === 'reveal'){ revealCloze(card, item); return; }
+    if(act === 'retry'){ retryCloze(card, item); return; }
+  }
+  if(card && card.classList.contains('rep')){
+    const found = findRep(card.dataset.id); const item = found.item;
+    if(act === 'check'){ checkRep(card, item); return; }
+    if(act === 'hint'){
+      setFeedback(card, 'hint', '提示：<b>' + esc(hintOf(item.ans)) + '</b>　' + (item.note ? '（' + esc(item.note) + '）' : ''));
+      const inp = $('.blank', card); if(inp && !inp.readOnly) inp.focus();
+      return;
+    }
+    if(act === 'reveal'){ revealRep(card, item); return; }
+    if(act === 'retry'){ retryRep(card, item); return; }
+  }
+
+  /* --- 完型 --- */
+  if(page === 'bank'){
+    const chip = e.target.closest('.chip');
+    const bk = e.target.closest('.bk');
+    if(chip){
+      const i = +chip.dataset.c;
+      if(bank.placed.includes(i)) return;
+      bank.sel = (bank.sel === i) ? null : i;
+      if(bank.checked) bank.checked = false;
+      bank.revealed = false;
+      bankAreaRender(); return;
+    }
+    if(bk){
+      const bi = +bk.dataset.b;
+      if(bank.checked) return;
+      if(bank.sel != null){
+        bank.placed[bi] = bank.sel; bank.sel = null;
+      } else if(bank.placed[bi] != null){
+        bank.placed[bi] = null;
+      }
+      bankAreaRender(); return;
+    }
+    if(act === 'bankCheck'){ bankCheck(); return; }
+    if(act === 'bankReveal'){ bankReveal(); return; }
+    if(act === 'bankClear'){
+      bank.placed = new Array(DATA.bank[bank.pi].blanks.length).fill(null);
+      bank.checked = false; bank.revealed = false; bank.sel = null; bankAreaRender(); return;
+    }
+  }
+
+  /* --- 英译汉 --- */
+  if(page === 'trans'){
+    if(act === 'tmode'){
+      store.tmode = actEl.dataset.mode; save();
+      location.hash = '#/trans/' + (parseInt(parseHash().arg, 10) || 0) + '/' + store.tmode;
+      return;
+    }
+    if(act === 'revealRef'){
+      const box = actEl.closest('[data-id]');
+      const panel = box ? $('.tr-cn, .kw-cn', box) : null;
+      if(panel) panel.classList.remove('hidden');
+      if(actEl.parentElement) actEl.parentElement.style.display = 'none';
+      return;
+    }
+    if(act === 'revealAllRef'){
+      $$('.tr-cn, .kw-cn').forEach(el => el.classList.remove('hidden'));
+      $$('[data-act="revealRef"]').forEach(b => b.parentElement.style.display = 'none');
+      return;
+    }
+    if(act === 'assess'){
+      const box = actEl.closest('[data-id]'); if(!box) return;
+      const id = box.dataset.id, ok = actEl.dataset.ok === '1';
+      mark(id, ok);
+      box.classList.toggle('done', ok); box.classList.toggle('failed', !ok);
+      const st = $('.q-status', box);
+      if(st){ st.className = 'q-status ' + (ok ? 'ok' : 'bad'); st.textContent = ok ? (id.indexOf('-s') > -1 ? '✓ 译对了' : '✓ 记住了') : '✗ 待复习'; }
+      $$('.assess', box).forEach(b => b.classList.toggle('on', b === actEl));
+      updateProg(); refreshSide();
+      return;
+    }
+    if(act === 'draftReveal'){ const ref = $('#ref'); if(ref) ref.classList.remove('hidden'); return; }
+    if(act === 'draftClear'){
+      const d = $('#draft'); if(d){ d.value = ''; }
+      const pi = parseInt(parseHash().arg, 10) || 0; delete store.draft[pi]; save(); return;
+    }
+  }
+
+  /* --- 错题本 --- */
+  if(act === 'peek'){
+    const row = e.target.closest('.wrow'); if(!row) return;
+    const a = $('.w-ans', row); a.classList.toggle('show');
+    actEl.textContent = a.classList.contains('show') ? '收起' : '看答案';
+    return;
+  }
+  if(act === 'peekAll'){
+    $$('.wrow .w-ans').forEach(a => a.classList.add('show'));
+    $$('.wrow [data-act="peek"]').forEach(b => b.textContent = '收起');
+    return;
+  }
+  if(act === 'redo'){
+    const id = actEl.dataset.id;
+    if(id){ delete store.rec[id]; save(); }
+    /* 让默认跳转生效，随后 render 会更新侧栏 */
+    setTimeout(() => { refreshSide(); }, 0);
+    return;
+  }
+});
+
+$('#view').addEventListener('keydown', (e) => {
+  if(e.key !== 'Enter') return;
+  const inp = e.target.closest('input.blank'); if(!inp) return;
+  e.preventDefault();
+  const card = inp.closest('.q'); if(!card) return;
+  if(card.classList.contains('cloze')){
+    const item = findCloze(card.dataset.id).item;
+    if(card.classList.contains('done')){ focusNextBlank(card, '.q.cloze'); return; }
+    const inputs = $$('.blank', card);
+    const idx = inputs.indexOf(inp);
+    if(idx > -1 && idx < inputs.length - 1 && match(inp.value, item.answers[idx])){ inputs[idx + 1].focus(); return; }
+    checkCloze(card, item);
+  } else if(card.classList.contains('rep')){
+    const item = findRep(card.dataset.id).item;
+    if(card.classList.contains('done')){ focusNextBlank(card, '.q.rep'); return; }
+    checkRep(card, item);
+  }
+});
+$('#view').addEventListener('input', (e) => {
+  const t = e.target;
+  if(t && t.id === 'draft'){
+    const pi = parseInt(parseHash().arg, 10) || 0;
+    store.draft[pi] = t.value; save();
+  }
+});
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
