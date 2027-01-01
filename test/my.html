@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>马原期末背诵 · 互动复习</title>
+<style>
+:root{
+  --paper:#f3efe6; --card:#fffdf9; --ink:#20242c; --ink2:#4b5563; --muted:#7f8798;
+  --line:#e2dbcb; --line2:#efe9db;
+  --blue:#2e5c9a; --navy:#1f3864; --red:#bf3b2b; --green:#2e7d5b; --amber:#a9761a;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --shadow:0 1px 2px rgba(31,56,100,.05),0 14px 34px -20px rgba(31,56,100,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font-family:var(--sans); line-height:1.6;
+  background:
+    radial-gradient(1200px 620px at 12% -12%, #fcf8ef 0%, rgba(252,248,239,0) 62%),
+    radial-gradient(900px 520px at 98% -4%, #eaf0f7 0%, rgba(234,240,247,0) 58%),
+    var(--paper);
+  background-attachment:fixed;
+}
+button{font-family:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 90px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  background:rgba(243,239,230,.84); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(226,219,203,.8);
+}
+.topbar-in{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.seal{
+  width:38px;height:38px;border-radius:9px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(160deg,#2e5c9a,#1f3864); color:#fff; font-family:var(--serif);
+  font-weight:700; font-size:13px; letter-spacing:1px; line-height:1.05; text-align:center;
+  box-shadow:0 6px 14px -8px rgba(31,56,100,.9);
+}
+.brand b{display:block;font-size:15px;letter-spacing:.02em}
+.brand small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.03em}
+.tabs{display:flex;gap:4px;margin-left:auto;background:#eae4d6;border-radius:12px;padding:3px}
+.tabs button{
+  border:0;background:transparent;color:var(--ink2);padding:7px 15px;border-radius:9px;
+  font-size:13.5px;cursor:pointer;transition:.16s;white-space:nowrap;
+}
+.tabs button:hover{color:var(--navy)}
+.tabs button.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(31,56,100,.14)}
+
+/* ---------- 通用 ---------- */
+.view{display:none;animation:fade .28s ease}
+.view.on{display:block}
+@keyframes fade{from{transform:translateY(8px)}to{transform:none}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 30px;
+  box-shadow:var(--shadow);
+}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--blue);font-weight:600;margin:0 0 10px}
+.btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;
+  padding:11px 20px;font-size:14.5px;cursor:pointer;transition:.16s;
+}
+.btn:hover{border-color:#c9bfa9;transform:translateY(-1px)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 10px 22px -12px rgba(31,56,100,.85)}
+.btn.navy:hover{background:#27467a}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 13px;font-size:13px;border-radius:10px}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+.b-new{background:#f0ece2;color:#7b7466;border-color:#e3dccd}
+.b-0{background:#fbecea;color:var(--red);border-color:#f1cfc9}
+.b-1{background:#fbf3e0;color:var(--amber);border-color:#eedfbc}
+.b-2{background:#e8f3ee;color:var(--green);border-color:#c9e3d6}
+.b-2,.b-0,.b-1{font-weight:600}
+
+/* ---------- 首页 ---------- */
+.hero{padding:46px 4px 26px}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(30px,5vw,44px);line-height:1.22;margin:0 0 14px;
+  color:var(--navy);font-weight:700;letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{max-width:600px;color:var(--ink2);font-size:15.5px;margin:0 0 18px}
+.exam-strip{
+  display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--ink2);
+  background:#fbf8f0;border:1px dashed #d9cfb9;border-radius:12px;padding:9px 15px;margin-bottom:22px;
+}
+.exam-strip b{color:var(--navy);font-weight:600}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+
+.sec-title{display:flex;align-items:baseline;gap:10px;margin:34px 0 14px}
+.sec-title h2{font-family:var(--serif);font-size:19px;margin:0;color:var(--navy)}
+.sec-title span{font-size:12.5px;color:var(--muted)}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scard{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;
+  cursor:pointer;transition:.18s;text-align:left;
+}
+.scard:hover{transform:translateY(-2px);border-color:#d3c8b2;box-shadow:var(--shadow)}
+.scard .n{font-family:var(--serif);font-size:16px;color:var(--navy);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.scard .n small{font-family:var(--sans);color:var(--muted);font-weight:400;font-size:12px}
+.scard .mastered{font-size:12.5px;color:var(--ink2);margin:8px 0 9px}
+.scard .mastered b{color:var(--navy);font-size:15px}
+.bar{height:7px;background:#eae3d4;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2e5c9a,#5b8fd0);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.scard .mini{margin-top:9px;font-size:11.5px;color:var(--muted);display:flex;gap:9px;flex-wrap:wrap}
+
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;align-items:start}
+.today-list{list-style:none;margin:0;padding:0}
+.today-list li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px dashed var(--line2);font-size:14px}
+.today-list li:last-child{border-bottom:0}
+.today-list .dot{width:6px;height:6px;border-radius:99px;background:var(--red);flex:none}
+.today-list .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.today-list .t:hover{color:var(--blue)}
+.empty-tip{color:var(--ink2);font-size:14px;margin:6px 0}
+.tips{font-size:13.5px;color:var(--ink2);padding-left:18px;margin:0}
+.tips li{margin-bottom:7px}
+.tips b{color:var(--navy);font-weight:600}
+.foot{margin-top:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0}
+.linkbtn:hover{color:var(--red)}
+
+/* ---------- 背诵 ---------- */
+.study-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 12px}
+.seg{display:inline-flex;background:#eae4d6;border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:8px;font-size:13.5px;color:var(--ink2);cursor:pointer;transition:.14s;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(31,56,100,.12)}
+.seg-label{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-right:2px}
+.ctrl-group{display:inline-flex;align-items:center;gap:6px}
+select.ord{
+  appearance:none;border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 30px 8px 12px;
+  font-size:13.5px;color:var(--ink);cursor:pointer;font-family:inherit;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%237f8798'/></svg>");
+  background-repeat:no-repeat;background-position:right 11px center;
+}
+.ctrl-spacer{flex:1}
+.progress-line{display:flex;align-items:center;gap:12px;margin:4px 2px 12px;font-size:12.5px;color:var(--muted)}
+.progress-line .bar{flex:1}
+
+.study-card{position:relative;overflow:hidden}
+.study-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,#2e5c9a,#bf3b2b);opacity:.75;
+}
+.card-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.card-head .no{font-family:var(--serif);font-size:13px;color:var(--blue);font-weight:700;letter-spacing:.06em}
+.card-head .sec{font-size:12px;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px;letter-spacing:.04em}
+.card-head .grow{flex:1}
+
+.q{font-family:var(--serif);font-size:clamp(21px,2.6vw,27px);line-height:1.5;color:var(--navy);font-weight:700;margin:0 0 4px;letter-spacing:.01em}
+.q.small{font-size:18px;margin-bottom:14px}
+.q-hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+
+.answer{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+.answer.hidden{display:none}
+.answer.show{animation:ansIn .32s ease}
+@keyframes ansIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.txt{font-family:var(--serif);font-size:17px;line-height:1.95;color:#242a33;letter-spacing:.012em}
+.txt p{margin:0 0 .5em}
+.txt p:last-child{margin-bottom:0}
+.txt .kw{color:var(--red);font-weight:700}
+.txt .lead{color:var(--ink2)}
+.note{margin-top:14px;font-size:12.5px;color:var(--muted);background:#faf7ef;border:1px dashed var(--line);border-radius:10px;padding:7px 12px;display:inline-block}
+
+.blank{
+  display:inline-block;position:relative;border-radius:6px;padding:0 4px;margin:0 2px;min-width:3.1em;text-align:center;
+  background:rgba(191,59,43,.07);box-shadow:inset 0 -2px 0 rgba(191,59,43,.34);
+  cursor:pointer;transition:background .16s,box-shadow .16s,min-width .16s;vertical-align:baseline;
+}
+.blank .ph{color:#b9553f;font-family:var(--sans);font-size:.78em;letter-spacing:.08em;opacity:.85;font-weight:600}
+.blank .w{display:none;color:var(--red);font-weight:700}
+.blank:hover{background:rgba(191,59,43,.15)}
+.blank.on{background:transparent;box-shadow:none;padding:0 1px;min-width:0}
+.blank.on .ph{display:none}
+.blank.on .w{display:inline;animation:pop .22s ease}
+@keyframes pop{0%{opacity:0;transform:translateY(3px)}100%{opacity:1;transform:none}}
+
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.rate button{
+  border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 8px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;transition:.15s;color:var(--ink);
+}
+.rate button b{font-size:14.5px;font-weight:600}
+.rate button kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--muted);background:#f3efe4;border-radius:4px;padding:0 5px;border:1px solid #e6dfd0}
+.rate button:hover{transform:translateY(-1px)}
+.rate button[data-r="0"]:hover{border-color:#e4a79d;background:#fdf3f1;color:var(--red)}
+.rate button[data-r="1"]:hover{border-color:#e6cb92;background:#fdf8ec;color:var(--amber)}
+.rate button[data-r="2"]:hover{border-color:#a4cfba;background:#f1f9f5;color:var(--green)}
+.rate.disabled{opacity:.38;pointer-events:none;filter:saturate(.6)}
+.rate-note{font-size:12px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kbd-hint{margin:16px 2px 0;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.btn kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;border-radius:4px;padding:0 5px;margin-left:3px;background:#f3efe4;border:1px solid #e6dfd0;color:var(--muted);vertical-align:1px}
+.btn.navy kbd{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.9)}
+.kbd-hint kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;background:#ece6d8;border:1px solid #e0d8c7;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink2)}
+.done-wrap{text-align:center;padding:22px 6px 8px}
+.done-wrap h3{font-family:var(--serif);font-size:24px;color:var(--navy);margin:0 0 6px}
+.done-wrap p{color:var(--ink2);font-size:14px;margin:0 0 18px}
+.done-stats{display:flex;justify-content:center;gap:26px;margin:0 0 22px}
+.done-stats div{font-size:12.5px;color:var(--muted)}
+.done-stats div b{display:block;font-size:22px;font-family:var(--serif);margin-bottom:2px}
+.done-stats .s0 b{color:var(--red)} .done-stats .s1 b{color:var(--amber)} .done-stats .s2 b{color:var(--green)}
+.done-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- 浏览 ---------- */
+.browse-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 6px}
+.search{
+  flex:1;min-width:200px;border:1px solid var(--line);background:#fffdf8;border-radius:12px;
+  padding:11px 15px;font-size:14.5px;font-family:inherit;color:var(--ink);outline:none;transition:.16s;
+}
+.search:focus{border-color:#9db6d6;box-shadow:0 0 0 3px rgba(46,92,154,.1)}
+.chip-toggle{
+  border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-size:13.5px;cursor:pointer;color:var(--ink2);transition:.16s;white-space:nowrap;
+}
+.chip-toggle.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.browse-sec{margin-top:26px}
+.browse-sec h3{font-family:var(--serif);font-size:18px;color:var(--navy);margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.browse-sec h3 small{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:400}
+.b-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:10px;transition:.18s}
+.b-item:hover{border-color:#d6cbb5}
+.b-item .b-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.b-item .b-no{font-family:var(--serif);font-size:13px;color:var(--blue);font-weight:700;letter-spacing:.05em}
+.b-item .b-title{font-weight:600;font-size:15px;color:var(--ink);flex:1;min-width:120px}
+.b-item .b-go{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 11px;font-size:12.5px;color:var(--ink2);cursor:pointer;transition:.15s;
+}
+.b-item .b-go:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.hidekw .kw{filter:blur(5px);transition:filter .18s;cursor:pointer}
+.hidekw .kw:hover{filter:blur(0)}
+.no-result{text-align:center;color:var(--muted);padding:46px 0;font-size:14px}
+
+/* ---------- 采分点 ---------- */
+.keys-intro{color:var(--ink2);font-size:14px;margin:22px 0 4px;max-width:640px}
+.k-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:9px}
+.k-item .k-head{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin-bottom:9px;flex-wrap:wrap}
+.k-item .k-head b{color:var(--navy);font-family:var(--serif);font-size:15px}
+.k-item .k-head .cnt{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.kw-chips{display:flex;flex-wrap:wrap;gap:6px}
+.kw-chip{font-size:13px;color:var(--red);background:rgba(191,59,43,.07);border:1px solid rgba(191,59,43,.18);border-radius:8px;padding:3px 9px;font-family:var(--serif);line-height:1.5}
+
+@media (max-width:720px){
+  .wrap{padding:0 14px 70px}
+  .topbar-in{padding:10px 14px;gap:8px}
+  .tabs{margin-left:0;width:100%;overflow-x:auto}
+  .tabs button{flex:1;padding:7px 10px}
+  .grid3{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .card{padding:20px 18px;border-radius:18px}
+  .hero{padding:30px 2px 16px}
+  .txt{font-size:16.5px;line-height:1.9}
+  .rate{gap:6px}
+  .rate button{padding:9px 4px}
+  .study-bar{gap:7px}
+  .seg button{padding:6px 10px;font-size:13px}
+  .kbd-hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="seal">马原</span>
+      <div><b>期末背诵</b><small>名词解释 · 简答 · 选择题</small></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-view="home" class="on">总览</button>
+      <button data-view="study">背诵</button>
+      <button data-view="browse">浏览</button>
+      <button data-view="keys">采分点</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-home" class="view on"></section>
+  <section id="view-study" class="view"></section>
+  <section id="view-browse" class="view"></section>
+  <section id="view-keys" class="view"></section>
+</main>
+
+<script>
+/* =========================================================
+   1. 内容数据（严格取自《马原期末复习_背诵版》）
+   标记语法：**词语** 表示原文中的红色关键词，即采分点
+   ========================================================= */
+const SECTIONS = [
+  {
+    id:'mc', name:'名词解释', short:'名解',
+    items:[
+      { id:'mc1', no:'01', title:'联系',
+        pts:['**联系**是指**事物内部各要素之间和事物之间相互影响、相互制约、相互作用**的关系。'] },
+      { id:'mc2', no:'02', title:'度',
+        pts:['事物包括**质、量、度**三方面的规定性。**度**是保持事物质的稳定性的**数量界限**，即事物的**限度、幅度和范围**，**度**的两端叫**关节点**或**临界点**，超出**度**的范围，此物就转化为他物。**度**这一哲学范畴启示我们，在认识和处理问题时要掌握**适度原则**。'] },
+      { id:'mc3', no:'03', title:'真理的相对性',
+        pts:['**真理的相对性**是指人们在**一定条件下**对客观事物及其本质和发展规律的**正确认识**总是**有限度的、不完善的**。'] },
+      { id:'mc4', no:'04', title:'社会存在',
+        pts:['**社会存在**是指**社会物质生活条件**，是社会生活的物质方面，主要包括**自然地理环境、人口因素和物质生产方式**。'] },
+      { id:'mc5', no:'05', title:'国家的实质',
+        pts:['**国家的实质**是**一个阶级统治另一个阶级的工具**，是**经济上占支配地位的阶级**为维护其根本利益而建立起来的**强制性的暴力机关**，以保障其在政治上也成为统治阶级。'] },
+      { id:'mc6', no:'06', title:'超额剩余价值',
+        pts:['**超额剩余价值**是指企业由于**提高劳动生产率**而使商品的**个别价值低于社会价值**的**差额**。'] }
+    ]
+  },
+  {
+    id:'jd', name:'简答', short:'简答',
+    items:[
+      { id:'jd1', no:'01', title:'意识对物质具有反作用',
+        pts:[
+          '第一，意识具有**目的性和计划性**；',
+          '第二，意识具有**创造性**；',
+          '第三，意识具有**指导实践改造客观世界**的作用；',
+          '第四，意识具有**调控人的行为和生理活动**的作用。'
+        ] },
+      { id:'jd2', no:'02', title:'世界的物质统一性',
+        pts:[
+          '第一，自然界是物质的；',
+          '第二，人类社会本质上是**生产实践基础上形成的物质体系**；',
+          '第三，**人的意识统一于物质**；'
+        ] },
+      { id:'jd3', no:'03', title:'矛盾的同一性',
+        pts:['**矛盾的同一性**是指矛盾着的对立面**相互依存、相互贯通**的性质和趋势，有两个方面的含义：一是矛盾着的对立面相互依存，**互为存在的前提**，并**共处于一个统一体中**；二是矛盾着的对立面相互贯通，在一定条件下可以**相互转化**。'] },
+      { id:'jd4', no:'04', title:'从感性认识上升到理性认识的两个基本条件',
+        pts:['从感性认识上升到理性认识，必须具备**两个基本条件**：第一，**投身实践，深入调查**，获取十分丰富和合乎实际的**感性材料**。这是实现由感性认识上升到理性认识的**基础**。第二，经过思考的作用，运用理论思维和科学抽象，将丰富的**感性材料**加以**去粗取精、去伪存真、由此及彼、由表及里**的处理加工，形成**概念和理论的系统**。'] },
+      { id:'jd5', no:'05', title:'社会意识的相对独立性',
+        pts:['**社会意识的相对独立性**是指，社会意识在从根本上受到社会存在决定的同时，还具有自身特有的**发展形式和发展规律**。一是社会意识与社会存在发展具有**不完全同步性和不平衡性**。二是社会意识内部各种形式之间存在**相互影响**且各自具有**历史继承性**。三是社会意识对社会存在具有**能动的反作用**，这是社会意识相对独立性的**突出表现**。'] },
+      { id:'jd6', no:'06', title:'社会基本矛盾在历史发展中的作用',
+        pts:[
+          '首先，生产力是社会基本矛盾运动中**最基本的动力因素**，是人类社会发展和进步的**最终决定力量**；',
+          '其次，社会基本矛盾特别是**生产力和生产关系的矛盾**，决定着社会中**其他矛盾的存在和发展**；',
+          '最后，社会基本矛盾具有不同的表现形式和解决方式，并从根本上影响和促进**社会形态**的变化和发展。'
+        ] },
+      { id:'jd7', no:'07', title:'劳动力成为商品的两个基本条件',
+        pts:['**劳动力成为商品**，要具备**两个基本条件**：其一，劳动者在**法律上是自由人**，能够把自己的劳动力当作自己的商品来支配；其二，劳动者**没有任何生产资料，没有生活资料来源**，因而不得不依靠**出卖劳动力为生**。'] },
+      { id:'jd8', no:'08', title:'国家垄断资本主义的主要形式',
+        pts:['**国家垄断资本主义**的主要形式有**五种**：第一种是**国家所有并直接经营企业**；第二种是**国家与私人共有、合营企业**；第三种是国家通过多种形式**参与私人垄断资本的再生产过程**；第四种是**宏观调节**；第五种是**微观调控**。'] },
+      { id:'jd9', no:'09', title:'经济全球化对发展中国家的积极作用（“双刃剑”）',
+        pts:[
+          '经济全球化对发展中国家的**积极作用**主要表现在：第一，经济全球化为发展中国家提供**先进技术和管理经验**；第二，经济全球化为发展中国家提供**更多的就业机会**；第三，经济全球化推动发展中国家**国际贸易的发展**；第四，经济全球化促进发展中国家**跨国公司的发展**。',
+          '经济全球化也是一把**“双刃剑”**：第一，发达国家与发展中国家在经济全球化进程中的地位和收益**不平等、不平衡**；第二，加剧了发展中国家**资源短缺和环境污染**；第三，一定程度上增加了**经济风险**。'
+        ] },
+      { id:'jd10', no:'10', title:'科学社会主义基本原则的主要内容',
+        pts:[
+          '第一，**资本主义必然灭亡，社会主义必然胜利**；',
+          '第二，**无产阶级是最先进最革命的阶级**，肩负着推翻资本主义旧世界、建立社会主义和**共产主义**新世界的**历史使命**；',
+          '第三，无产阶级革命是无产阶级进行斗争的最高形式，以建立**无产阶级专政的国家政权**为目的；',
+          '第四，要在**生产资料公有制**基础上组织生产，以满足全体社会成员的需要为生产的根本目的；',
+          '第五，要对社会生产进行有计划的指导和调节，实行**按劳分配**原则；',
+          '第六，要合乎自然规律地改造和利用自然，努力实现**人与自然的和谐共生**；',
+          '第七，必须坚持**科学的理论指导**，大力发展**社会主义先进文化**；',
+          '第八，**无产阶级政党是无产阶级的先锋队**，社会主义事业必须始终坚持无产阶级政党的领导；',
+          '第九，社会主义社会要大力**解放和发展生产力**，逐步消灭剥削和**消除两极分化**，实现**共同富裕**和社会全面进步，并最终向**共产主义**社会过渡；',
+          '第十，**共产主义**是人类最美好的社会制度，实现**共产主义**是共产党人的**最高理想**。'
+        ] }
+    ]
+  },
+  {
+    id:'xz', name:'选择题', short:'选择',
+    items:[
+      { id:'xz1', no:'01', title:'哲学基本问题及其两方面内容',
+        pts:['“全部哲学，特别是近代哲学的重大的基本问题，是**思维和存在的关系问题**。”哲学基本问题主要包括两方面内容：一是存在和思维、物质和意识谁为本原的问题，即**何者为第一性**的问题；对这一问题的不同回答，形成了**唯物主义和唯心主义**两种根本对立的哲学派别。二是存在和思维、物质和意识是否具有**同一性**的问题，即思维能否正确地反映存在、人能否认识或彻底认识世界的问题；对这一问题的不同回答，产生了**可知论和不可知论**的理论分野。'],
+        note:'能区分唯物主义、唯心主义，可知论、不可知论（P26）' },
+      { id:'xz2', no:'02', title:'唯物辩证法的总观点',
+        pts:['**联系和发展**是唯物辩证法的**总观点**。'] },
+      { id:'xz3', no:'03', title:'对立统一规律与矛盾分析法',
+        pts:['**对立统一规律**提供了人们认识世界和改造世界的**根本方法**——**矛盾分析法**。'] },
+      { id:'xz4', no:'04', title:'辩证否定的实质',
+        pts:['**辩证否定**的实质是**“扬弃”**，即新事物对旧事物**既批判又继承**，**既克服其消极因素又保留其积极因素**。'] },
+      { id:'xz5', no:'05', title:'实践对认识的决定性作用',
+        pts:['**实践对认识的决定性作用**'] },
+      { id:'xz6', no:'06', title:'理性认识的三种形式',
+        pts:['**理性认识**包括**概念、判断、推理**三种形式。'] },
+      { id:'xz7', no:'07', title:'社会意识形式：意识形态与非意识形态',
+        pts:['**社会意识形式**有**意识形态**和**非意识形态**之分。**意识形态**是指反映一定经济关系、政治关系，以及一定阶级或社会集团利益和要求的思想体系，是社会意识诸形式中构成**观念上层建筑**的部分，通常包括**政治法律思想、道德、艺术、宗教、哲学**等。**自然科学**和**语言学、形式逻辑**等一部分社会科学不具有社会经济形态和政治制度的性质，**不反映特定社会集团的利益和要求**，不服务于特定经济政治制度和特定阶级，因而属于**非意识形态**。'],
+        note:'会区分' },
+      { id:'xz8', no:'08', title:'生产力的结构',
+        pts:['**生产力**是结构复杂的系统，其结构包括：一是**劳动资料**，主要取决于**生产工具的质量和数量**；二是**劳动对象**；三是**劳动者**。'] },
+      { id:'xz9', no:'09', title:'生产关系及其最基本方面',
+        pts:['**生产关系**包括**生产资料所有制关系**、**生产中人与人的关系**和**产品分配关系**。在**生产关系**中，**生产资料所有制关系**是**最基本的**。'] },
+      { id:'xz10', no:'10', title:'社会基本矛盾是历史发展的根本动力',
+        pts:['**社会基本矛盾**是**历史发展的根本动力**。'] },
+      { id:'xz11', no:'11', title:'唯物史观与“群众史观”',
+        pts:['**唯物史观**有时又被称为**“群众史观”**。把**人民群众放在至高无上的地位**，无私无我地服务和奉献于人民群众，体现了马克思主义政党和马克思主义者的情怀和境界。'] },
+      { id:'xz12', no:'12', title:'决定商品交换比例的是什么',
+        pts:['决定商品交换的比例不是商品的**使用价值**，而是**价值**。'] },
+      { id:'xz13', no:'13', title:'劳动生产率与商品数量',
+        pts:['**劳动生产率**水平越高，**单位时间内生产的商品数量越多**。'] },
+      { id:'xz14', no:'14', title:'生产剩余价值是资本主义生产方式的绝对规律',
+        pts:['**生产剩余价值**是资本主义生产方式的**绝对规律**。（资本主义生产的**直接目的和决定性动机**，就是**无休止的获取尽可能多的剩余价值**）'] },
+      { id:'xz15', no:'15', title:'不变资本与可变资本',
+        pts:['根据资本在**剩余价值生产中所起的不同作用**，可以将资本划分为**不变资本与可变资本**。'] },
+      { id:'xz16', no:'16', title:'资本积累的源泉与资本原始积累规模',
+        pts:['**资本积累的源泉是剩余价值**，**资本原始积累规模**的大小取决于资本家对工人的**剥削程度**、**劳动生产率的高低**、**所用资本和所费资本之间的差额**以及资本家**预付资本**的大小。'] },
+      { id:'xz17', no:'17', title:'价值规律的表现形式',
+        pts:['**价值规律的表现形式**是，商品的价格**围绕商品的价值自发波动**。由于**供求关系变动**的影响，商品价格总是**时而高于价值，时而低于价值**，不可避免地围绕价值这个中心上下波动。从较长时间来看，价格高于价值的部分和价格低于价值的部分能够相抵，商品的**平均价格和价值是相一致的**。'] },
+      { id:'xz18', no:'18', title:'剩余价值转化为利润',
+        pts:['资本家并不是把剩余价值看作**可变资本的产物**，而是把它看作**全部预付资本**的产物或增加额，剩余价值便取得了**利润的形态**。'] },
+      { id:'xz19', no:'19', title:'空想社会主义的开山之作',
+        pts:['**空想社会主义**的开山之作——**《乌托邦》**。'] }
+    ]
+  }
+];
+
+/* =========================================================
+   2. 数据预处理
+   ========================================================= */
+const ALL = [];                 // 扁平条目列表
+const BYID = {};
+SECTIONS.forEach(sec => {
+  sec.items.forEach(it => {
+    it.secId = sec.id; it.secName = sec.name; it.secShort = sec.short;
+    it.paras = it.pts.map(parseRich);           // 每段拆成 [{k,t}] 记号
+    it.kws = [];                                 // 采分点
+    it.paras.forEach(p => p.forEach(t => { if (t.k) it.kws.push(t.t); }));
+    it.plain = it.pts.map(s => s.replace(/\*\*(.+?)\*\*/g, '$1')).join(''); // 纯文本，用于搜索
+    it.idx = ALL.length;
+    ALL.push(it); BYID[it.id] = it;
+  });
+});
+
+function parseRich(str){
+  const out = []; const re = /\*\*(.+?)\*\*/g; let last = 0, m;
+  while ((m = re.exec(str))){
+    if (m.index > last) out.push({ k:false, t:str.slice(last, m.index) });
+    out.push({ k:true, t:m[1] });
+    last = re.lastIndex;
+  }
+  if (last < str.length) out.push({ k:false, t:str.slice(last) });
+  return out;
+}
+function esc(s){ return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+/* =========================================================
+   3. 进度存储（localStorage）
+   p[id] = { lvl: 0 生疏 | 1 模糊 | 2 牢记, due: 到期时间戳, seen: 练习次数 }
+   ========================================================= */
+const STORE_KEY = 'mayuan-bisong-v1';
+let S = { p:{} };
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw){ const d = JSON.parse(raw); if (d && d.p) S = d; }
+} catch(e){ /* 隐私模式或文件权限限制时仅本次会话有效 */ }
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch(e){} }
+
+const DAY = 86400000;
+const INTERVAL = [0, 1, 3];      // 不会→当天；模糊→1 天；牢记→3 天
+const LVL_TEXT = ['生疏','模糊','牢记'];
+const startOfDay = ts => { const d = new Date(ts); d.setHours(0,0,0,0); return d.getTime(); };
+const TODAY = startOfDay(Date.now());
+function levelOf(id){ const r = S.p[id]; return r ? r.lvl : -1; }
+function badgeHTML(lvl){
+  if (lvl < 0) return '<span class="badge b-new">未背</span>';
+  return '<span class="badge b-' + lvl + '">' + LVL_TEXT[lvl] + '</span>';
+}
+function rate(id, r){
+  S.p[id] = { lvl:r, due: TODAY + INTERVAL[r] * DAY, seen:(S.p[id] ? S.p[id].seen : 0) + 1 };
+  save();
+}
+function dueList(){ return ALL.filter(it => S.p[it.id] && S.p[it.id].due <= Date.now()); }
+function countStats(){
+  let st = { new:0, 0:0, 1:0, 2:0 };
+  ALL.forEach(it => { const l = levelOf(it.id); st[l < 0 ? 'new' : l]++; });
+  return st;
+}
+
+/* =========================================================
+   4. 视图切换
+   ========================================================= */
+let curView = 'home';
+const views = ['home','study','browse','keys'];
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]');
+  if (b) go(b.dataset.view);
+});
+function go(v){
+  curView = v;
+  views.forEach(x => document.getElementById('view-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  render(v);
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function render(v){
+  if (v === 'home') renderHome();
+  else if (v === 'study') renderStudy();
+  else if (v === 'browse') renderBrowse();
+  else if (v === 'keys') renderKeys();
+}
+
+/* =========================================================
+   5. 总览
+   ========================================================= */
+function renderHome(){
+  const st = countStats();
+  const mastered = st[2], total = ALL.length;
+  const due = dueList();
+
+  let secCards = '';
+  SECTIONS.forEach(sec => {
+    const n = sec.items.length;
+    let m2 = 0, m1 = 0, m0 = 0, mn = 0;
+    sec.items.forEach(it => { const l = levelOf(it.id); if (l < 0) mn++; else if (l === 0) m0++; else if (l === 1) m1++; else m2++; });
+    const pct = Math.round(m2 / n * 100);
+    secCards += `
+      <button class="scard" data-start="${sec.id}">
+        <div class="n">${sec.name}<small>${n} 条</small></div>
+        <div class="mastered">牢记 <b>${m2}</b> / ${n}</div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="mini"><span>生疏 ${m0}</span><span>模糊 ${m1}</span><span>未背 ${mn}</span></div>
+      </button>`;
+  });
+
+  let todayHTML = '';
+  if (due.length){
+    todayHTML = '<ul class="today-list">' + due.slice(0, 6).map(it => `
+      <li>
+        <span class="dot"></span>
+        <span class="t" data-jump="${it.id}">${esc(it.title)}</span>
+        ${badgeHTML(levelOf(it.id))}
+      </li>`).join('') + '</ul>' + (due.length > 6 ? `<div class="empty-tip">还有 ${due.length - 6} 条到期…</div>` : '');
+  } else if (st['new'] === total){
+    todayHTML = '<p class="empty-tip">还没有开始。先过一遍名词解释，把 6 个定义背熟，后面的简答会顺很多。</p>';
+  } else {
+    todayHTML = '<p class="empty-tip">今天到期的条目已经清空。可以按顺序巩固一遍，或者随机抽背几条。</p>';
+  }
+
+  document.getElementById('view-home').innerHTML = `
+    <section class="hero">
+      <p class="eyebrow">马克思主义基本原理 · 期末复习</p>
+      <h1>把 35 条考点，<br>一条一条背<em>扎实</em>。</h1>
+      <p class="lead">按《马原期末复习·背诵版》整理。红色关键词是采分点：先记住词，再把句子串起来。每背完一条就给自己打分，系统会按“生疏 / 模糊 / 牢记”安排下次复习时间。</p>
+      <div class="exam-strip">
+        <span>试卷题型</span><b>单选 20</b><span>·</span><b>多选 5</b><span>·</span><b>名词解释 6</b><span>·</span><b>简答 5</b><span>·</span><b>论述 2</b>
+      </div>
+      <div class="hero-cta">
+        <button class="btn navy" data-act="start-due">开始背诵${due.length ? '（' + due.length + ' 条待复习）' : ''}</button>
+        <button class="btn" data-act="start-rand">随机抽背</button>
+      </div>
+    </section>
+
+    <div class="sec-title"><h2>三个部分</h2><span>点卡片直接开始对应部分</span></div>
+    <div class="grid3">${secCards}</div>
+
+    <div class="two-col" style="margin-top:12px">
+      <div class="card" style="margin-top:12px">
+        <div class="sec-title" style="margin:2px 0 8px"><h2>待复习</h2><span>${due.length} 条到期</span></div>
+        ${todayHTML}
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="sec-title" style="margin:2px 0 10px"><h2>怎么用</h2></div>
+        <ul class="tips">
+          <li><b>翻卡</b>：看题目默背，点“显示答案”再对照，诚实打分。</li>
+          <li><b>挖空</b>：红色关键词全变成空格，点一下揭开一个，最适合考前查漏。</li>
+          <li><b>打分</b>：不会→当天再来；模糊→明天；牢记→3 天后。到期的会出现在待复习里。</li>
+          <li>进度保存在本机浏览器，换设备或清缓存会丢失。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>共 ${total} 条 · 采分点 ${ALL.reduce((a, b) => a + b.kws.length, 0)} 个 · 已牢记 ${mastered}/${total}</span>
+      <button class="linkbtn" data-act="reset">清空学习进度</button>
+    </div>`;
+}
+
+/* =========================================================
+   6. 背诵
+   ========================================================= */
+let ses = null;   // { scope, order, mode, ids, i, revealed, counts:{0,1,2}, failed:[] }
+
+function buildQueue(scope, order){
+  let arr = ALL.filter(it => scope === 'all' || it.secId === scope).slice();
+  if (order === 'rand'){
+    for (let i = arr.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  } else if (order === 'seq'){
+    arr.sort((a, b) => a.idx - b.idx);
+  } else { // due：未学、已到期的排前面
+    arr.sort((a, b) => {
+      const da = S.p[a.id] ? (S.p[a.id].due <= Date.now() ? S.p[a.id].due : 9e15) : 0;
+      const db = S.p[b.id] ? (S.p[b.id].due <= Date.now() ? S.p[b.id].due : 9e15) : 0;
+      return da - db || a.idx - b.idx;
+    });
+  }
+  return arr.map(it => it.id);
+}
+
+function startSession(scope, order, mode, ids){
+  if (!mode) mode = scope === 'xz' ? 'cloze' : 'flip';
+  ses = {
+    scope, order, mode,
+    ids: ids || buildQueue(scope, order),
+    i: 0, revealed: false,
+    counts: { 0:0, 1:0, 2:0 }, failed: []
+  };
+  go('study');
+}
+
+function renderStudy(){
+  const root = document.getElementById('view-study');
+  if (!ses){ root.innerHTML = `<div class="card" style="margin-top:26px;text-align:center;padding:46px 20px">
+      <p style="color:var(--ink2);margin:0 0 16px">还没有开始背诵</p>
+      <button class="btn navy" data-act="start-due">从待复习开始</button></div>`; return; }
+
+  const total = ses.ids.length;
+  const scopeTxt = { all:'全部', mc:'名词解释', jd:'简答', xz:'选择题' };
+  const scopes = [['all','全部'],['mc','名词解释'],['jd','简答'],['xz','选择题']];
+  const orders = [['due','待复习优先'],['seq','按顺序'],['rand','随机']];
+
+  let bar = `
+    <div class="study-bar">
+      <div class="ctrl-group">
+        <span class="seg-label">范围</span>
+        <div class="seg">${scopes.map(([v, t]) => `<button data-scope="${v}" class="${ses.scope === v ? 'on' : ''}">${t}</button>`).join('')}</div>
+      </div>
+      <div class="ctrl-group">
+        <span class="seg-label">顺序</span>
+        <select class="ord" id="orderSel">${orders.map(([v, t]) => `<option value="${v}" ${ses.order === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      </div>
+      <div class="ctrl-group">
+        <span class="seg-label">方式</span>
+        <div class="seg">
+          <button data-mode="flip" class="${ses.mode === 'flip' ? 'on' : ''}">翻卡</button>
+          <button data-mode="cloze" class="${ses.mode === 'cloze' ? 'on' : ''}">挖空</button>
+        </div>
+      </div>
+      <span class="ctrl-spacer"></span>
+      <button class="btn ghost sm" data-act="restart">重开一轮</button>
+    </div>`;
+
+  // —— 本轮结束
+  if (ses.i >= total){
+    root.innerHTML = bar + `
+      <div class="card study-card"><div class="done-wrap">
+        <h3>本轮完成</h3>
+        <p>共过 ${total} 条${ses.failed.length ? '，其中 ' + ses.failed.length + ' 条还没记牢，值得马上再过一遍。' : '，全部拿下。'}</p>
+        <div class="done-stats">
+          <div class="s0"><b>${ses.counts[0]}</b>不会</div>
+          <div class="s1"><b>${ses.counts[1]}</b>模糊</div>
+          <div class="s2"><b>${ses.counts[2]}</b>牢记</div>
+        </div>
+        <div class="done-btns">
+          ${ses.failed.length ? `<button class="btn navy" data-act="retry-failed">只练没记牢的（${ses.failed.length}）</button>` : ''}
+          <button class="btn" data-act="restart">再来一轮</button>
+          <button class="btn ghost" data-act="start-due">回到待复习</button>
+        </div>
+      </div></div>
+      <div class="kbd-hint"><span>点顶部切换范围、顺序和方式</span></div>`;
+    return;
+  }
+
+  const it = BYID[ses.ids[ses.i]];
+  const lvl = levelOf(it.id);
+  const isCloze = ses.mode === 'cloze';
+  const pct = Math.round(ses.i / total * 100);
+
+  let body = '';
+  if (isCloze){
+    body = `
+      <p class="q small">${esc(it.title)}</p>
+      <div class="answer show txt" id="answerBox">${clozeHTML(it)}</div>
+      ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+      <div class="card-actions">
+        <button class="btn sm" data-act="reveal">全部显示<kbd>空格</kbd></button>
+        <span style="font-size:12.5px;color:var(--muted)">共 ${it.kws.length} 个采分点，点空格逐个揭开</span>
+      </div>`;
+  } else {
+    body = `
+      <p class="q">${esc(it.title)}</p>
+      <p class="q-hint">先在心里默背一遍，再对照答案。</p>
+      <div class="answer txt ${ses.revealed ? 'show' : 'hidden'}" id="answerBox">${fullHTML(it)}</div>
+      ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+      <div class="card-actions">
+        ${ses.revealed
+          ? '<span style="font-size:13px;color:var(--muted)">对照答案，给自己打个分</span>'
+          : '<button class="btn navy" data-act="reveal">显示答案<kbd>空格</kbd></button>'}
+      </div>`;
+  }
+
+  root.innerHTML = bar + `
+    <div class="progress-line">
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <span>${ses.i + 1} / ${total}</span>
+    </div>
+    <div class="card study-card" id="studyCard">
+      <div class="card-head">
+        <span class="sec">${it.secName}</span>
+        <span class="no">NO.${it.no}</span>
+        <span class="grow"></span>
+        ${badgeHTML(lvl)}
+      </div>
+      ${body}
+      <div class="rate ${(!isCloze && !ses.revealed) ? 'disabled' : ''}" id="rateRow">
+        <button data-r="0"><b>不会</b><kbd>1</kbd></button>
+        <button data-r="1"><b>模糊</b><kbd>2</kbd></button>
+        <button data-r="2"><b>牢记</b><kbd>3</kbd></button>
+      </div>
+      <div class="rate-note">
+        <span>不会 → 今天再来 · 模糊 → 明天 · 牢记 → 3 天后</span>
+        <span>已练 ${S.p[it.id] ? S.p[it.id].seen : 0} 次</span>
+      </div>
+    </div>
+    <div class="kbd-hint">
+      <span><kbd>空格</kbd> 显示答案</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 打分并进入下一条</span><span><kbd>←</kbd><kbd>→</kbd> 切换条目</span>
+    </div>`;
+
+  if (ses.revealed && isCloze) applyRevealed();
+}
+
+/* 完整答案（关键词红色） */
+function fullHTML(it){
+  return it.paras.map(toks => '<p>' + toks.map(t =>
+    t.k ? `<span class="kw">${esc(t.t)}</span>` : esc(t.t)
+  ).join('') + '</p>').join('');
+}
+
+/* 挖空版：关键词变成可点击空格 */
+function clozeHTML(it){
+  return it.paras.map(toks => '<p>' + toks.map(t => {
+    if (!t.k) return esc(t.t);
+    return `<span class="blank" data-act="blank"><span class="ph">?</span><span class="w">${esc(t.t)}</span></span>`;
+  }).join('') + '</p>').join('');
+}
+
+/* 揭开当前卡片全部空格与答案 */
+function applyRevealed(){
+  ses.revealed = true;
+  document.querySelectorAll('#answerBox .blank:not(.on)').forEach(b => b.classList.add('on'));
+  const row = document.getElementById('rateRow');
+  if (row) row.classList.remove('disabled');
+  const box = document.getElementById('answerBox');
+  if (box){ box.classList.remove('hidden'); box.classList.add('show'); }
+  const btn = document.querySelector('#studyCard [data-act="reveal"]');
+  if (btn){
+    const wrap = btn.parentElement;
+    wrap.innerHTML = '<span style="font-size:13px;color:var(--muted)">对照答案，给自己打个分</span>';
+  }
+}
+
+function doRate(r){
+  if (!ses || ses.i >= ses.ids.length) return;
+  const it = BYID[ses.ids[ses.i]];
+  rate(it.id, r);
+  ses.counts[r]++;
+  if (r < 2) ses.failed.push(it.id);
+  ses.i++;
+  ses.revealed = false;
+  renderStudy();
+}
+function navItem(d){
+  if (!ses || ses.i >= ses.ids.length) return;
+  const n = ses.i + d;
+  if (n < 0) return;
+  ses.i = Math.min(n, ses.ids.length);
+  ses.revealed = false;
+  renderStudy();
+}
+
+/* =========================================================
+   7. 浏览
+   ========================================================= */
+let browseQuery = '';
+let hideKw = false;
+function renderBrowse(){
+  const root = document.getElementById('view-browse');
+  const q = browseQuery.trim().toLowerCase();
+  let html = `
+    <div class="browse-top">
+      <input class="search" id="searchInput" placeholder="搜索关键词，如：剩余价值、度、意识形态…" value="${esc(browseQuery)}">
+      <button class="chip-toggle ${hideKw ? 'on' : ''}" data-act="toggle-kw">${hideKw ? '已遮住关键词' : '遮住关键词'}</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin:8px 2px 0">共 ${ALL.length} 条。${hideKw ? '关键词已被模糊处理，鼠标移上去可偷看。' : '红色文字为原文标注的采分点。'}</p>`;
+
+  let hit = 0;
+  SECTIONS.forEach(sec => {
+    const list = sec.items.filter(it => !q || it.plain.toLowerCase().includes(q) || it.title.toLowerCase().includes(q));
+    if (!list.length) return;
+    hit += list.length;
+    html += `<div class="browse-sec"><h3>${sec.name}<small>${list.length} 条</small></h3>`;
+    list.forEach(it => {
+      html += `<div class="b-item ${hideKw ? 'hidekw' : ''}">
+        <div class="b-head">
+          <span class="b-no">${it.no}</span>
+          <span class="b-title">${esc(it.title)}</span>
+          ${badgeHTML(levelOf(it.id))}
+          <button class="b-go" data-practice="${it.id}">练这条</button>
+        </div>
+        <div class="txt">${fullHTML(it)}</div>
+        ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+      </div>`;
+    });
+    html += '</div>';
+  });
+  if (!hit) html += '<div class="no-result">没有找到相关条目，换个关键词试试。</div>';
+  root.innerHTML = html;
+}
+
+/* =========================================================
+   8. 采分点速查
+   ========================================================= */
+function renderKeys(){
+  const root = document.getElementById('view-keys');
+  let html = `<p class="keys-intro">下面是从原文红色标注里抽出来的全部采分点，按条目分组。考场上能写出这些词，再往两边扩句，分数就稳了。</p>`;
+  SECTIONS.forEach(sec => {
+    html += `<div class="browse-sec"><h3>${sec.name}<small>${sec.items.length} 条</small></h3>`;
+    sec.items.forEach(it => {
+      html += `<div class="k-item">
+        <div class="k-head">
+          <span class="b-no" style="font-family:var(--serif);color:var(--blue);font-weight:700;font-size:13px">${it.no}</span>
+          <b>${esc(it.title)}</b>
+          <span class="cnt">${it.kws.length} 个采分点</span>
+        </div>
+        <div class="kw-chips">${it.kws.map(k => `<span class="kw-chip">${esc(k)}</span>`).join('')}</div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  root.innerHTML = html;
+}
+
+/* =========================================================
+   9. 全局事件委托
+   ========================================================= */
+document.addEventListener('click', e => {
+  const t = e.target;
+
+  // 顶部标签由 tabs 监听处理；以下处理各视图内交互
+  const blank = t.closest('.blank');
+  if (blank && curView === 'study'){
+    if (!blank.classList.contains('on')){
+      blank.classList.add('on');
+      // 如果所有空格都已揭开，也标记为已揭示
+      const left = document.querySelectorAll('#answerBox .blank:not(.on)').length;
+      if (left === 0){
+        ses.revealed = true;
+        const row = document.getElementById('rateRow'); if (row) row.classList.remove('disabled');
+      }
+    } else {
+      blank.classList.remove('on');
+    }
+    return;
+  }
+
+  const startBtn = t.closest('[data-start]');
+  if (startBtn){ startSession(startBtn.dataset.start, 'due'); return; }
+
+  const jump = t.closest('[data-jump]');
+  if (jump){ startSession('all', 'seq', null, [jump.dataset.jump]); return; }
+
+  const practice = t.closest('[data-practice]');
+  if (practice){ startSession('all', 'seq', null, [practice.dataset.practice]); return; }
+
+  const scopeBtn = t.closest('[data-scope]');
+  if (scopeBtn){
+    const scope = scopeBtn.dataset.scope;
+    const prevScope = ses ? ses.scope : 'all';
+    let mode = ses ? ses.mode : 'flip';
+    if (scope === 'xz') mode = 'cloze';               // 选择题默认挖空
+    else if (prevScope === 'xz') mode = 'flip';      // 从选择题切回来恢复翻卡
+    startSession(scope, ses ? ses.order : 'due', mode);
+    return;
+  }
+
+  const modeBtn = t.closest('[data-mode]');
+  if (modeBtn && ses){
+    ses.mode = modeBtn.dataset.mode;
+    ses.revealed = false;
+    renderStudy();
+    return;
+  }
+
+  const rateBtn = t.closest('[data-r]');
+  if (rateBtn && curView === 'study'){
+    if (rateBtn.closest('#rateRow') && !document.getElementById('rateRow').classList.contains('disabled')){
+      doRate(+rateBtn.dataset.r);
+    }
+    return;
+  }
+
+  // 通用动作按钮
+  const act = t.closest('[data-act]');
+  if (act){
+    const a = act.dataset.act;
+    if (a === 'reveal'){ if (ses) applyRevealed(); }
+    else if (a === 'start-due'){
+      if (dueList().length) startSession('all', 'due');
+      else startSession('all', 'seq');
+    }
+    else if (a === 'start-rand'){ startSession('all', 'rand', 'flip'); }
+    else if (a === 'restart'){ startSession(ses.scope, ses.order, ses.mode); }
+    else if (a === 'retry-failed'){ startSession(ses.scope, ses.order, ses.mode, ses.failed.slice()); }
+    else if (a === 'toggle-kw'){ hideKw = !hideKw; renderBrowse(); }
+    else if (a === 'reset'){
+      if (confirm('确定要清空全部背诵进度吗？此操作不可恢复。')){
+        S = { p:{} }; save();
+        if (curView === 'home') renderHome();
+        else if (curView === 'browse') renderBrowse();
+      }
+    }
+    return;
+  }
+});
+
+// 顺序下拉 & 搜索框（change / input 事件）
+document.addEventListener('change', e => {
+  if (e.target.id === 'orderSel' && ses){
+    startSession(ses.scope, e.target.value, ses.mode);
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'searchInput'){
+    browseQuery = e.target.value;
+    const pos = e.target.selectionStart;
+    renderBrowse();
+    const inp = document.getElementById('searchInput');
+    if (inp){ inp.focus(); try { inp.setSelectionRange(pos, pos); } catch(err){} }
+  }
+});
+
+// 键盘快捷键
+document.addEventListener('keydown', e => {
+  if (curView !== 'study' || !ses) return;
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+  if (e.code === 'Space' || e.key === ' '){
+    e.preventDefault();
+    if (ses.i < ses.ids.length && !ses.revealed) applyRevealed();
+    blurActive();
+  } else if (e.key === '1' || e.key === '2' || e.key === '3'){
+    if (ses.i >= ses.ids.length) return;
+    const row = document.getElementById('rateRow');
+    if (!row || row.classList.contains('disabled')){
+      // 翻卡未揭示时不接受打分：先揭开
+      if (!ses.revealed) applyRevealed();
+      return;
+    }
+    e.preventDefault();
+    doRate(+e.key - 1);
+  } else if (e.key === 'ArrowRight'){ e.preventDefault(); navItem(1); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); navItem(-1); }
+});
+function blurActive(){ if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+
+/* =========================================================
+   10. 启动
+   ========================================================= */
+renderHome();
+</script>
+</body>
+</html>
