@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线性代数 · 典型例题与习题</title>
+<style>
+:root{
+  --paper:#f3efe6; --card:#fffdf9; --ink:#20242c; --ink2:#4b5563; --muted:#7f8798;
+  --line:#e2dbcb; --line2:#efe9db;
+  --blue:#2e5c9a; --navy:#1f3864; --red:#bf3b2b; --green:#2e7d5b; --amber:#a9761a;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+  --shadow:0 1px 2px rgba(31,56,100,.05),0 14px 34px -20px rgba(31,56,100,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);line-height:1.6;
+  background:
+    radial-gradient(1200px 620px at 12% -12%, #fcf8ef 0%, rgba(252,248,239,0) 62%),
+    radial-gradient(900px 520px at 98% -4%, #eaf0f7 0%, rgba(234,240,247,0) 58%),
+    var(--paper);
+  background-attachment:fixed;
+}
+button,select,textarea{font-family:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 90px}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(243,239,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,219,203,.85)}
+.topbar-in{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.seal{width:38px;height:38px;border-radius:9px;flex:none;display:grid;place-items:center;background:linear-gradient(160deg,#2e5c9a,#1f3864);color:#fff;font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:1px;line-height:1.05;text-align:center;box-shadow:0 6px 14px -8px rgba(31,56,100,.9)}
+.brand b{display:block;font-size:15px;letter-spacing:.02em}
+.brand small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.03em}
+.tabs{display:flex;gap:4px;margin-left:auto;background:#eae4d6;border-radius:12px;padding:3px}
+.tabs button{border:0;background:transparent;color:var(--ink2);padding:7px 16px;border-radius:9px;font-size:13.5px;cursor:pointer;transition:.16s;white-space:nowrap}
+.tabs button:hover{color:var(--navy)}
+.tabs button.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(31,56,100,.14)}
+.topstat{font-size:12px;color:var(--muted);margin-left:14px;white-space:nowrap}
+
+/* 视图 */
+.view{display:none}
+.view.on{display:block;animation:fade .26s ease}
+@keyframes fade{from{transform:translateY(8px)}to{transform:none}}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--blue);font-weight:600;margin:0 0 10px}
+.hero{padding:38px 4px 8px}
+.hero h1{font-family:var(--serif);font-size:clamp(28px,4.6vw,40px);line-height:1.25;margin:0 0 12px;color:var(--navy);font-weight:700;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lead{max-width:640px;color:var(--ink2);font-size:15px;margin:0 0 16px}
+.strip{display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--ink2);background:#fbf8f0;border:1px dashed #d9cfb9;border-radius:12px;padding:9px 15px;margin-bottom:6px}
+.strip b{color:var(--navy);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 28px;box-shadow:var(--shadow)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 18px;font-size:14px;cursor:pointer;transition:.16s}
+.btn:hover{border-color:#c9bfa9;transform:translateY(-1px)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 10px 22px -12px rgba(31,56,100,.85)}
+.btn.navy:hover{background:#27467a}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 12px;font-size:12.5px;border-radius:10px}
+.btn:disabled{opacity:.35;pointer-events:none}
+
+/* 工具条 */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 10px}
+.seg{display:inline-flex;background:#eae4d6;border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-size:13px;color:var(--ink2);cursor:pointer;transition:.14s;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(31,56,100,.12)}
+.seg button i{font-style:normal;font-size:11px;color:var(--muted);margin-left:3px}
+.search{flex:1;min-width:180px;border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink);outline:none;transition:.16s}
+.search:focus{border-color:#9db6d6;box-shadow:0 0 0 3px rgba(46,92,154,.1)}
+select.sel{appearance:none;border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 30px 8px 12px;font-size:13px;color:var(--ink);cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%237f8798'/></svg>");background-repeat:no-repeat;background-position:right 11px center}
+.secchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.secchip{border:1px solid var(--line);background:#fffdf8;border-radius:99px;padding:5px 13px 5px 8px;font-size:12.5px;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.secchip:hover{border-color:#c9bfa9}
+.secchip .sn{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#eae4d6;color:var(--navy);font-family:var(--serif);font-weight:700;font-size:11.5px}
+.secchip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.secchip.on .sn{background:rgba(255,255,255,.2);color:#fff}
+.progress-line{display:flex;align-items:center;gap:12px;margin:8px 2px 0;font-size:12.5px;color:var(--muted)}
+.bar{flex:1;height:7px;background:#e9e2d3;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2e5c9a,#5b8fd0);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+
+/* 专题与题目 */
+.sec-head{display:flex;align-items:center;gap:12px;margin:30px 2px 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sec-head .num{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--navy);line-height:1;min-width:26px}
+.sec-head h2{font-family:var(--serif);font-size:19px;margin:0;color:var(--navy);font-weight:700;letter-spacing:.02em}
+.sec-head .meta{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.p-card{position:relative;background:var(--card);border:1px solid var(--line);border-left:3px solid transparent;border-radius:16px;padding:16px 20px 14px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
+.p-card:hover{box-shadow:0 8px 24px -18px rgba(31,56,100,.35)}
+.p-card.st1{border-left-color:#3f9a76}
+.p-card.st2{border-left-color:#d09a2e}
+.p-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.no{font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--blue);letter-spacing:.04em;background:rgba(46,92,154,.08);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.no.none{font-family:var(--sans);font-weight:500;color:#7b7466;background:transparent;border:1px dashed #cfc4ae}
+.p-title{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.p-head .grow{flex:1}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+.b-0{background:#f0ece2;color:#7b7466;border-color:#e3dccd}
+.b-1{background:#e8f3ee;color:var(--green);border-color:#c9e3d6;font-weight:600}
+.b-2{background:#fbf3e0;color:var(--amber);border-color:#eedfbc;font-weight:600}
+.st-toggle{display:inline-flex;gap:5px}
+.stbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:4px 10px;font-size:12px;color:var(--ink2);cursor:pointer;transition:.14s;white-space:nowrap}
+.stbtn:hover{border-color:#c9bfa9}
+.stbtn.on1{background:#e8f3ee;border-color:#a9d3bf;color:var(--green);font-weight:600}
+.stbtn.on2{background:#fbf3e0;border-color:#e6cb92;color:var(--amber);font-weight:600}
+.notebtn{border:1px solid transparent;background:transparent;border-radius:9px;padding:4px 8px;font-size:12px;color:var(--muted);cursor:pointer;position:relative}
+.notebtn:hover{color:var(--navy);border-color:var(--line)}
+.notebtn.has::after{content:"";position:absolute;top:4px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.note-wrap{display:none;margin-top:10px}
+.p-card.note-open .note-wrap{display:block}
+.note-wrap textarea{width:100%;min-height:66px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#fdfbf5;padding:9px 12px;font-size:13.5px;line-height:1.7;color:var(--ink);outline:none}
+.note-wrap textarea:focus{border-color:#9db6d6;box-shadow:0 0 0 3px rgba(46,92,154,.08)}
+
+/* 题目正文与公式 */
+.prob-body{font-family:var(--serif);font-size:16.5px;line-height:1.9;color:#242a33;letter-spacing:.005em;padding-top:2px}
+.prob-body p{margin:.15em 0 .45em;text-wrap:pretty}
+.prob-body p:last-child{margin-bottom:0}
+.prob-body math{font-family:var(--math);font-size:1.12em;color:#10151d}
+.mblock{overflow-x:auto;overflow-y:hidden;padding:8px 0 4px;margin:2px 0}
+.mcenter{width:max-content;margin:0 auto}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:4px 26px;margin-top:4px;align-items:start}
+.parts.compact{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:2px 18px}
+.part{min-width:0}
+.part.wide{grid-column:1/-1}
+.part .pl{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-right:4px;vertical-align:2px}
+.prob-body > .parts + .parts{margin-top:6px}
+.sub-line{display:flex;gap:8px;align-items:baseline;margin-top:6px}
+.sub-line .sl{font-size:12.5px;color:var(--muted);font-family:var(--sans);flex:none;padding-top:2px}
+.sub-line .sb{flex:1;min-width:0}
+
+/* 刷题 */
+.drill-card{margin-top:6px}
+.drill-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.drill-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy);line-height:1.4;margin:0}
+.drill-body{padding:6px 0 2px}
+.drill-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.drill-foot .sp{flex:1}
+.drill-progress{display:flex;align-items:center;gap:12px;margin:2px 2px 10px;font-size:12.5px;color:var(--muted)}
+.kbd-hint{margin:14px 2px 0;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.kbd-hint kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;background:#ece6d8;border:1px solid #e0d8c7;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink2)}
+.done-wrap{text-align:center;padding:18px 6px 6px}
+.done-wrap h3{font-family:var(--serif);font-size:23px;color:var(--navy);margin:0 0 6px}
+.done-wrap p{color:var(--ink2);font-size:14px;margin:0 0 16px}
+.done-stats{display:flex;justify-content:center;gap:34px;margin:0 0 20px}
+.done-stats div{font-size:12.5px;color:var(--muted)}
+.done-stats b{display:block;font-size:24px;font-family:var(--serif);margin-bottom:2px}
+.done-stats .s1 b{color:var(--green)} .done-stats .s2 b{color:var(--amber)}
+.done-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.empty-tip{text-align:center;color:var(--muted);font-size:14px;padding:44px 0}
+.foot{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0}
+.linkbtn:hover{color:var(--red)}
+
+@media (max-width:720px){
+  .wrap{padding:0 14px 70px}
+  .topbar-in{padding:10px 14px;gap:8px}
+  .topstat{display:none}
+  .tabs{margin-left:auto}
+  .card{padding:18px 16px;border-radius:18px}
+  .p-card{padding:14px 14px 12px}
+  .hero{padding:26px 2px 6px}
+  .prob-body{font-size:15.5px}
+  .parts{grid-template-columns:1fr;gap:2px}
+  .parts.compact{grid-template-columns:repeat(2,1fr)}
+  .drill-title{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="seal">线代</span>
+      <div><b>典型例题与习题</b><small>六大专题 · 行列式 · 矩阵 · 线性方程组</small></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-view="home" class="on">题库</button>
+      <button data-view="drill">刷题</button>
+    </nav>
+    <span class="topstat" id="topStat"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-home" class="view on"></section>
+  <section id="view-drill" class="view"></section>
+</main>
+
+<script>
+/* =========================================================
+   1. 题目数据（逐题录自《线性代数典型例题与习题（高清重排版）》）
+   body 采用“HTML + $行内公式$ / $$独立公式$$”书写，公式为 LaTeX 子集，
+   运行时由下方 TEX() 转成浏览器原生 MathML，离线可用。
+   ========================================================= */
+const SECTIONS = [
+  { id:'s1', num:1, name:'排列与逆序数', items:[
+    { id:'s1-1', no:'例 4', kind:'ex', title:'排列 32514 的逆序数',
+      body: String.raw`<p>求排列 $32514$ 的逆序数。</p>` },
+    { id:'s1-2', no:'习题 2', kind:'hw', title:'六个排列的逆序数',
+      body: String.raw`<p>按自然数从小到大为标准次序，求下列排列的逆序数：</p>
+<div class="parts compact">
+<div class="part"><span class="pl">(1)</span> $1234$；</div>
+<div class="part"><span class="pl">(2)</span> $4132$；</div>
+<div class="part"><span class="pl">(3)</span> $3421$；</div>
+<div class="part"><span class="pl">(4)</span> $2413$；</div>
+<div class="part wide"><span class="pl">(5)</span> $1\ 3\cdots(2n-1)\ 2\ 4\cdots(2n)$；</div>
+<div class="part wide"><span class="pl">(6)</span> $1\ 3\cdots(2n-1)(2n)(2n-2)\cdots2$.</div>
+</div>` }
+  ]},
+  { id:'s2', num:2, name:'行列式的计算', items:[
+    { id:'s2-1', no:'例 7', kind:'ex', title:'四阶数字行列式',
+      body: String.raw`<p>计算</p>
+$$D=\begin{vmatrix} 3 & 1 & -1 & 2 \\ -5 & 1 & 3 & -4 \\ 2 & 0 & 1 & -1 \\ 1 & -5 & 3 & -3 \end{vmatrix}.$$` },
+    { id:'s2-2', no:'例 8', kind:'ex', title:'对角为 3、其余为 1 的四阶行列式',
+      body: String.raw`<p>计算</p>
+$$D=\begin{vmatrix} 3 & 1 & 1 & 1 \\ 1 & 3 & 1 & 1 \\ 1 & 1 & 3 & 1 \\ 1 & 1 & 1 & 3 \end{vmatrix}.$$` },
+    { id:'s2-3', no:'未编号', kind:'none', title:'余子式与代数余子式的组合求和',
+      body: String.raw`<p>设</p>
+$$D=\begin{vmatrix} 3 & -5 & 2 & 1 \\ 1 & 1 & 0 & -5 \\ -1 & 3 & 1 & 3 \\ 2 & -4 & -1 & -3 \end{vmatrix},$$
+<p>$D$ 的 $(i,j)$ 元的余子式和代数余子式依次记作 $M_{ij}$ 和 $A_{ij}$，求 $A_{11}+A_{12}+A_{13}+A_{14}$ 及 $M_{11}+M_{21}+M_{31}+M_{41}$。</p>` },
+    { id:'s2-4', no:'习题 4', kind:'hw', title:'六个行列式的计算',
+      body: String.raw`<p>计算下列行列式：</p>
+<div class="parts">
+<div class="part"><span class="pl">(1)</span> $\begin{vmatrix} 4 & 1 & 2 & 4 \\ 1 & 2 & 0 & 2 \\ 10 & 5 & 2 & 0 \\ 0 & 1 & 1 & 7 \end{vmatrix}$，</div>
+<div class="part"><span class="pl">(2)</span> $\begin{vmatrix} 2 & 1 & 4 & 1 \\ 3 & -1 & 2 & 1 \\ 1 & 2 & 3 & 2 \\ 5 & 0 & 6 & 2 \end{vmatrix}$，</div>
+<div class="part"><span class="pl">(3)</span> $\begin{vmatrix} -ab & ac & ae \\ bd & -cd & de \\ bf & cf & -ef \end{vmatrix}$，</div>
+<div class="part"><span class="pl">(4)</span> $\begin{vmatrix} 1 & 1 & 1 \\ a & b & c \\ b+c & c+a & a+b \end{vmatrix}$，</div>
+<div class="part"><span class="pl">(5)</span> $\begin{vmatrix} a & 1 & 0 & 0 \\ -1 & b & 1 & 0 \\ 0 & -1 & c & 1 \\ 0 & 0 & -1 & d \end{vmatrix}$，</div>
+<div class="part"><span class="pl">(6)</span> $\begin{vmatrix} 1 & 2 & 3 & 4 \\ 1 & 3 & 4 & 1 \\ 1 & 4 & 1 & 2 \\ 1 & 1 & 2 & 3 \end{vmatrix}$.</div>
+</div>` },
+    { id:'s2-5', no:'习题 8', kind:'hw', title:'两个 n 阶行列式',
+      body: String.raw`<p>计算下列行列式（$D_k$ 为 $k$ 阶行列式）：</p>
+<div class="sub-line"><span class="sl">(1)</span><div class="sb">$D_n=\begin{vmatrix} a & & & 1 \\ & a & & \\ & & \ddots & \\ 1 & & & a \end{vmatrix}$，其中对角线上元素都是 $a$，未写出的元素都是 $0$；</div></div>
+<div class="sub-line"><span class="sl">(2)</span><div class="sb">$D_n=\begin{vmatrix} x & a & \cdots & a \\ a & x & \cdots & a \\ \vdots & \vdots & \ddots & \vdots \\ a & a & \cdots & x \end{vmatrix}.$</div></div>` },
+    { id:'s2-6', no:'(5)', kind:'hw', title:'n 阶行列式（主对角线为 1+a<sub>i</sub>）',
+      body: String.raw`<p>计算 $n$ 阶行列式</p>
+$$D_n=\begin{vmatrix} 1+a_1 & a_1 & \cdots & a_1 \\ a_2 & 1+a_2 & \cdots & a_2 \\ \vdots & \vdots & & \vdots \\ a_n & a_n & \cdots & 1+a_n \end{vmatrix}.$$` },
+    { id:'s2-7', no:'习题 9', kind:'hw', title:'代数余子式的线性组合 A<sub>31</sub>+3A<sub>32</sub>−2A<sub>33</sub>+2A<sub>34</sub>',
+      body: String.raw`<p>设</p>
+$$D=\begin{vmatrix} 3 & 1 & -1 & 2 \\ -5 & 1 & 3 & -4 \\ 2 & 0 & 1 & -1 \\ 1 & -5 & 3 & -3 \end{vmatrix},$$
+<p>$D$ 的 $(i,j)$ 元的代数余子式记作 $A_{ij}$，求 $A_{31}+3A_{32}-2A_{33}+2A_{34}$.</p>` }
+  ]},
+  { id:'s3', num:3, name:'矩阵的运算与方幂', items:[
+    { id:'s3-1', no:'例 5', kind:'ex', title:'3×4 与 4×2 矩阵的乘积 AB',
+      body: String.raw`<p>求矩阵 $A=\begin{pmatrix} 4 & -1 & 2 & 1 \\ 1 & 1 & 0 & 3 \\ 0 & 3 & 1 & 4 \end{pmatrix}$ 与 $B=\begin{pmatrix} 1 & 2 \\ 0 & 1 \\ 3 & 0 \\ -1 & 2 \end{pmatrix}$ 的乘积 $AB$.</p>` },
+    { id:'s3-2', no:'例 6', kind:'ex', title:'二阶矩阵的乘积 AB 与 BA',
+      body: String.raw`<p>求矩阵 $A=\begin{pmatrix} -2 & 4 \\ 1 & -2 \end{pmatrix}$，$B=\begin{pmatrix} 2 & 4 \\ -3 & -6 \end{pmatrix}$ 的乘积 $AB$ 及 $BA$.</p>` },
+    { id:'s3-3', no:'习题 1', kind:'hw', title:'四组矩阵乘积',
+      body: String.raw`<p>计算下列乘积：</p>
+<div class="parts">
+<div class="part"><span class="pl">(1)</span> $\begin{pmatrix} 4 & 3 & 1 \\ 1 & -2 & 3 \\ 5 & 7 & 0 \end{pmatrix}\begin{pmatrix} 7 \\ 2 \\ 1 \end{pmatrix}$，</div>
+<div class="part"><span class="pl">(2)</span> $\begin{pmatrix} 1 & 2 & 3 \end{pmatrix}\begin{pmatrix} 3 \\ 2 \\ 1 \end{pmatrix}$，</div>
+<div class="part"><span class="pl">(3)</span> $\begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix}\begin{pmatrix} -1 & 2 \end{pmatrix}$；</div>
+<div class="part"><span class="pl">(4)</span> $\begin{pmatrix} 2 & 1 & 4 & 0 \\ 1 & -1 & 3 & 4 \end{pmatrix}\begin{pmatrix} 1 & 3 & 1 \\ 0 & -1 & 2 \\ 1 & -3 & 1 \\ 4 & 0 & -2 \end{pmatrix}$.</div>
+</div>` },
+    { id:'s3-4', no:'习题 2', kind:'hw', title:'求 3AB−2A 及 A<sup>T</sup>B',
+      body: String.raw`<p>设</p>
+$$A=\begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & -1 \\ 1 & -1 & 1 \end{pmatrix},\quad B=\begin{pmatrix} 1 & 2 & 3 \\ -1 & -2 & 4 \\ 0 & 5 & 1 \end{pmatrix},$$
+<p>求 $3AB-2A$ 及 $A^{\mathrm{T}}B$.</p>` },
+    { id:'s3-5', no:'习题 6', kind:'hw', title:'矩阵的方幂：A<sup>2</sup>、A<sup>3</sup>、…、A<sup>k</sup> 与 A<sup>4</sup>',
+      body: String.raw`<div class="sub-line"><span class="sl">(1)</span><div class="sb">设 $A=\begin{pmatrix} 1 & 0 \\ \lambda & 1 \end{pmatrix}$，求 $A^2$，$A^3$，$\cdots$，$A^k$；</div></div>
+<div class="sub-line"><span class="sl">(2)</span><div class="sb">设 $A=\begin{pmatrix} \lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda \end{pmatrix}$，求 $A^4$.</div></div>` },
+    { id:'s3-6', no:'习题 7', kind:'hw', title:'求 A<sup>50</sup>、A<sup>51</sup> 与 A<sup>100</sup>',
+      body: String.raw`<div class="sub-line"><span class="sl">(1)</span><div class="sb">设 $A=\begin{pmatrix} 3 & 1 \\ 1 & -3 \end{pmatrix}$，求 $A^{50}$ 和 $A^{51}$；</div></div>
+<div class="sub-line"><span class="sl">(2)</span><div class="sb">设 $a=\begin{pmatrix} 2 \\ 1 \\ -3 \end{pmatrix}$，$b=\begin{pmatrix} 1 \\ 2 \\ 4 \end{pmatrix}$，$A=ab^{\mathrm{T}}$，求 $A^{100}$.</div></div>` },
+    { id:'s3-7', no:'例 14', kind:'ex', title:'由 AP=PΛ 求 A<sup>n</sup>',
+      body: String.raw`<p>设</p>
+$$P=\begin{pmatrix} 1 & 2 \\ 1 & 4 \end{pmatrix},\quad \Lambda=\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix},\quad AP=P\Lambda,$$
+<p>求 $A^n$.</p>` },
+    { id:'s3-8', no:'习题 21', kind:'hw', title:'由 P<sup>−1</sup>AP=Λ 求 A<sup>11</sup>',
+      body: String.raw`<p>设 $P^{-1}AP=\Lambda$，其中</p>
+$$P=\begin{pmatrix} -1 & -4 \\ 1 & 1 \end{pmatrix},\quad \Lambda=\begin{pmatrix} -1 & 0 \\ 0 & 2 \end{pmatrix},$$
+<p>求 $A^{11}$.</p>` }
+  ]},
+  { id:'s4', num:4, name:'逆矩阵与矩阵方程', items:[
+    { id:'s4-1', no:'习题 9', kind:'hw', title:'求下列矩阵的逆矩阵',
+      body: String.raw`<div class="parts">
+<div class="part"><span class="pl">(1)</span> $\begin{pmatrix} 1 & 2 \\ 2 & 5 \end{pmatrix}$；</div>
+<div class="part"><span class="pl">(2)</span> $\begin{pmatrix} \cos\,\theta & -\sin\,\theta \\ \sin\,\theta & \cos\,\theta \end{pmatrix}$；</div>
+<div class="part"><span class="pl">(3)</span> $\begin{pmatrix} 1 & 2 & -1 \\ 3 & 4 & -2 \\ 5 & -4 & 1 \end{pmatrix}$；</div>
+<div class="part"><span class="pl">(4)</span> $\begin{pmatrix} a_1 & & & \\ & a_2 & & \\ & & \ddots & \\ & & & a_n \end{pmatrix}$，$a_1a_2\cdots a_n\ne 0$.</div>
+</div>` },
+    { id:'s4-2', no:'例 2', kind:'ex', title:'证明 A 可逆，并求 A<sup>−1</sup>',
+      body: String.raw`<p>设 $A=\begin{pmatrix} 0 & -2 & 1 \\ 3 & 0 & -2 \\ -2 & 3 & 0 \end{pmatrix}$，证明 $A$ 可逆，并求 $A^{-1}$.</p>` },
+    { id:'s4-3', no:'例 12', kind:'ex', title:'求方阵的逆矩阵',
+      body: String.raw`<p>求方阵的逆矩阵，其中 $A=\begin{pmatrix} 1 & 2 & 3 \\ 2 & 2 & 1 \\ 3 & 4 & 3 \end{pmatrix}$.</p>` },
+    { id:'s4-4', no:'例 18', kind:'ex', title:'求三阶方阵的逆矩阵',
+      body: String.raw`<p>设 $A=\begin{pmatrix} 5 & 0 & 0 \\ 0 & 3 & 1 \\ 0 & 2 & 1 \end{pmatrix}$，求 $A^{-1}$.</p>` },
+    { id:'s4-5', no:'习题 28', kind:'hw', title:'两个矩阵求逆',
+      body: String.raw`<p>求下列矩阵的逆矩阵：</p>
+<div class="parts">
+<div class="part"><span class="pl">(1)</span> $\begin{pmatrix} 5 & 2 & 0 & 0 \\ 2 & 1 & 0 & 0 \\ 0 & 0 & 8 & 3 \\ 0 & 0 & 5 & 2 \end{pmatrix}$；</div>
+<div class="part"><span class="pl">(2)</span> $\begin{pmatrix} 0 & 0 & \frac{1}{5} \\ 2 & 1 & 0 \\ 4 & 3 & 0 \end{pmatrix}$.</div>
+</div>` },
+    { id:'s4-6', no:'习题 16', kind:'hw', title:'由 |A|=1/2 求 |(2A)<sup>−1</sup>−5A*|',
+      body: String.raw`<p>设 $A$ 为 3 阶矩阵，$|A|=\frac{1}{2}$，求 $|(2A)^{-1}-5A^*|$.</p>` },
+    { id:'s4-7', no:'习题 19', kind:'hw', title:'由 A*BA=2BA−8E 求 B',
+      body: String.raw`<p>设 $A=\mathrm{diag}(1,-2,1)$，$A^*BA=2BA-8E$，求 $B$.</p>` },
+    { id:'s4-8', no:'例 3', kind:'ex', title:'解矩阵方程 AX=B',
+      body: String.raw`<p>求解矩阵方程 $AX=B$，其中</p>
+$$A=\begin{pmatrix} 2 & 1 & -3 \\ 1 & 2 & -2 \\ -1 & 3 & 2 \end{pmatrix},\quad B=\begin{pmatrix} 1 & -1 \\ 2 & 0 \\ -2 & 5 \end{pmatrix}.$$` },
+    { id:'s4-9', no:'习题 4', kind:'hw', title:'用初等变换求逆矩阵',
+      body: String.raw`<p>试利用矩阵的初等变换，求下列方阵的逆矩阵：</p>
+<div class="parts">
+<div class="part"><span class="pl">(1)</span> $\begin{pmatrix} 3 & 2 & 1 \\ 3 & 1 & 5 \\ 3 & 2 & 3 \end{pmatrix}$；</div>
+<div class="part"><span class="pl">(2)</span> $\begin{pmatrix} 3 & -2 & 0 & -1 \\ 0 & 2 & 2 & 1 \\ 1 & -2 & -3 & -2 \\ 0 & 1 & 2 & 1 \end{pmatrix}$.</div>
+</div>` }
+  ]},
+  { id:'s5', num:5, name:'初等变换与矩阵的秩', items:[
+    { id:'s5-1', no:'例 1', kind:'ex', title:'求行最简形 F 及可逆矩阵 P（PA=F）',
+      body: String.raw`<p>设 $A$ 的行最简形矩阵为 $F$，求 $F$ 及一个可逆矩阵 $P$，使 $PA=F$，其中</p>
+$$A=\begin{pmatrix} 2 & -1 & -1 \\ 1 & 1 & -2 \\ 4 & -6 & 2 \end{pmatrix}.$$` },
+    { id:'s5-2', no:'习题 1', kind:'hw', title:'化为行最简形矩阵',
+      body: String.raw`<p>用初等行变换把下列矩阵化为行最简形矩阵：</p>
+<div class="parts">
+<div class="part"><span class="pl">(1)</span> $\begin{pmatrix} 1 & 0 & 2 & -1 \\ 2 & 0 & 3 & 1 \\ 3 & 0 & 4 & 3 \end{pmatrix}$，</div>
+<div class="part"><span class="pl">(2)</span> $\begin{pmatrix} 0 & 2 & -3 & 1 \\ 0 & 3 & -4 & 3 \\ 0 & 4 & -7 & -1 \end{pmatrix}$，</div>
+<div class="part"><span class="pl">(3)</span> $\begin{pmatrix} 1 & -1 & 3 & -4 & 3 \\ 3 & -3 & 5 & -4 & 1 \\ 2 & -2 & 3 & -2 & 0 \\ 3 & -3 & 4 & -2 & -1 \end{pmatrix}$，</div>
+<div class="part"><span class="pl">(4)</span> $\begin{pmatrix} 2 & 3 & 1 & -3 & -7 \\ 1 & 2 & 0 & -2 & -4 \\ 3 & -2 & 8 & 3 & 0 \\ 2 & -3 & 7 & 4 & 3 \end{pmatrix}$.</div>
+</div>` },
+    { id:'s5-3', no:'习题 2', kind:'hw', title:'求可逆矩阵 P，使 PA 为行最简形矩阵',
+      body: String.raw`<p>设 $A=\begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 5 \\ 5 & 4 & 3 & 2 \end{pmatrix}$，求一个可逆矩阵 $P$，使 $PA$ 为行最简形矩阵。</p>` },
+    { id:'s5-4', no:'例 5', kind:'ex', title:'求矩阵 A 和 B 的秩',
+      body: String.raw`<p>求矩阵 $A$ 和 $B$ 的秩，其中</p>
+$$A=\begin{pmatrix} 1 & 2 & 3 \\ 2 & 3 & -5 \\ 4 & 7 & 1 \end{pmatrix},\quad B=\begin{pmatrix} 3 & 2 & 0 & 5 & 0 \\ 3 & -2 & 3 & 6 & -1 \\ 2 & 0 & 1 & 5 & -3 \\ 1 & 6 & -4 & -1 & 4 \end{pmatrix}.$$` },
+    { id:'s5-5', no:'例 6', kind:'ex', title:'求 A 及增广矩阵 B=(A,b) 的秩',
+      body: String.raw`<p>设</p>
+$$A=\begin{pmatrix} 1 & -2 & 2 & -1 \\ 2 & -4 & 8 & 0 \\ -2 & 4 & -2 & 3 \\ 3 & -6 & 0 & -6 \end{pmatrix},\quad b=\begin{pmatrix} 1 \\ 2 \\ 3 \\ 4 \end{pmatrix},$$
+<p>求矩阵 $A$ 及矩阵 $B=(A,b)$ 的秩。</p>` },
+    { id:'s5-6', no:'习题 10', kind:'hw', title:'求三个矩阵的秩',
+      body: String.raw`<p>求下列矩阵的秩：</p>
+<div class="parts">
+<div class="part"><span class="pl">(1)</span> $\begin{pmatrix} 3 & 1 & 0 & 2 \\ 1 & -1 & 2 & -1 \\ 1 & 3 & -4 & 4 \end{pmatrix}$，</div>
+<div class="part"><span class="pl">(2)</span> $\begin{pmatrix} 3 & 2 & -1 & -3 & -1 \\ 2 & -1 & 3 & 1 & -3 \\ 7 & 0 & 5 & -1 & -8 \end{pmatrix}$，</div>
+<div class="part"><span class="pl">(3)</span> $\begin{pmatrix} 2 & 1 & 8 & 3 & 7 \\ 2 & -3 & 0 & 7 & -5 \\ 3 & -2 & 5 & 8 & 0 \\ 1 & 0 & 3 & 2 & 0 \end{pmatrix}$.</div>
+</div>` },
+    { id:'s5-7', no:'习题 12', kind:'hw', title:'问 k 为何值，使 R(A)=1、2、3',
+      body: String.raw`<p>设</p>
+$$A=\begin{pmatrix} 1 & -2 & 3k \\ -1 & 2k & -3 \\ k & -2 & 3 \end{pmatrix},$$
+<p>问 $k$ 为何值，可使 (1) $\mathrm{R}(A)=1$；(2) $\mathrm{R}(A)=2$；(3) $\mathrm{R}(A)=3$.</p>` }
+  ]},
+  { id:'s6', num:6, name:'线性方程组的求解', items:[
+    { id:'s6-1', no:'例 10', kind:'ex', title:'求解齐次线性方程组',
+      body: String.raw`<p>求解齐次线性方程组</p>
+$$\begin{cases} x_1+2x_2+2x_3+x_4=0, \\ 2x_1+x_2-2x_3-2x_4=0, \\ x_1-x_2-4x_3-3x_4=0. \end{cases}$$` },
+    { id:'s6-2', no:'例 12', kind:'ex', title:'求解非齐次线性方程组',
+      body: String.raw`<p>求解非齐次线性方程组</p>
+$$\begin{cases} x_1+x_2-3x_3-x_4=1, \\ 3x_1-x_2-3x_3+4x_4=4, \\ x_1+5x_2-9x_3-8x_4=0. \end{cases}$$` },
+    { id:'s6-3', no:'习题 14', kind:'hw', title:'求解四个齐次线性方程组',
+      body: String.raw`<p>求解下列齐次线性方程组：</p>
+<div class="parts">
+<div class="part"><span class="pl">(1)</span> $\begin{cases} x_1+x_2+2x_3-x_4=0, \\ 2x_1+x_2+x_3-x_4=0, \\ 2x_1+2x_2+x_3+2x_4=0; \end{cases}$</div>
+<div class="part"><span class="pl">(2)</span> $\begin{cases} x_1+2x_2+x_3-x_4=0, \\ 3x_1+6x_2-x_3-3x_4=0, \\ 5x_1+10x_2+x_3-5x_4=0; \end{cases}$</div>
+<div class="part"><span class="pl">(3)</span> $\begin{cases} 2x_1+3x_2-x_3-7x_4=0, \\ 3x_1+x_2+2x_3-7x_4=0, \\ 4x_1+x_2-3x_3+6x_4=0, \\ x_1-2x_2+5x_3-5x_4=0; \end{cases}$</div>
+<div class="part"><span class="pl">(4)</span> $\begin{cases} 3x_1+4x_2-5x_3+7x_4=0, \\ 2x_1-3x_2+3x_3-2x_4=0, \\ 4x_1+11x_2-13x_3+16x_4=0, \\ 7x_1-2x_2+x_3+3x_4=0. \end{cases}$</div>
+</div>` },
+    { id:'s6-4', no:'未编号', kind:'none', title:'解下列非齐次线性方程组',
+      body: String.raw`<div class="parts">
+<div class="part"><span class="pl">(1)</span> $\begin{cases} 4x_1+2x_2-x_3=2, \\ 3x_1-x_2+2x_3=10, \\ 11x_1+3x_2=8; \end{cases}$</div>
+<div class="part"><span class="pl">(2)</span> $\begin{cases} 2x+3y+z=4, \\ x-2y+4z=-5, \\ 3x+8y-2z=13, \\ 4x-y+9z=-6; \end{cases}$</div>
+<div class="part"><span class="pl">(3)</span> $\begin{cases} 2x+y-z+w=1, \\ 4x+2y-2z+w=2, \\ 2x+y-z-w=1; \end{cases}$</div>
+<div class="part"><span class="pl">(4)</span> $\begin{cases} 2x+y-z+w=1, \\ 3x-2y+z-3w=4, \\ x+4y-3z+5w=-2. \end{cases}$</div>
+</div>` }
+  ]}
+];
+
+/* =========================================================
+   2. 迷你 TeX → MathML 转换器（只覆盖本页用到的 LaTeX 子集）
+   支持：^ _ \frac \mathrm \begin{pmatrix|vmatrix|cases} 希腊字母 省略号 关系符 空格 \quad
+   ========================================================= */
+const TEX = (function(){
+  const SYM = { theta:'θ', lambda:'λ', Lambda:'Λ', cdots:'⋯', vdots:'⋮', ddots:'⋱', ne:'≠', cdot:'·', pi:'π', infty:'∞' };
+  const OP  = { '+':'+', '-':'−', '=':'=', '<':'<', '>':'>', ',':',', ';':';', ':':':', '!':'!', '*':'*', '|':'|', '/':'/', '.':'.', '&':'&' };
+  function esc(s){ return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+  function conv(src, display){
+    let i = 0;
+    const peek = () => src[i];
+
+    function seq(stops){
+      let out = '';
+      while (i < src.length){
+        const c = src[i];
+        if (stops && stops.indexOf(c) >= 0) break;
+        if (c === ' ' || c === '\n' || c === '\t'){ i++; continue; }
+        out += scripted();
+      }
+      return out;
+    }
+    function groupArg(){
+      if (src[i] === '{'){ i++; const s = seq('}'); if (src[i] === '}') i++; return s; }
+      return atom();
+    }
+    function rawArg(){
+      if (src[i] === '{'){
+        i++; let s = '', d = 1;
+        while (i < src.length){
+          const ch = src[i++];
+          if (ch === '{') d++;
+          else if (ch === '}'){ d--; if (!d) break; }
+          s += ch;
+        }
+        return s;
+      }
+      return src[i++];
+    }
+    function atom(){
+      const c = src[i];
+      if (c === '\\'){
+        i++;
+        let name = '';
+        if (/[a-zA-Z]/.test(src[i])){ while (i < src.length && /[a-zA-Z]/.test(src[i])) name += src[i++]; }
+        else { name = src[i]; i++; }
+        if (name === 'begin') return env();
+        if (name === 'frac'){ const a = groupArg(), b = groupArg(); return '<mfrac>' + a + b + '</mfrac>'; }
+        if (name === 'mathrm' || name === 'operatorname'){ const t = rawArg(); return '<mi mathvariant="normal">' + esc(t) + '</mi>'; }
+        if (name === 'quad') return '<mspace width="1.7em"/>';
+        if (name === ' ' || name === ',' ) return '<mspace width="0.28em"/>';
+        if (name === 'cos' || name === 'sin' || name === 'tan' || name === 'ln') return '<mi>' + name + '</mi>';
+        if (SYM[name]){
+          const ch = SYM[name];
+          return (name === 'Lambda') ? '<mi mathvariant="normal">' + ch + '</mi>' : '<mi>' + ch + '</mi>';
+        }
+        throw new Error('TeX: 未支持的命令 \\' + name);
+      }
+      if (c === '{'){ i++; const s = seq('}'); if (src[i] === '}') i++; return '<mrow>' + s + '</mrow>'; }
+      if (c === '(' || c === '['){
+        const close = c === '(' ? ')' : ']';
+        i++; const s = seq(close); if (src[i] === close) i++;
+        return '<mrow><mo>' + c + '</mo>' + s + '<mo>' + close + '</mo></mrow>';
+      }
+      if (/[0-9]/.test(c)){
+        let s = '';
+        while (i < src.length && /[0-9.]/.test(src[i])) s += src[i++];
+        return '<mn>' + s + '</mn>';
+      }
+      if (/[a-zA-Z]/.test(c)){ i++; return '<mi>' + c + '</mi>'; }
+      if (OP[c] !== undefined){ i++; return '<mo>' + OP[c] + '</mo>'; }
+      i++;
+      return '<mtext>' + esc(c) + '</mtext>';
+    }
+    function scripted(){
+      let base = atom();
+      let sub = null, sup = null;
+      while (i < src.length && (src[i] === '^' || src[i] === '_')){
+        const k = src[i++];
+        // 上下标整体包进 mrow，避免多字符（如 −1、31、ij）只取第一个子节点
+        const a = '<mrow>' + groupArg() + '</mrow>';
+        if (k === '^') sup = a; else sub = a;
+      }
+      if (sub !== null && sup !== null) return '<msubsup>' + base + sub + sup + '</msubsup>';
+      if (sup !== null) return '<msup>' + base + sup + '</msup>';
+      if (sub !== null) return '<msub>' + base + sub + '</msub>';
+      return base;
+    }
+    function env(){
+      // src[i] === '{'
+      i++; let name = '';
+      while (i < src.length && src[i] !== '}') name += src[i++];
+      i++; // 跳过 }
+      const endTag = '\\end{' + name + '}';
+      const end = src.indexOf(endTag, i);
+      if (end < 0) throw new Error('TeX: 环境未闭合 ' + name);
+      const content = src.slice(i, end);
+      i = end + endTag.length;
+      const rows = content.split(/\\\\/).map(r => r.split('&'));
+      let mt = '<mtable columnalign="' + (name === 'cases' ? 'left' : 'center') + '" rowspacing="0.34em">';
+      rows.forEach(cells => {
+        mt += '<mtr>' + cells.map(cl => {
+          const t = cl.trim();
+          if (!t) return '<mtd><mphantom><mi>a</mi></mphantom></mtd>';
+          return '<mtd>' + conv(t, false) + '</mtd>';
+        }).join('') + '</mtr>';
+      });
+      mt += '</mtable>';
+      if (name === 'pmatrix') return '<mrow><mo>(</mo>' + mt + '<mo>)</mo></mrow>';
+      if (name === 'vmatrix') return '<mrow><mo>|</mo>' + mt + '<mo>|</mo></mrow>';
+      if (name === 'bmatrix') return '<mrow><mo>[</mo>' + mt + '<mo>]</mo></mrow>';
+      if (name === 'cases')   return '<mrow><mo>{</mo>' + mt + '</mrow>';
+      return mt;
+    }
+    return '<math' + (display ? ' display="block"' : '') + '>' + seq() + '</math>';
+  }
+  return conv;
+})();
+
+/* 把题目里的 $…$ / $$…$$ 转为 MathML */
+function renderMath(html){
+  return html
+    .replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){
+      return '<div class="mblock"><div class="mcenter">' + TEX(t.trim(), true) + '</div></div>';
+    })
+    .replace(/\$([^$]+?)\$/g, function(_, t){
+      return TEX(t.trim(), false);
+    });
+}
+
+/* =========================================================
+   3. 数据预处理 + 存储
+   ========================================================= */
+const ALL = [], BYID = {}, SECBYID = {};
+SECTIONS.forEach(sec => {
+  SECBYID[sec.id] = sec;
+  sec.items.forEach(it => {
+    it.secId = sec.id; it.secName = sec.name; it.secNum = sec.num;
+    it.html = renderMath(it.body);
+    it.plain = it.body.replace(/\$\$?|\\(?:begin|end)\{[a-z]+\}|\\[a-zA-Z]+/g, ' ').replace(/[{}&]/g, ' ').replace(/\s+/g, ' ');
+    it.idx = ALL.length;
+    ALL.push(it); BYID[it.id] = it;
+  });
+});
+const TOTAL = ALL.length;
+
+const STORE_KEY = 'linalg-workbook-v1';
+let S = { st:{}, notes:{} };
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw){ const d = JSON.parse(raw); if (d && d.st) S = { st:d.st || {}, notes:d.notes || {} }; }
+} catch(e){}
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch(e){} }
+
+let filter = 'all';     // all | 0 | 1 | 2
+let query = '';
+let secFilter = null;   // null 或专题 id
+
+function statusOf(id){ return S.st[id] || 0; }
+function counts(){
+  const c = { 0:0, 1:0, 2:0 };
+  ALL.forEach(it => c[statusOf(it.id)]++);
+  return c;
+}
+function badgeHTML(st){
+  if (st === 1) return '<span class="badge b-1">已会</span>';
+  if (st === 2) return '<span class="badge b-2">需复习</span>';
+  return '<span class="badge b-0">未做</span>';
+}
+
+/* =========================================================
+   4. 视图切换
+   ========================================================= */
+let curView = 'home';
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]');
+  if (b) go(b.dataset.view);
+});
+function go(v){
+  curView = v;
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id === 'view-' + v));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  if (v === 'home') renderHome();
+  else if (v === 'drill') renderDrill();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* =========================================================
+   5. 题库视图
+   ========================================================= */
+function secStats(sec){
+  let c1 = 0, c2 = 0;
+  sec.items.forEach(it => { const s = statusOf(it.id); if (s === 1) c1++; else if (s === 2) c2++; });
+  return { c1, c2, n:sec.items.length, done:c1 + c2 };
+}
+
+function renderHome(){
+  const c = counts();
+  const chips = [
+    ['all','全部', c[0]+c[1]+c[2]],
+    ['0','未做', c[0]],
+    ['1','已会', c[1]],
+    ['2','需复习', c[2]]
+  ];
+  const secChips = SECTIONS.map(sec => {
+    const st = secStats(sec);
+    return `<button class="secchip ${secFilter === sec.id ? 'on' : ''}" data-sec="${sec.id}"><span class="sn">${sec.num}</span>${sec.name}<span style="opacity:.65">${st.c1}/${st.n}</span></button>`;
+  }).join('');
+
+  document.getElementById('view-home').innerHTML = `
+    <section class="hero">
+      <p class="eyebrow">线性代数 · 典型例题与习题（高清重排版）</p>
+      <h1>六大专题，37 道题，<br>一题一题<em>过</em>。</h1>
+      <p class="lead">行列式、矩阵运算与方幂、逆矩阵与矩阵方程、初等变换与秩、线性方程组求解。按原文档逐题录入，矩阵与方程组用浏览器原生公式排版，不联网也能用。标记“已会 / 需复习”、写下的笔记都会自动存在本机。</p>
+      <div class="strip">
+        <span>六大专题</span><b>37 道题</b><span>·</span><span>已会</span><b id="h-w1">${c[1]}</b><span>·</span><span>需复习</span><b id="h-w2">${c[2]}</b><span>·</span><span>未做</span><b id="h-w0">${c[0]}</b>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="seg" id="filterSeg">
+        ${chips.map(([v, label, n]) => `<button data-filter="${v}" class="${filter === v ? 'on' : ''}">${label}<i>${n}</i></button>`).join('')}
+      </div>
+      <input class="search" id="searchInput" placeholder="搜题号、专题或题干，如：逆矩阵、秩、行列式…" value="${esc(query)}">
+      <button class="btn navy sm" data-act="random">随机抽一题</button>
+    </div>
+    <div class="secchips">${secChips}</div>
+    <div class="progress-line">
+      <div class="bar"><i id="progBarHome" style="width:${Math.round((c[1]+c[2])/TOTAL*100)}%"></i></div>
+      <span id="progTextHome">已做 ${c[1]+c[2]} / ${TOTAL}</span>
+    </div>
+
+    <div id="listWrap"></div>
+    <div class="foot">
+      <span>共 ${TOTAL} 条 · 源自《线性代数典型例题与习题（高清重排版）》六大专题</span>
+      <button class="linkbtn" data-act="reset">清空全部记录与笔记</button>
+    </div>`;
+
+  updateList();
+  updateTopStat();
+}
+
+function esc(s){ return s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
+
+function matches(it){
+  if (secFilter && it.secId !== secFilter) return false;
+  if (filter !== 'all' && String(statusOf(it.id)) !== filter) return false;
+  if (query){
+    const q = query.trim().toLowerCase();
+    const hay = (it.no + ' ' + it.title + ' ' + it.secName + ' ' + it.plain).toLowerCase();
+    if (hay.indexOf(q) < 0) return false;
+  }
+  return true;
+}
+
+function probCardHTML(it, ctx){
+  const st = statusOf(it.id);
+  const hasNote = !!(S.notes[it.id] && S.notes[it.id].trim());
+  const noCls = it.kind === 'none' ? 'no none' : 'no';
+  return `<article class="p-card st${st}" data-id="${it.id}">
+    <div class="p-head">
+      <span class="${noCls}">${it.no}</span>
+      <span class="p-title">${it.title}</span>
+      <span class="grow"></span>
+      <span class="st-toggle">
+        <button class="stbtn ${st === 1 ? 'on1' : ''}" data-st="1" data-id="${it.id}" title="标记已会">已会</button>
+        <button class="stbtn ${st === 2 ? 'on2' : ''}" data-st="2" data-id="${it.id}" title="标记需复习">需复习</button>
+      </span>
+      <button class="notebtn ${hasNote ? 'has' : ''}" data-note="${it.id}" title="记笔记">笔记</button>
+    </div>
+    <div class="prob-body">${it.html}</div>
+    <div class="note-wrap"><textarea data-noteinput="${it.id}" placeholder="写下思路、易错点、答案要点…（自动保存）">${esc(S.notes[it.id] || '')}</textarea></div>
+  </article>`;
+}
+
+function updateList(){
+  const wrap = document.getElementById('listWrap');
+  if (!wrap) return;
+  let html = '';
+  let shown = 0;
+  SECTIONS.forEach(sec => {
+    const list = sec.items.filter(matches);
+    if (!list.length) return;
+    shown += list.length;
+    const allDone = sec.items.every(it => statusOf(it.id) === 1);
+    html += `<div class="sec-head">
+        <span class="num">${sec.num}</span>
+        <h2>${sec.name}</h2>
+        <span class="meta">${list.length} 题${list.length !== sec.items.length ? ' / ' + sec.items.length : ''}${allDone ? ' · 全部已会' : ''}</span>
+      </div>`;
+    html += list.map(it => probCardHTML(it, 'home')).join('');
+  });
+  if (!shown){
+    html = '<div class="empty-tip">没有符合条件的题目。换个筛选条件，或清空搜索词试试。</div>';
+  }
+  wrap.innerHTML = html;
+}
+
+function updateTopStat(){
+  const c = counts();
+  const el = document.getElementById('topStat');
+  if (el) el.textContent = '已会 ' + c[1] + ' / ' + TOTAL;
+  const h1 = document.getElementById('h-w1'); if (h1) h1.textContent = c[1];
+  const h2 = document.getElementById('h-w2'); if (h2) h2.textContent = c[2];
+  const h0 = document.getElementById('h-w0'); if (h0) h0.textContent = c[0];
+  const bar = document.getElementById('progBarHome');
+  const txt = document.getElementById('progTextHome');
+  if (bar){ bar.style.width = Math.round((c[1] + c[2]) / TOTAL * 100) + '%'; }
+  if (txt){ txt.textContent = '已做 ' + (c[1] + c[2]) + ' / ' + TOTAL; }
+  document.querySelectorAll('#filterSeg button').forEach(b => {
+    const v = b.dataset.filter;
+    const n = v === 'all' ? TOTAL : c[+v];
+    b.innerHTML = (v === 'all' ? '全部' : v === '0' ? '未做' : v === '1' ? '已会' : '需复习') + '<i>' + n + '</i>';
+  });
+  // 专题标签进度
+  document.querySelectorAll('.secchip').forEach(chip => {
+    const sec = SECBYID[chip.dataset.sec];
+    if (!sec) return;
+    const st = secStats(sec);
+    const span = chip.querySelector('span:last-child');
+    if (span) span.textContent = st.c1 + '/' + st.n;
+  });
+}
+
+/* 局部刷新某张卡片的状态样式（避免整页重绘丢焦点） */
+function patchCard(id){
+  const it = BYID[id];
+  const st = statusOf(id);
+  document.querySelectorAll('.p-card[data-id="' + id + '"]').forEach(card => {
+    card.classList.remove('st0', 'st1', 'st2');
+    card.classList.add('st' + st);
+    card.querySelectorAll('.stbtn').forEach(b => {
+      b.classList.toggle('on1', st === 1 && b.dataset.st === '1');
+      b.classList.toggle('on2', st === 2 && b.dataset.st === '2');
+    });
+  });
+  updateTopStat();
+}
+
+function setStatus(id, val){
+  const cur = statusOf(id);
+  S.st[id] = (cur === val) ? 0 : val;
+  save();
+  if (curView === 'home') patchCard(id);
+}
+
+/* =========================================================
+   6. 刷题视图
+   ========================================================= */
+let drill = null; // { scope, order, ids:[], i, done, counts:{1,2}, failed:[] }
+
+function buildQueue(scope, order){
+  let arr = scope === 'all' ? ALL.slice() : SECBYID[scope].items.slice();
+  if (order === 'rand'){
+    for (let k = arr.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [arr[k], arr[j]] = [arr[j], arr[k]]; }
+  }
+  return arr.map(it => it.id);
+}
+function startDrill(scope, order, ids){
+  drill = {
+    scope: scope || 'all', order: order || 'seq',
+    ids: ids || buildQueue(scope || 'all', order || 'seq'),
+    i: 0, counts: { 1:0, 2:0 }, failed: []
+  };
+  go('drill');
+}
+
+function renderDrill(){
+  const root = document.getElementById('view-drill');
+  if (!drill){ root.innerHTML = `<div class="card" style="margin-top:26px;text-align:center;padding:44px 20px">
+      <p style="color:var(--ink2);margin:0 0 16px">还没开始刷题</p>
+      <button class="btn navy" data-act="drill-all">从第 1 题开始</button></div>`; return; }
+
+  const total = drill.ids.length;
+  const scopeOpts = ['<option value="all"' + (drill.scope === 'all' ? ' selected' : '') + '>全部专题</option>']
+    .concat(SECTIONS.map(s => `<option value="${s.id}"${drill.scope === s.id ? ' selected' : ''}>${s.num} · ${s.name}</option>`)).join('');
+  const bar = `<div class="toolbar">
+      <select class="sel" id="drillScope">${scopeOpts}</select>
+      <select class="sel" id="drillOrder">
+        <option value="seq"${drill.order === 'seq' ? ' selected' : ''}>按顺序</option>
+        <option value="rand"${drill.order === 'rand' ? ' selected' : ''}>随机打乱</option>
+      </select>
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" data-act="drill-restart">重开本轮</button>
+    </div>`;
+
+  /* 本轮结束 */
+  if (drill.i >= total){
+    root.innerHTML = bar + `<div class="card"><div class="done-wrap">
+        <h3>本轮刷完</h3>
+        <p>共 ${total} 题${drill.failed.length ? '，其中 ' + drill.failed.length + ' 题标了“需复习”，建议隔一会儿再过一遍。' : '，全部一次拿下。'}</p>
+        <div class="done-stats">
+          <div class="s1"><b>${drill.counts[1]}</b>已会</div>
+          <div class="s2"><b>${drill.counts[2]}</b>需复习</div>
+        </div>
+        <div class="done-btns">
+          ${drill.failed.length ? `<button class="btn navy" data-act="drill-failed">只刷需复习的（${drill.failed.length}）</button>` : ''}
+          <button class="btn" data-act="drill-restart">再刷一轮</button>
+          <button class="btn ghost" data-act="go-home">回题库</button>
+        </div>
+      </div></div>
+      <div class="kbd-hint"><span><kbd>1</kbd> 已会并下一题</span><span><kbd>2</kbd> 需复习并下一题</span><span><kbd>←</kbd><kbd>→</kbd> 切换</span></div>`;
+    return;
+  }
+
+  const it = BYID[drill.ids[drill.i]];
+  const st = statusOf(it.id);
+  const hasNote = !!(S.notes[it.id] && S.notes[it.id].trim());
+  const noCls = it.kind === 'none' ? 'no none' : 'no';
+  const pct = Math.round(drill.i / total * 100);
+
+  root.innerHTML = bar + `
+    <div class="drill-progress">
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <span>第 ${drill.i + 1} / ${total} 题</span>
+    </div>
+    <div class="card drill-card">
+      <div class="drill-head">
+        <span class="badge b-0" style="background:#fbf8f0">专题 ${it.secNum}</span>
+        <span class="${noCls}">${it.no}</span>
+        ${badgeHTML(st)}
+        <span style="flex:1"></span>
+        <button class="notebtn ${hasNote ? 'has' : ''}" data-note="${it.id}" title="记笔记">笔记</button>
+      </div>
+      <h2 class="drill-title">${it.title}</h2>
+      <div class="drill-body prob-body">${it.html}</div>
+      <div class="note-wrap"><textarea data-noteinput="${it.id}" placeholder="草稿思路、卡住的步骤、答案要点…（自动保存）">${esc(S.notes[it.id] || '')}</textarea></div>
+      <div class="drill-foot">
+        <button class="stbtn" style="padding:8px 14px;font-size:13px" data-drill="1" title="已会并进入下一题">✓ 已会 <span style="opacity:.55">(1)</span></button>
+        <button class="stbtn" style="padding:8px 14px;font-size:13px" data-drill="2" title="需复习并进入下一题">↻ 需复习 <span style="opacity:.55">(2)</span></button>
+        <span class="sp"></span>
+        <button class="btn ghost sm" data-act="drill-prev" ${drill.i === 0 ? 'disabled' : ''}>← 上一题</button>
+        <button class="btn ghost sm" data-act="drill-next">下一题 →</button>
+      </div>
+    </div>
+    <div class="kbd-hint">
+      <span><kbd>1</kbd> 已会并下一题</span><span><kbd>2</kbd> 需复习并下一题</span><span><kbd>←</kbd><kbd>→</kbd> 切换题目</span><span>标记会保存到题库</span>
+    </div>`;
+}
+
+function drillMark(val){
+  if (!drill || drill.i >= drill.ids.length) return;
+  const id = drill.ids[drill.i];
+  S.st[id] = val;
+  if (val === 2) drill.failed.push(id);
+  drill.counts[val]++;
+  save();
+  drill.i++;
+  renderDrill();
+  updateTopStat();
+}
+function drillNav(d){
+  if (!drill) return;
+  const n = drill.i + d;
+  if (n < 0) return;
+  drill.i = Math.min(n, drill.ids.length);
+  renderDrill();
+}
+
+/* =========================================================
+   7. 事件
+   ========================================================= */
+let noteTimer = null;
+
+document.addEventListener('click', e => {
+  const t = e.target;
+
+  const act = t.closest('[data-act]');
+  if (act){
+    const a = act.dataset.act;
+    if (a === 'random'){ startDrill('all', 'rand'); }
+    else if (a === 'drill-all'){ startDrill('all', 'seq'); }
+    else if (a === 'drill-restart'){ startDrill(drill.scope, drill.order); }
+    else if (a === 'drill-failed'){ startDrill(drill.scope, drill.order, drill.failed.slice()); }
+    else if (a === 'drill-prev'){ drillNav(-1); }
+    else if (a === 'drill-next'){ drillNav(1); }
+    else if (a === 'go-home'){ go('home'); }
+    else if (a === 'reset'){
+      if (confirm('确定要清空全部“已会 / 需复习”标记和笔记吗？此操作不可恢复。')){
+        S = { st:{}, notes:{} }; save();
+        filter = 'all'; secFilter = null; query = '';
+        renderHome();
+      }
+    }
+    return;
+  }
+
+  const filterBtn = t.closest('[data-filter]');
+  if (filterBtn){
+    filter = filterBtn.dataset.filter;
+    document.querySelectorAll('#filterSeg button').forEach(b => b.classList.toggle('on', b === filterBtn));
+    updateList();
+    return;
+  }
+
+  const secChip = t.closest('[data-sec]');
+  if (secChip){
+    secFilter = (secFilter === secChip.dataset.sec) ? null : secChip.dataset.sec;
+    document.querySelectorAll('.secchip').forEach(c => c.classList.toggle('on', c.dataset.sec === secFilter));
+    updateList();
+    return;
+  }
+
+  const stBtn = t.closest('[data-st]');
+  if (stBtn){
+    const id = stBtn.dataset.id, val = +stBtn.dataset.st;
+    setStatus(id, val);
+    // 若当前有状态筛选，卡片可能不再匹配，刷新列表
+    if (filter !== 'all' && String(statusOf(id)) !== filter) updateList();
+    return;
+  }
+
+  const noteBtn = t.closest('[data-note]');
+  if (noteBtn){
+    const card = noteBtn.closest('.p-card') || noteBtn.closest('.drill-card');
+    if (card){
+      card.classList.toggle('note-open');
+      const ta = card.querySelector('textarea');
+      if (ta && card.classList.contains('note-open')) ta.focus();
+    }
+    return;
+  }
+
+  const drillBtn = t.closest('[data-drill]');
+  if (drillBtn){ drillMark(+drillBtn.dataset.drill); return; }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'searchInput'){
+    query = t.value;
+    const pos = t.selectionStart;
+    updateList();
+    const inp = document.getElementById('searchInput');
+    if (inp){ inp.focus(); try { inp.setSelectionRange(pos, pos); } catch(err){} }
+    return;
+  }
+  if (t.dataset && t.dataset.noteinput){
+    const id = t.dataset.noteinput;
+    S.notes[id] = t.value;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(save, 300);
+    const btn = t.closest('.p-card, .drill-card').querySelector('.notebtn');
+    if (btn) btn.classList.toggle('has', !!t.value.trim());
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'drillScope' && drill){
+    startDrill(e.target.value, drill.order);
+  } else if (e.target.id === 'drillOrder' && drill){
+    startDrill(drill.scope, e.target.value);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (curView !== 'drill' || !drill) return;
+  const tag = e.target && e.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === '1'){ e.preventDefault(); drillMark(1); }
+  else if (e.key === '2'){ e.preventDefault(); drillMark(2); }
+  else if (e.key === 'ArrowRight'){ e.preventDefault(); drillNav(1); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); drillNav(-1); }
+});
+
+/* =========================================================
+   8. 启动
+   ========================================================= */
+renderHome();
+</script>
+</body>
+</html>
