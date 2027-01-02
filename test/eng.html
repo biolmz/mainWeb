@@ -429,7 +429,7 @@ function viewHome(){
     + '</div>'
     + '<div class="mods">'
     + modCard('✍️','选词填空','61 题 · 4 个单元','按句意和搭配填出所缺的单词或短语，回车即判。首字母提示可救急。','#/cloze/U1', cUnits)
-    + modCard('🔁','同义替换','33 题 · 4 个单元','用括号里给出的词替换句中划线部分，注意时态、单复数和搭配变化。','#/replace/U1', rUnits)
+    + modCard('🔁','同义替换','33 题 · 4 个单元','自己写出句中划线部分的同义表达，注意时态、单复数和搭配变化；想不出时点「提示」看首字母。','#/replace/U1', rUnits)
     + modCard('🧩','完型填空','4 篇 · 44 空','先点词库里的词，再点文中的空；选错可以再点一下换词，最后统一检查。','#/bank/0', bUnits)
     + modCard('🌏','英译汉（英 → 汉）','4 篇 · 27 句 + 44 个关键词','给英文写中文译文：逐句英译汉、关键词卡片、整篇自测三种模式，先自己译再对照中文参考译文。','#/trans/0', tUnits)
     + '</div>'
@@ -507,7 +507,7 @@ function repCardHTML(it, unit){
     + '<div class="q-top"><span class="q-no">'+it.no+'</span><span class="q-tag">'+unit+'</span>'
     + '<span class="q-status '+(ok?'ok':bad?'bad':'')+'">'+(ok?'✓ 已掌握':bad?'✗ 待复习':'')+'</span></div>'
     + '<p class="sent">'+esc(s.pre)+'<span class="seg">'+esc(s.seg)+'</span>'+esc(s.post)+'</p>'
-    + '<div class="rep-row"><span class="given">用<b>'+esc(it.word)+'</b>替换划线部分：</span>'
+    + '<div class="rep-row"><span class="given">填出划线部分的同义表达：</span>'
     + '<input class="blank '+(ok?'ok':'')+'" value="'+esc(ok?it.ans:'')+'" '+(ok?'readonly':'')
     + ' autocomplete="off" autocapitalize="off" spellcheck="false" style="width:'+blankWidth(it.ans)+'px"></div>'
     + '<div class="rewrite '+(ok?'show':'')+'">✔ 改写后：'+repRewriteHTML(it)+'</div>'
@@ -529,7 +529,7 @@ function viewReplace(unit){
   const list = items.length ? items.map(it => repCardHTML(it, unit)).join('')
     : '<div class="card empty"><b>本组已全部掌握 🎉</b>关掉「只练未掌握」可以回看全部题目。</div>';
   return '<div class="page-head"><div><div class="eyebrow">PART 02 · 同义替换</div><h2>同义替换</h2>'
-    + '<p class="sub">用括号里给出的词替换句中划线部分，写出替换后的词或短语（注意时态、单复数、冠词和搭配）。</p></div></div>'
+    + '<p class="sub">不给提示词，自己填出句中划线部分的同义表达（注意时态、单复数、冠词和搭配）；想不出时点「提示」看首字母和字母数。</p></div></div>'
     + tabsHTML('replace', DATA.replace.map(x => x.unit), unit, u => { const gg = DATA.replace.find(x => x.unit === u); const ids = gg.items.map(i => i.id); return [countOk(ids), ids.length]; })
     + toolbarHTML('replace', curIds)
     + '<div id="list">' + list + '</div>';
@@ -731,7 +731,7 @@ function itemInfo(id){
     const g = DATA.replace.find(x => x.unit === unit);
     const it = g.items.find(x => x.id === id);
     const s = splitSeg(it.text);
-    return { kind:'同义替换 · ' + unit, no:'第 ' + it.no + ' 题', href:'#/replace/' + unit, txt:s.pre + ' [' + s.seg + '] ' + s.post, ans:it.ans + '（提示词：' + it.word + '）' };
+    return { kind:'同义替换 · ' + unit, no:'第 ' + it.no + ' 题', href:'#/replace/' + unit, txt:s.pre + ' [' + s.seg + '] ' + s.post, ans:it.ans + (it.word && it.word !== it.ans ? '（提示词：' + it.word + '）' : '') };
   }
   if(id[0] === 'b'){
     const [pi, bi] = id.slice(1).split('-').map(Number);
@@ -894,7 +894,9 @@ $('#view').addEventListener('click', (e) => {
       text = found.item.text.split('{{}}').map((seg, i) => i === 0 ? seg : found.item.answers[i-1].split('/')[0] + seg).join('');
     } else if(card && card.classList.contains('rep')){
       const found = findRep(card.dataset.id);
-      text = found.item.text.replace(/\[\[(.+?)\]\]/g, (m, s) => found.item.ans);
+      const done = card.classList.contains('done');
+      /* 未答对时朗读原句（保留划线短语），不剧透答案；答对后才朗读替换后的句子 */
+      text = found.item.text.replace(/\[\[(.+?)\]\]/g, done ? (m, s) => found.item.ans : (m, s) => s);
     }
     if(text) speak(text);
     return;
@@ -917,7 +919,8 @@ $('#view').addEventListener('click', (e) => {
     const found = findRep(card.dataset.id); const item = found.item;
     if(act === 'check'){ checkRep(card, item); return; }
     if(act === 'hint'){
-      setFeedback(card, 'hint', '提示：<b>' + esc(hintOf(item.ans)) + '</b>　' + (item.note ? '（' + esc(item.note) + '）' : ''));
+      /* 提示词不再直接印在题面上，点「提示」看首字母 + 字母数（以原形词为准） */
+      setFeedback(card, 'hint', '提示：<b>' + esc(hintOf(item.word || item.ans)) + '</b>　' + (item.note ? '（' + esc(item.note) + '）' : ''));
       const inp = $('.blank', card); if(inp && !inp.readOnly) inp.focus();
       return;
     }
