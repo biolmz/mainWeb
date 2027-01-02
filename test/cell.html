@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>细胞生物学期末背诵 · 交互自测</title>
+<style>
+:root {
+  --bg: #F3F6F5;
+  --panel: #FFFFFF;
+  --panel-2: #F8FAF9;
+  --text: #1E2925;
+  --muted: #5C6B66;
+  --border: #DCE5E1;
+  --primary: #176B5B;
+  --primary-soft: #E5F3EF;
+  --accent: #A85214;
+  --accent-soft: #FDF1E7;
+  --danger: #C0392B;
+  --danger-soft: #FDECEA;
+  --ok: #1E7E4B;
+  --ok-soft: #E6F5EC;
+  --warn: #B7791F;
+  --warn-soft: #FEF5E3;
+  --info: #27639B;
+  --info-soft: #E8F1FA;
+  --shadow: 0 2px 10px rgba(20, 50, 40, 0.05);
+  --shadow-lg: 0 12px 32px rgba(20, 50, 40, 0.12);
+  --radius: 14px;
+  --body-size: 15px;
+}
+html[data-theme="dark"] {
+  --bg: #121816;
+  --panel: #1B2421;
+  --panel-2: #222D29;
+  --text: #E6EEEB;
+  --muted: #A0B0AA;
+  --border: #2F3D38;
+  --primary: #4CC5AC;
+  --primary-soft: #1E3832;
+  --accent: #F0A46A;
+  --accent-soft: #3B2A1C;
+  --danger: #F08A7E;
+  --danger-soft: #3B2421;
+  --ok: #6AD69A;
+  --ok-soft: #1E382A;
+  --warn: #F0C86A;
+  --warn-soft: #3B331D;
+  --info: #7BB8F0;
+  --info-soft: #1F2F40;
+  --shadow: 0 2px 10px rgba(0,0,0,0.2);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.4);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  font-size: var(--body-size); line-height: 1.7;
+}
+button { font-family: inherit; cursor: pointer; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 22px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800;
+}
+html[data-theme="dark"] .logo { color: #10221D; }
+.brand h1 { margin: 0; font-size: 19px; line-height: 1.3; }
+.brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.top-stats { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.progress-wrap { width: 210px; }
+.progress-info { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.progress-info strong { color: var(--primary); }
+.progress-track { height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--primary); border-radius: 99px; transition: width .25s; }
+.tool-btns { display: flex; gap: 6px; align-items: center; }
+.tool-btns button {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 12px; transition: all .15s;
+}
+.tool-btns button:hover { border-color: var(--primary); color: var(--primary); }
+.nav-tabs {
+  display: flex; gap: 6px; padding: 10px 22px; background: var(--panel);
+  border-bottom: 1px solid var(--border); overflow-x: auto; position: sticky; top: 69px; z-index: 40;
+}
+.nav-tab {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  padding: 8px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+.nav-tab:hover { background: var(--panel-2); color: var(--text); }
+.nav-tab.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+main { max-width: 1360px; margin: 0 auto; padding: 18px 20px 70px; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* Study layout */
+.study-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 18px; align-items: start; }
+.sidebar {
+  position: sticky; top: 138px; max-height: calc(100vh - 155px);
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow);
+}
+.search-box { padding: 12px 12px 8px; }
+.search-box input, .bar-select, .fill-search {
+  width: 100%; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text); font-size: 13px; outline: none;
+}
+.search-box input:focus, .fill-search:focus { border-color: var(--primary); }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 2px 12px 10px; border-bottom: 1px solid var(--border); }
+.chip {
+  font-size: 11.5px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--muted);
+}
+.chip.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); font-weight: 700; }
+.sidebar-list { overflow-y: auto; padding: 8px; flex: 1; }
+.side-group-label { font-size: 11px; font-weight: 700; color: var(--muted); padding: 8px 8px 4px; letter-spacing: 1px; }
+.side-item {
+  display: block; width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
+  padding: 7px 9px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; margin-bottom: 2px;
+  display: flex; align-items: flex-start; gap: 7px;
+}
+.side-item:hover { background: var(--panel-2); }
+.side-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); flex-shrink: 0; margin-top: 7px; }
+.dot.s1 { background: var(--danger); } .dot.s2 { background: var(--warn); } .dot.s3 { background: var(--info); } .dot.s4 { background: var(--ok); }
+.side-num { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 22px; }
+
+.toolbar-card {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 11px 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.seg-group { display: inline-flex; flex-wrap: wrap; background: var(--panel-2); border-radius: 10px; padding: 3px; gap: 3px; }
+.seg-group button {
+  border: none; background: transparent; color: var(--muted); font-size: 12.5px;
+  padding: 6px 11px; border-radius: 8px; font-weight: 600;
+}
+.seg-group button.active { background: var(--panel); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.toolbar-right { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.btn-ghost {
+  border: 1px solid var(--border); background: var(--panel); color: var(--text);
+  padding: 5px 10px; border-radius: 8px; font-size: 12px;
+}
+.btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+.qcard {
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px 24px; margin-bottom: 16px; box-shadow: var(--shadow); transition: box-shadow .3s, border-color .3s;
+  scroll-margin-top: 145px;
+}
+.qcard.flash-hl { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+.qcard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.badge-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.btype { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); }
+.btype.q { background: var(--info-soft); color: var(--info); }
+.bcat { font-size: 11px; color: var(--muted); background: var(--panel-2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; }
+.qtitle { margin: 0; font-size: calc(var(--body-size) + 2px); font-weight: 700; line-height: 1.5; color: var(--text); }
+.qen { font-size: 12.5px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.status-btns { display: flex; gap: 5px; flex-shrink: 0; }
+.status-btns button {
+  font-size: 11.5px; padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--muted);
+}
+.status-btns button.st1.active, .grade-btn.g1 { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); font-weight: 700; }
+.status-btns button.st2.active, .grade-btn.g2 { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); font-weight: 700; }
+.status-btns button.st3.active, .grade-btn.g3 { background: var(--info-soft); color: var(--info); border-color: var(--info); font-weight: 700; }
+.status-btns button.st4.active, .grade-btn.g4 { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); font-weight: 700; }
+
+.mnemonic {
+  margin-top: 12px; padding: 9px 13px; border-radius: 9px; background: var(--accent-soft); color: var(--text); font-size: 13.5px;
+}
+.mnemonic b.lbl, .lbl-accent { color: var(--accent); font-weight: 700; }
+.outline-box {
+  margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: var(--primary-soft); border-left: 4px solid var(--primary);
+}
+.outline-title { font-size: 12.5px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+.outline-item { font-size: 13.5px; margin: 3px 0; }
+.ans-region { margin-top: 12px; }
+.ans-label { font-size: 12.5px; font-weight: 700; color: var(--primary); margin: 10px 0 4px; }
+.ans-p { margin: 7px 0; font-size: var(--body-size); line-height: 1.8; }
+.trap-box {
+  margin-top: 12px; padding: 9px 13px; border-radius: 9px; background: var(--danger-soft); font-size: 13px;
+}
+.trap-box b { color: var(--danger); }
+.prompt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.prompt-btn {
+  padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--text); font-size: 13px; font-weight: 600;
+}
+.prompt-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Mode visibility rules for study cards */
+.qcard .outline-region, .qcard .ans-region, .qcard .trap-region, .qcard .mnemonic { display: block; }
+.qcard .prompt-actions { display: none; }
+.qcard .prompt-only-hint { display: none; }
+.study-main[data-mode="outline"] .qcard .ans-region { display: none; }
+.study-main[data-mode="outline"] .qcard.open-ans .ans-region { display: block; }
+.study-main[data-mode="outline"] .qcard .prompt-actions { display: flex; }
+.study-main[data-mode="prompt"] .qcard .mnemonic { display: none; }
+.study-main[data-mode="prompt"] .qcard.show-hint .mnemonic { display: block; }
+.study-main[data-mode="prompt"] .qcard .outline-region { display: none; }
+.study-main[data-mode="prompt"] .qcard.open-outline .outline-region { display: block; }
+.study-main[data-mode="prompt"] .qcard .ans-region { display: none; }
+.study-main[data-mode="prompt"] .qcard.open-ans .ans-region { display: block; }
+.study-main[data-mode="prompt"] .qcard .trap-region { display: none; }
+.study-main[data-mode="prompt"] .qcard.open-ans .trap-region { display: block; }
+
+/* Cloze masking */
+.kw-wrap { position: relative; cursor: pointer; }
+.kw-wrap .kw-hidden {
+  display: none; background: #2B3A35; color: transparent; border-radius: 5px;
+  user-select: none; transition: all .12s; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.kw-wrap .kw-text { display: inline; }
+html[data-theme="dark"] .kw-wrap .kw-hidden { background: #50635C; }
+.kw-wrap:not(.open) > .kw-inner { visibility: hidden; background: #34463F; border-radius: 4px; color: transparent; }
+.kw-wrap.open > .kw-inner { visibility: visible; background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 0 2px; }
+.study-main[data-mode="cloze"] .kw-wrap:not(.open) strong,
+.study-main[data-mode="cloze"] .kw-wrap:not(.open) { color: transparent; }
+.kw-wrap:not(.open) > strong { background: #2B3A35; color: transparent !important; border-radius: 4px; box-shadow: 0 0 0 3px #2B3A35; user-select: none; }
+html[data-theme="dark"] .kw-wrap:not(.open) > strong { background: #536860; box-shadow: 0 0 0 3px #536860; }
+.kw-wrap.open > strong { background: var(--accent-soft); color: var(--accent) !important; border-radius: 3px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 10px 0 12px; border: 1px solid var(--border); border-radius: 10px; }
+table.st-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; background: var(--panel); }
+.st-table caption { caption-side: top; text-align: left; font-weight: 700; color: var(--primary); padding: 10px 12px 6px; font-size: 13px; background: var(--panel); }
+.st-table th { background: var(--panel-2); color: var(--text); font-weight: 700; text-align: left; padding: 9px 11px; border-bottom: 2px solid var(--border); }
+.st-table td { padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.65; }
+.st-table tr:last-child td { border-bottom: none; }
+
+.empty-tip { text-align: center; padding: 50px 20px; color: var(--muted); background: var(--panel); border-radius: var(--radius); border: 1px dashed var(--border); }
+
+/* Panel cards for other tabs */
+.panel-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.panel-head h2 { margin: 0; font-size: 20px; }
+.btn-primary {
+  background: var(--primary); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 700;
+}
+html[data-theme="dark"] .btn-primary { color: #10221D; }
+.btn-secondary {
+  background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary); padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+}
+.btn-danger-outline { background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 8px 14px; border-radius: 10px; font-size: 13px; }
+
+/* Flashcards */
+.flash-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+.flash-controls select { padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 13px; }
+.flash-stage { max-width: 920px; margin: 0 auto; }
+.flash-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+.flash-card {
+  background: var(--panel); border: 2px solid var(--border); border-radius: 18px; min-height: 380px;
+  padding: 30px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; justify-content: center; cursor: pointer; transition: border-color .2s;
+}
+.flash-card:hover { border-color: var(--primary); }
+.flash-card.is-flipped { cursor: default; justify-content: flex-start; }
+.fc-front-tag { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--primary); text-align: center; margin-bottom: 14px; }
+.fc-q { font-size: 24px; font-weight: 700; text-align: center; line-height: 1.5; margin: 0 auto 18px; max-width: 760px; }
+.fc-hint-box { text-align: center; margin-bottom: 10px; }
+.fc-hint-text { margin: 10px auto 0; max-width: 680px; padding: 10px 14px; background: var(--accent-soft); border-radius: 10px; font-size: 14px; text-align: left; }
+.fc-tap-tip { text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; }
+.fc-back { cursor: default; }
+.fc-back-title { font-size: 17px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+.fc-scroll { max-height: 55vh; overflow-y: auto; padding-right: 8px; }
+.flash-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.flash-grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; max-width: 920px; margin-left: auto; margin-right: auto; }
+.grade-btn { padding: 13px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: 14px; font-weight: 700; text-align: center; }
+.grade-btn span { display: block; font-size: 11px; font-weight: 400; opacity: .8; margin-top: 2px; }
+.kbd-bar { text-align: center; color: var(--muted); font-size: 12px; margin-top: 14px; }
+kbd { background: var(--panel); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; font-size: 11px; }
+
+/* Draw */
+.draw-pool { display: grid; gap: 14px; }
+.draw-item { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: var(--panel-2); }
+.timer-box { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primary); }
+
+/* Judge */
+.judge-score { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+.judge-score b { font-size: 20px; color: var(--primary); }
+.judge-stem { font-size: 20px; font-weight: 600; line-height: 1.65; margin: 18px 0 22px; }
+.judge-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.judge-choice {
+  padding: 18px; font-size: 18px; font-weight: 700; border-radius: 12px; border: 2px solid var(--border);
+  background: var(--panel-2); color: var(--text); transition: all .15s;
+}
+.judge-choice:hover:not(:disabled) { border-color: var(--primary); }
+.judge-choice.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.judge-choice.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.judge-explain { margin-top: 18px; padding: 14px 16px; border-radius: 10px; font-size: 14.5px; }
+.judge-explain.ok { background: var(--ok-soft); } .judge-explain.no { background: var(--danger-soft); }
+.judge-dots { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+.judge-dot { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); font-size: 12px; font-weight: 700; }
+.judge-dot.cur { outline: 2px solid var(--primary); }
+.judge-dot.r { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+.judge-dot.w { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+
+/* Fill */
+.fill-group-title { font-size: 17px; color: var(--primary); margin: 20px 0 10px; font-weight: 700; }
+.fill-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; padding: 13px 15px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 9px; background: var(--panel); align-items: center; }
+.fill-q { font-size: 14px; }
+.fill-q mark { background: var(--accent-soft); color: var(--accent); padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+.fill-a { font-size: 14px; font-weight: 700; color: var(--primary); cursor: pointer; min-height: 38px; display: flex; align-items: center; padding: 4px 10px; border-radius: 7px; }
+.fill-a.covered { background: var(--panel-2); border: 1px dashed var(--border); color: var(--muted); font-weight: 400; justify-content: center; }
+.fill-a.covered:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Tables overview */
+.table-anchor-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.table-anchor-bar button { font-size: 12.5px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--panel); color: var(--text); }
+.table-anchor-bar button:hover { border-color: var(--primary); color: var(--primary); }
+.table-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; scroll-margin-top: 145px; }
+.table-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--primary); }
+
+@media (max-width: 960px) {
+  .study-layout { grid-template-columns: minmax(0, 1fr); }
+  .study-main, .sidebar, .qcard, .panel-card { min-width: 0; }
+  .sidebar { position: static; max-height: 290px; }
+  .topbar, .nav-tabs { position: static; }
+  .fill-row { grid-template-columns: 1fr; }
+  .flash-grades { grid-template-columns: repeat(2, 1fr); }
+  .fc-q { font-size: 20px; }
+  .qcard { padding: 16px; }
+}
+@media print {
+  .topbar, .nav-tabs, .sidebar, .toolbar-card, .status-btns, .prompt-actions, .tool-btns { display: none !important; }
+  .study-layout { display: block; }
+  .qcard { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  .qcard .ans-region, .qcard .outline-region, .qcard .mnemonic, .qcard .trap-region { display: block !important; }
+  body { background: #fff; color: #000; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">细</div>
+    <div>
+      <h1>细胞生物学期末背诵手册</h1>
+      <p>17 名词解释 · 24 问答题 · 32 组填空 · 24 道判断 · 纯离线自包含</p>
+    </div>
+  </div>
+  <div class="top-stats">
+    <div class="progress-wrap" title="分母为全部 41 道大题与名词解释">
+      <div class="progress-info"><span>背诵进度 <strong id="statDone">0/41</strong></span><span>掌握率 <strong id="statMaster">0%</strong></span></div>
+      <div class="progress-track"><div class="progress-fill" id="masterBar"></div></div>
+    </div>
+    <div class="tool-btns">
+      <button id="btnFontMinus" title="缩小字号">A−</button>
+      <button id="btnFontPlus" title="放大字号">A＋</button>
+      <button id="btnTheme" title="切换深浅色">🌙 深色</button>
+      <button id="btnReset" title="清除本机保存的背诵进度">重置进度</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs" id="navTabs">
+  <button class="nav-tab active" data-view="study">📖 速记浏览</button>
+  <button class="nav-tab" data-view="flash">🔄 闪卡翻面</button>
+  <button class="nav-tab" data-view="draw">🎲 随机抽背</button>
+  <button class="nav-tab" data-view="judge">✅ 判断闯关</button>
+  <button class="nav-tab" data-view="fill">✏️ 填空速记</button>
+  <button class="nav-tab" data-view="tables">📊 对比表总览</button>
+</nav>
+
+<main>
+  <!-- 1. 速记浏览 -->
+  <section id="view-study" class="view active">
+    <div class="study-layout">
+      <aside class="sidebar">
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="搜索题目 / 关键词（如 146、MPF）">
+        </div>
+        <div class="filter-chips" id="filterChips">
+          <button class="chip active" data-tfilter="all">全部</button>
+          <button class="chip" data-tfilter="term">名词解释</button>
+          <button class="chip" data-tfilter="q">问答题</button>
+          <button class="chip" data-tfilter="unmarked">未背</button>
+          <button class="chip" data-tfilter="weak">薄弱项</button>
+        </div>
+        <div class="sidebar-list" id="sidebarList"></div>
+      </aside>
+      <div class="study-main" id="studyMain" data-mode="full">
+        <div class="toolbar-card">
+          <div class="seg-group" id="modeSeg">
+            <button data-mode="full" class="active">完整模式</button>
+            <button data-mode="outline">只看骨架</button>
+            <button data-mode="cloze">挖空遮挡</button>
+            <button data-mode="prompt">只看题目</button>
+          </div>
+          <div class="toolbar-right">
+            <span id="resultCount"></span>
+            <button id="btnRevealAllKw" class="btn-ghost" style="display:none">一键揭开全部挖空</button>
+          </div>
+        </div>
+        <div id="cardsContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 闪卡翻面 -->
+  <section id="view-flash" class="view">
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>🔄 闪卡自测（正面回忆 → 翻面核对）</h2>
+        <div class="flash-controls" style="margin:0">
+          <select id="flashPool">
+            <option value="all">全部（名词 + 问答）</option>
+            <option value="term">仅名词解释（17）</option>
+            <option value="q">仅问答题（24）</option>
+          </select>
+          <select id="flashFilter">
+            <option value="all">全部卡片</option>
+            <option value="weak">未背 / 模糊 / 不认识</option>
+            <option value="unmarked">仅未背过的</option>
+          </select>
+          <button id="btnFlashShuffle" class="btn-ghost">🔀 随机打乱</button>
+        </div>
+      </div>
+      <div class="flash-stage">
+        <div class="flash-meta"><span id="flashPos">第 1 / 41 张</span><span id="flashStatusTag">当前未标记</span></div>
+        <div class="flash-card" id="flashCard" tabindex="0"></div>
+        <div class="flash-actions" id="flashActions"></div>
+        <div class="flash-grades" id="flashGrades"></div>
+        <div class="kbd-bar">快捷键：<kbd>空格</kbd> 翻面　<kbd>1</kbd> 不认识　<kbd>2</kbd> 模糊　<kbd>3</kbd> 掌握　<kbd>4</kbd> 熟练　<kbd>←</kbd><kbd>→</kbd> 切卡（进度自动存在本机浏览器）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 随机抽背 -->
+  <section id="view-draw" class="view">
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>🎲 模拟考场随机抽背</h2>
+        <div class="flash-controls" style="margin:0">
+          <select id="drawPool">
+            <option value="mix">混合抽题</option>
+            <option value="term">只抽名词解释</option>
+            <option value="q">只抽问答题</option>
+          </select>
+          <select id="drawCount">
+            <option value="3">一次抽 3 题</option>
+            <option value="1">一次抽 1 题</option>
+            <option value="5">一次抽 5 题</option>
+          </select>
+          <div class="timer-box" id="drawTimer">00:00</div>
+          <button id="btnTimerToggle" class="btn-ghost">开始计时</button>
+          <button id="btnTimerReset" class="btn-ghost">归零</button>
+          <button id="btnDraw" class="btn-primary">抽题</button>
+        </div>
+      </div>
+      <p style="color:var(--muted);margin-top:0">模拟老师课堂随机提问：先凭记忆出声背，背完（或计时结束）再点“翻开核对答案”。</p>
+      <div id="drawResults" class="draw-pool"></div>
+    </div>
+  </section>
+
+  <!-- 4. 判断闯关 -->
+  <section id="view-judge" class="view">
+    <div class="panel-card" style="max-width:920px;margin-left:auto;margin-right:auto">
+      <div class="panel-head">
+        <h2>✅ 判断改错闯关（源自配套练习高频陷阱）</h2>
+        <div class="flash-controls" style="margin:0">
+          <button id="btnJudgeModeNormal" class="btn-ghost">顺序刷题</button>
+          <button id="btnJudgeModeWrong" class="btn-ghost">只刷错题</button>
+          <button id="btnJudgeRestart" class="btn-ghost">重新开始</button>
+        </div>
+      </div>
+      <div class="judge-score">
+        <span>进度 <b id="jDone">0</b> / <span id="jTotal">24</span></span>
+        <span>答对 <b id="jRight">0</b></span>
+        <span>正确率 <b id="jRate">—</b></span>
+      </div>
+      <div id="judgeBox"></div>
+      <div class="judge-dots" id="judgeDots"></div>
+    </div>
+  </section>
+
+  <!-- 5. 填空速记 -->
+  <section id="view-fill" class="view">
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>✏️ 高频填空速记（点右侧答案处遮挡自测）</h2>
+        <div class="flash-controls" style="margin:0">
+          <input id="fillSearch" class="fill-search" style="width:220px" placeholder="搜索填空关键词">
+          <button id="btnFillCover" class="btn-ghost">全部遮住答案</button>
+          <button id="btnFillShow" class="btn-ghost">全部显示答案</button>
+        </div>
+      </div>
+      <div id="fillContainer"></div>
+    </div>
+  </section>
+
+  <!-- 6. 对比表总览 -->
+  <section id="view-tables" class="view">
+    <div class="panel-card" style="padding:16px 20px">
+      <div class="table-anchor-bar" id="tableAnchors"></div>
+    </div>
+    <div id="tablesContainer"></div>
+  </section>
+</main>
+
+<script>
+const DATA = {"terms": [{"num": 1, "title": "细胞", "en": "cell", "cat": "总论", "mnemonic": "一膜（质膜）＋一信息（DNA）＋一工厂（核糖体）＋一套代谢自控系统", "brief": "细胞是生物体（<strong>除病毒外<\/strong>）<strong>结构和功能的基本单位<\/strong>，是由<strong>质膜<\/strong>包被、内含水相原生质与<strong>遗传物质（DNA）<\/strong>的基本生命系统。基本要素为<strong>质膜、遗传信息、核糖体与代谢系统<\/strong>；具有独立有序的自控代谢体系，能自我复制、生长、分化、应激与进化，具有<strong>遗传全能性<\/strong>。", "points": ["定义：除病毒外，生物体结构和功能的基本单位。", "结构边界与核心：质膜包被，内含水相原生质与遗传物质 DNA。", "四大基本要素：质膜、遗传信息、核糖体、代谢系统。", "生命特征：自控代谢、自我复制、生长分化、应激进化、遗传全能性。"], "trap": "病毒无细胞结构、必须依赖宿主细胞才能表现生命活动，答题时写“除病毒外”。"}, {"num": 2, "title": "细胞内膜系统", "en": "endomembrane system", "cat": "膜与细胞器", "mnemonic": "内高溶胞分核膜，线绿不算内膜系（内质网、高尔基体、溶酶体、胞内体、分泌泡、核膜）", "brief": "真核细胞内<strong>在结构、功能及发生上相互联系<\/strong>的、由膜包被的细胞器或细胞结构的总称。主要包括<strong>内质网、高尔基体、溶酶体、胞内体、分泌泡及核膜<\/strong>等（<strong>线粒体、叶绿体不计入<\/strong>）。意义在于使细胞<strong>区室化<\/strong>，保证各代谢反应互不干扰、有序进行，实现蛋白质与脂质的<strong>定向运输、加工和分选<\/strong>。", "points": ["本质：真核细胞内由膜包被的结构总称。", "核心限定词：结构、功能、发生上“相互联系”。", "成员：内质网、高尔基体、溶酶体、胞内体、分泌泡、核膜。", "意义：区室化、代谢有序、物质定向运输加工分选。"], "trap": "最高频陷阱：线粒体、叶绿体（及过氧化物酶体在部分教材口径中另列）不属于内膜系统，答题别把它们写进成员里。"}, {"num": 3, "title": "多聚核糖体", "en": "polyribosome / polysome", "cat": "蛋白质合成", "mnemonic": "一条 mRNA 串多珠，同时合成多条肽", "brief": "一条 <strong>mRNA<\/strong> 分子上同时结合<strong>多个<\/strong>核糖体，沿 mRNA 依次进行翻译所形成的<strong>串珠状核糖核蛋白复合体<\/strong>。它使一条 mRNA 能<strong>同时合成多条相同的多肽链<\/strong>，大大提高了<strong>蛋白质合成效率<\/strong>。", "points": ["模板：一条 mRNA 分子。", "形态与组成：多个核糖体串联成串珠状核糖核蛋白复合体。", "意义：同一条 mRNA 同时合成多条相同多肽，提高翻译效率。"], "trap": "多聚核糖体不是多条 mRNA 串在一起，而是“一条 mRNA ＋ 多个核糖体”。"}, {"num": 4, "title": "踏车模型", "en": "treadmilling model", "cat": "细胞骨架", "mnemonic": "正加负减长度不变，亚基从正走向负", "brief": "微管或微丝组装动力学的一种模型：当<strong>游离亚基浓度介于正极与负极的临界浓度之间<\/strong>时，<strong>正极（+）不断添加亚基而延长，负极（−）不断解离亚基而缩短<\/strong>，聚合物<strong>净长度保持恒定<\/strong>，亚基如同“踏车”一样从正极移向负极。该过程伴随 <strong>ATP（微丝）或 GTP（微管）水解<\/strong>，是细胞骨架动态性的重要表现。", "points": ["前提条件：游离亚基浓度介于正极临界浓度与负极临界浓度之间。", "两端动态：正极净添加延长，负极净解离缩短。", "表观结果：纤维净长度不变，亚基在内部“流动”（正向→负向）。", "能量来源：微丝水解 ATP，微管水解 GTP。"], "trap": "踏车行为只发生在微管和微丝中；中间纤维无极性，没有典型踏车行为（练习判断题原题）。"}, {"num": 5, "title": "微管组织中心", "en": "microtubule organizing center，MTOC", "cat": "细胞骨架", "mnemonic": "γ-TuRC 成核当模板，负极朝里正朝外", "brief": "细胞内微管<strong>成核、组装起始并锚定<\/strong>的结构，如动物细胞的<strong>中心体<\/strong>、纤毛与鞭毛的<strong>基体<\/strong>以及植物细胞的核膜外层等。MTOC 富含 <strong>γ-微管蛋白环状复合体（γ-TuRC）<\/strong>，为微管成核提供模板并决定极性：<strong>微管负极指向 MTOC，正极背向 MTOC 向外延伸<\/strong>。", "points": ["功能定位：微管成核（Nucleation）、组装起始与锚定中心。", "实例：中心体（动物细胞主要 MTOC）、基体（纤毛/鞭毛）、植物细胞核膜外层。", "关键分子：γ-TuRC（γ-微管蛋白环状复合体）。", "极性方向：负极指向 MTOC，正极向外（马达蛋白运输常据此定向）。"], "trap": "驱动蛋白（kinesin）一般沿微管向正极运输（向外），方向写反是判断题常考点。"}, {"num": 6, "title": "半自主性细胞器", "en": "semiautonomous organelle", "cat": "能量代谢", "mnemonic": "自带 DNA 和核糖体，九成蛋白靠核基", "brief": "指<strong>线粒体和叶绿体<\/strong>。它们含自身的 <strong>DNA、RNA、核糖体（70S）<\/strong>及转录翻译系统，能进行部分自我复制和蛋白质合成（如人 mtDNA 编码 <strong>13 种<\/strong>呼吸链亚基）；但其<strong>绝大多数（90% 以上）蛋白质由核基因编码<\/strong>、在细胞质核糖体上合成后输入，生长与增殖受<strong>核基因组和自身基因组共同控制<\/strong>，自主性有限。", "points": ["代表：线粒体、叶绿体。", "自主性来源：环状 DNA、RNA、70S 核糖体及自身转录翻译体系。", "半自主原因：90% 以上蛋白由核基因编码并在胞质合成后输入。", "调控方式：核基因组＋自身基因组两套遗传系统共同控制。"], "trap": "判断题必考：是“多数蛋白由核基因编码、少数由自身编码”，说反了就是错的。"}, {"num": 7, "title": "核型", "en": "karyotype", "cat": "核与染色体", "mnemonic": "数目大小加形态，中期成对排一排", "brief": "一个体细胞中<strong>全部染色体的数目、大小和形态特征<\/strong>（着丝粒位置、臂比、随体、次缢痕等）的总称，通常以<strong>有丝分裂中期<\/strong>染色体<strong>成对排列<\/strong>的<strong>核型图<\/strong>表示。如人的正常核型为 <strong>2n = 46，XX 或 XY<\/strong>。核型分析可用于<strong>物种鉴定、染色体病诊断和肿瘤细胞遗传学检查<\/strong>。", "points": ["对象：一个体细胞中全部染色体（注意是体细胞，不是单个生殖细胞）。", "三要素：数目、大小、形态特征（着丝粒位置、臂比、随体、次缢痕）。", "观察时期与方式：有丝分裂中期，成对排列成核型图。", "实例与应用：人 2n=46（XX/XY）；物种鉴定、染色体病诊断、肿瘤检查。"], "trap": "核型常用有丝分裂中期染色体照片配对剪贴而成，不是间期细胞直接观察得到。"}, {"num": 8, "title": "染色质", "en": "chromatin", "cat": "核与染色体", "mnemonic": "间期细丝 DNA 组蛋白，常松异紧记分明", "brief": "真核细胞<strong>间期核内<\/strong>由 <strong>DNA、组蛋白、非组蛋白及少量 RNA<\/strong> 组成、易被<strong>碱性染料<\/strong>着色的细长丝状复合物，是间期细胞遗传物质的存在形式。基本结构单位是<strong>核小体<\/strong>；按螺旋化程度与转录活性分为疏松、转录活跃的<strong>常染色质<\/strong>和高度凝集、转录不活跃的<strong>异染色质<\/strong>。", "points": ["存在时期与位置：真核细胞间期细胞核内。", "化学组成：DNA＋组蛋白＋非组蛋白＋少量 RNA。", "基本单位与分类：核小体；常染色质（疏松、活跃）与异染色质（凝集、不活跃）。"], "trap": "异染色质染色深、转录不活跃；组成型异染色质永久凝缩，兼性异染色质可逆转化（如 X 染色体失活）。"}, {"num": 9, "title": "多线染色体", "en": "polytene chromosome", "cat": "核与染色体", "mnemonic": "核内复制不分裂，果蝇唾腺带和泡", "brief": "<strong>双翅目昆虫（如黑腹果蝇）幼虫唾腺、气管等组织细胞<\/strong>中，染色体经<strong>多次复制（核内复制）而细胞不分裂<\/strong>，子染色体平行排列、不分离形成的巨大染色体。其上具恒定、深浅相间的<strong>带纹与间带<\/strong>，局部解凝聚形成<strong>膨突（Balbiani 环／胀泡）<\/strong>，是<strong>基因活跃表达<\/strong>的形态标志；多线化细胞处于<strong>永久间期<\/strong>。", "points": ["分布：双翅目昆虫（果蝇）幼虫唾腺、气管等组织细胞。", "形成机制：核内复制（DNA 多次复制）＋ 细胞不分裂 ＋ 子染色体平行不分离。", "结构标志：带纹（深染、包装紧）与间带（浅染）；Balbiani 环（胀泡）＝活跃转录。", "状态：多线化细胞处于永久间期。"], "trap": "别与“灯刷染色体”混淆：多线染色体在果蝇唾腺（间期）；灯刷染色体在两栖类卵母细胞减数分裂Ⅰ的双线期。"}, {"num": 10, "title": "细胞周期", "en": "cell cycle", "cat": "增殖与周期", "mnemonic": "一次结束到下次：G1—S—G2—M，G1 差异最大", "brief": "连续分裂的细胞从<strong>一次分裂结束到下一次分裂结束<\/strong>所经历的全过程，包括<strong>分裂间期（G1 期、S 期、G2 期）<\/strong>和<strong>分裂期（M 期）<\/strong>。培养的人体细胞周期约 <strong>24 h<\/strong>，其中 M 期约 <strong>1 h<\/strong>。细胞周期由<strong>周期蛋白—CDK 复合物<\/strong>驱动，并受<strong>检验点<\/strong>严格监控。", "points": ["起止点：一次分裂结束 → 下一次分裂结束。", "组成：间期（G1 生长合成 RNA/蛋白；S 期 DNA 复制；G2 准备分裂）＋ M 期（分裂期）。", "时长与驱动：人培养细胞约 24 h（M 期约 1 h）；Cyclin-CDK 驱动，检验点监控。"], "trap": "细胞周期长短的差异主要在 G1 期；DNA 复制在 S 期；周期蛋白本身无激酶活性，必须与 CDK 结合并调控磷酸化才有活性。"}, {"num": 11, "title": "奢侈基因", "en": "luxury gene", "cat": "分化与基因表达", "mnemonic": "不管温饱管特长，特定时空才亮相", "brief": "又称<strong>组织特异性基因<\/strong>，指只在<strong>特定类型（或特定发育时期）的细胞<\/strong>中表达、<strong>对维持细胞基本生命活动并非必需<\/strong>、其产物赋予细胞特定形态结构与功能的基因，如红细胞中的<strong>珠蛋白基因<\/strong>、胰岛 B 细胞中的<strong>胰岛素基因<\/strong>、表皮细胞的角蛋白基因等。是<strong>细胞分化的分子标志<\/strong>，与管家基因相对。", "points": ["别名：组织特异性基因（考场写上给阅卷老师好印象）。", "表达特点：特定细胞类型＋特定发育阶段（时空特异性）。", "功能：非生存必需，产物赋予细胞特化结构与功能。", "举例与意义：珠蛋白、胰岛素、角蛋白基因；分化的分子标志。"], "trap": "选择题问“哪种蛋白不是管家基因产物”，答案选珠蛋白（练习三原题）。"}, {"num": 12, "title": "管家基因", "en": "housekeeping gene", "cat": "分化与基因表达", "mnemonic": "维持基本生存，终身持续表达，实验当内参", "brief": "在<strong>所有细胞中均持续表达<\/strong>、<strong>维持细胞基本生命活动所必需<\/strong>的基因，如 rRNA 基因、tRNA 基因、<strong>核糖体蛋白<\/strong>基因、糖酵解酶系基因、DNA 聚合酶基因等。其表达受<strong>组成型启动子<\/strong>调控、水平相对稳定，常作为定量实验的<strong>内参<\/strong>。", "points": ["表达范围与持续性：全生命过程在几乎所有细胞中持续表达（组成型表达）。", "功能：维持细胞基本生命活动所必需。", "常见实例：rRNA/tRNA 基因、核糖体蛋白、糖酵解酶系、微管蛋白、DNA 聚合酶。", "应用：表达水平稳定 → qPCR/Western blot 常用内参（如 ACTB、GAPDH）。"], "trap": "选择题最准确表述：“在生物个体全生命过程的几乎所有细胞中持续表达”（练习三原题选项 B）。"}, {"num": 13, "title": "细胞周期检验点", "en": "cell cycle checkpoint", "cat": "增殖与周期", "mnemonic": "三道关卡：G1/S 查损伤、G2/M 查复制、M 期查纺锤体", "brief": "细胞周期中<strong>监控关键事件是否完成、DNA 是否损伤<\/strong>的调控机制，如 <strong>G1/S 检验点（限制点）<\/strong>、<strong>G2/M 检验点<\/strong>、<strong>M 期纺锤体组装检验点（SAC）<\/strong>等。条件不具备时，细胞周期<strong>阻滞<\/strong>于相应时相进行修复或启动<strong>凋亡<\/strong>，从而保证 DNA 复制与染色体分配的忠实性。", "points": ["监控对象：关键事件是否完成（如 DNA 复制、纺锤体连接）及 DNA 是否损伤。", "三大代表：G1/S（限制点）、G2/M、M 期纺锤体组装检验点（SAC）。", "处理策略：阻滞周期 → 修复或凋亡 → 保证遗传稳定性。"], "trap": "中期阻滞的关键是纺锤体组装检验点（SAC）：动粒未正确附着或张力不足时 APC/C 不活化，细胞停在中期。"}, {"num": 14, "title": "细胞信号转导", "en": "cell signal transduction", "cat": "信号转导", "mnemonic": "配体找受体 → 跨膜转换 → 胞内级联放大 → 生物效应", "brief": "细胞通过膜上或胞内<strong>受体<\/strong>识别胞外信号分子（<strong>配体<\/strong>），将信号<strong>跨膜转换<\/strong>，在胞内经<strong>第二信使、蛋白激酶级联<\/strong>等途径逐级传递与<strong>放大<\/strong>，最终引起细胞<strong>代谢改变、基因表达变化<\/strong>以及<strong>增殖、分化、凋亡<\/strong>等生物学效应的过程。", "points": ["起始识别：膜上或胞内受体识别配体（空间结构互补保证特异性）。", "跨膜转换：亲水配体不能自由穿膜，靠受体把胞外信号转为胞内信号。", "传递放大：第二信使与蛋白激酶级联（磷酸化级联）。", "终端效应：代谢、基因表达或细胞行为（增殖/分化/凋亡）改变。"], "trap": "信号转导的结果不一定会改变基因表达，也可能只引起酶活性改变（如糖原磷酸化酶磷酸化）。"}, {"num": 15, "title": "细胞分化的组合调控", "en": "combinatorial control of cell differentiation", "cat": "分化与基因表达", "mnemonic": "少数因子巧组合，有限搭配生万型", "brief": "细胞分化中，少数几种调节蛋白（<strong>转录因子<\/strong>）按<strong>不同组合、不同时空顺序<\/strong>协同作用，激活或抑制一组特定靶基因的表达，从而决定细胞分化方向的方式。它使有限数目的调控因子通过不同组合产生大量细胞类型，是分化<strong>多样性与精确性<\/strong>的基础（如 <strong>MyoD<\/strong> 等组合调控肌细胞分化）。", "points": ["执行者：少数几种调节蛋白（转录因子，属反式作用因子）。", "作用方式：不同组合＋不同时空顺序协同 → 开启/关闭一组特定靶基因。", "意义：以少驭多（有限因子产生多样细胞类型）。", "实例：MyoD 等转录因子组合调控肌细胞分化。"], "trap": "转录水平的调控取决于“顺式作用元件（DNA 序列，如启动子/增强子）”与“反式作用因子（蛋白质，如转录因子）”——顺式是 DNA，不是蛋白质！"}, {"num": 16, "title": "细胞凋亡", "en": "apoptosis", "cat": "衰老与死亡", "mnemonic": "基因编程主动死：皱缩、边集、阶梯带、小体吞、不发炎", "brief": "由<strong>基因编码调控<\/strong>的细胞主动、有序的<strong>程序性死亡<\/strong>过程。形态特征：细胞<strong>皱缩<\/strong>、染色质<strong>凝集并边集<\/strong>于核膜下、DNA 在<strong>核小体连接区<\/strong>断裂成 <strong>180–200 bp 及其倍数<\/strong>的片段、胞膜起泡形成<strong>凋亡小体<\/strong>后被吞噬，<strong>不引起炎症反应<\/strong>。核心是 <strong>Caspase 蛋白酶级联<\/strong>的激活，分内源（线粒体）途径与外源（死亡受体）途径。", "points": ["本质：基因调控的程序性、主动性细胞死亡（生理性/病理性均可诱导）。", "形态四大点：细胞皱缩 → 染色质凝集边集 → DNA 梯状片段（180–200 bp 倍数）→ 凋亡小体被吞噬。", "炎症结局：细胞膜完整、不释放内容物 → 不引起炎症（区别于坏死）。", "分子机制：Caspase 级联；内源线粒体途径（Bax/Bcl-2、细胞色素 c）＋外源 Fas/TNF 途径。"], "trap": "电泳呈“梯状（ladder）”是凋亡；坏死是“弥散涂片（smear）”且细胞膜破裂、引起炎症。"}, {"num": 17, "title": "第二信使学说", "en": "second messenger hypothesis", "cat": "信号转导", "mnemonic": "Sutherland 提出：第一信使（配体）敲膜门，第二信使（五种小分子）胞内传", "brief": "由 <strong>Sutherland<\/strong> 提出：胞外信号分子（<strong>第一信使<\/strong>）与细胞膜上受体结合后，激活膜上<strong>效应酶<\/strong>（如<strong>腺苷酸环化酶 AC<\/strong>、<strong>磷脂酶 C PLC<\/strong>），在细胞内生成或释放小分子物质（<strong>第二信使<\/strong>，如 <strong>cAMP、cGMP、IP3、DAG、Ca²⁺<\/strong>），将信号传入胞内并引起<strong>级联反应<\/strong>，最终产生特定的生物学效应。", "points": ["提出者：Sutherland（萨瑟兰）。", "两种信使分工：第一信使＝胞外信号分子（激素等配体）；第二信使＝胞内小分子。", "生成关键：膜受体激活效应酶（AC 催化 ATP→cAMP；PLC 水解 PIP2→IP3+DAG）。", "五种必背第二信使：cAMP、cGMP、IP3（三磷酸肌醇）、DAG（二酰甘油）、Ca²⁺。"], "trap": "激酶配对必考：cAMP → PKA（蛋白激酶 A）；cGMP → PKG；IP3/DAG（及 Ca²⁺）→ PKC（蛋白激酶 C）。cAMP 激活 PKC 是错的！"}], "questions": [{"num": 1, "title": "简述细胞生物学的概念，它所研究的对象和基本内容是什么？", "cat": "总论", "mnemonic": "三层次（整体、亚显微、分子）＋七内容（结构、代谢、信号、生命历程、遗传进化、工程应用）", "outline": ["<strong>概念<\/strong>：从细胞整体、亚显微结构和分子三个层次研究结构功能及生命活动规律。", "<strong>对象<\/strong>：原核与真核生物的细胞（以真核细胞为主），含正常、病理与工程化细胞。", "<strong>内容<\/strong>：①结构功能 ②物质代谢与能量转换 ③信息传递 ④生命历程（增殖分化衰老凋亡）⑤遗传与基因表达、起源进化 ⑥细胞工程应用。", "<strong>地位<\/strong>：生命科学的基础与支柱学科。"], "body": [{"t": "p", "c": "（1）概念：细胞生物学是从<strong>细胞整体、亚显微结构和分子三个层次<\/strong>，研究细胞的<strong>结构、功能、代谢、增殖、分化、衰老、死亡及起源进化<\/strong>等生命活动规律的科学，是生命科学的重要基础学科和前沿学科。"}, {"t": "p", "c": "（2）研究对象：各类生物（原核生物与真核生物）的细胞，<strong>以真核细胞为主<\/strong>；既包括正常细胞，也包括病理细胞和工程化细胞。"}, {"t": "p", "c": "（3）基本内容："}, {"t": "p", "c": "① <strong>细胞的结构与功能<\/strong>：细胞膜与细胞表面、细胞内膜系统、线粒体与叶绿体、细胞骨架、细胞核与染色体、核糖体等；"}, {"t": "p", "c": "② <strong>细胞的物质代谢与能量转换<\/strong>：物质跨膜运输、细胞呼吸、光合作用等；"}, {"t": "p", "c": "③ <strong>细胞的信息传递<\/strong>：细胞信号转导、受体与第二信使系统；"}, {"t": "p", "c": "④ <strong>细胞的生命历程<\/strong>：细胞增殖与细胞周期调控、细胞分化、细胞衰老、细胞凋亡与自噬；"}, {"t": "p", "c": "⑤ <strong>细胞的遗传与基因表达调控、细胞起源与进化<\/strong>；"}, {"t": "p", "c": "⑥ <strong>细胞工程与生物技术应用<\/strong>：细胞培养、干细胞、克隆、细胞治疗等。"}, {"t": "p", "c": "（4）学科地位：细胞生物学是生命科学的基础与支柱学科，与分子生物学、遗传学、生物化学、发育生物学相互渗透，是医学、农学、生物技术的重要基础。"}], "trap": "填空联动：细胞生物学从（显微）、（亚显微）、（分子）结构研究结构与功能的关系（注意填空题标准三词是显微/亚显微/分子）。"}, {"num": 2, "title": "比较原核细胞与真核细胞的结构与功能有何异同（可列表）。", "cat": "总论", "mnemonic": "同：膜、DNA、核糖体、ATP、密码子；异：核膜（核心）、内膜器、70S/80S、二分裂/有丝分裂、转录翻译偶联/分隔", "outline": ["<strong>相同点<\/strong>：质膜分隔、DNA 遗传、核糖体合成蛋白、ATP 供能、同一套遗传密码、代谢增殖与应激。", "<strong>不同点总纲<\/strong>：真核细胞出现核膜与膜性细胞器分化，遗传信息扩增，实现区室化分工。", "<strong>列表<\/strong>：抓 5 个“有无”（核膜核仁、膜性细胞器、细胞骨架、染色体/组蛋白）＋ 4 组数字/部位（70S/80S、二分裂/有丝与减数分裂、质膜/线粒体内膜呼吸链、拟核/真核）。"], "body": [{"t": "p", "c": "（1）相同点：两者都是细胞，均<strong>以质膜与外界分隔，以 DNA 为遗传物质，以核糖体为蛋白质合成场所，都以 ATP 供能，遵循同一套遗传密码<\/strong>，都能进行复制、转录、翻译和代谢、增殖，具有选择透过性与应激性。"}, {"t": "p", "c": "（2）不同点：真核细胞在结构上出现<strong>核膜与膜性细胞器的分化<\/strong>，遗传信息量与遗传装置大大扩增，功能上实现<strong>区室化分工<\/strong>，调控更精细复杂。主要区别见表 2-1（第 4 题与本题同考点，共用此表）。"}, {"t": "table", "caption": "表 2-1　原核细胞与真核细胞结构与功能的比较（第 2、4 题共用总表）", "headers": ["比较项目", "原核细胞", "真核细胞"], "widths": [19, 39, 42], "rows": [["代表生物", "细菌、蓝细菌、放线菌、支原体、衣原体、立克次氏体", "原生生物、真菌、植物、动物"], ["细胞大小", "1–10 μm，较小", "10–100 μm，较大"], ["细胞核（根本标志）", "无核膜、无核仁，仅有拟核", "有双层核膜、核仁，有真正的细胞核"], ["DNA 形态与基因组", "环状双链 DNA，裸露，无组蛋白；基因组较小（10⁶ bp 量级），重复序列少", "线状 DNA，与组蛋白结合成染色质；基因组大（10⁷–10⁹ bp 量级），有大量重复序列"], ["染色质包装", "无核小体", "DNA—核小体—30 nm 纤维—染色体"], ["膜性细胞器", "无，仅有核糖体", "有内质网、高尔基体、线粒体、溶酶体等，内膜系统发达"], ["核糖体", "70S（50S ＋ 30S）", "80S（60S ＋ 40S）；线粒体、叶绿体中为 70S"], ["细胞骨架", "无典型骨架（仅简单类似蛋白）", "微管、微丝、中间丝，分工明确"], ["细胞壁成分", "肽聚糖（支原体无细胞壁）", "纤维素、果胶（植物）；几丁质（真菌）；动物无细胞壁"], ["膜脂成分", "一般无胆固醇", "动物含胆固醇，植物、真菌含相应甾醇"], ["呼吸链位置", "质膜", "线粒体内膜"], ["转录与翻译", "同地同时、偶联进行，无典型转录后加工", "核内转录、胞质翻译，时空分隔，有转录后加工"], ["基因表达调控", "以操纵子为主，较简单", "多层次、多因子调控，复杂精细"], ["细胞分裂与核相", "二分裂，无有丝分裂与减数分裂，无明显核相变化", "有丝分裂、减数分裂，有典型间期—分裂期核相变化"], ["功能特点", "代谢集中于细胞质与质膜，适应快速繁殖", "区室化使多种反应同时独立进行，分工与调控精细"]]}], "trap": "选择题最高频：原核与真核的“主要区别”选（有无核膜、核仁等核结构）；共有的细胞器只有核糖体；最小最简单的原核细胞是支原体。"}, {"num": 3, "title": "如何理解细胞是生命活动的基本单位？", "cat": "总论", "mnemonic": "五个“单位”：结构单位、代谢功能单位、生长发育繁殖基础、遗传单位（全能性）、起源进化单位（＋病毒反证）", "outline": ["<strong>① 结构单位<\/strong>：一切有机体（除病毒外）由细胞构成（单细胞=一个体；多细胞=受精卵分裂分化）。", "<strong>② 代谢与功能基本单位<\/strong>：生命活动均在细胞内进行，有独立有序的自控代谢体系。", "<strong>③ 生长、发育和繁殖的基础<\/strong>：生长=体积与数量增加；发育=分裂分化凋亡；繁殖=细胞分裂。", "<strong>④ 遗传基本单位与全能性<\/strong>：DNA 储于核（拟核），分裂时传递；分化细胞核含全套基因组。", "<strong>⑤ 起源与进化基本单位＋反证<\/strong>：生命起源于原始细胞；病毒须寄生于细胞才能表现生命。"], "body": [{"t": "p", "c": "（1）细胞是<strong>有机体的结构单位<\/strong>。一切有机体（除病毒外）都由细胞构成：单细胞生物一个细胞就是一个个体；多细胞生物由受精卵经过分裂、分化发育而来，细胞是其形态结构与功能的基本单位。"}, {"t": "p", "c": "（2）细胞是<strong>代谢与功能的基本单位<\/strong>。新陈代谢、能量转换、物质运输、信号转导等一切生命活动都在细胞内进行；细胞具有独立的、有序的自控代谢体系，能自我调节、自我维持。"}, {"t": "p", "c": "（3）细胞是<strong>生长、发育和繁殖的基础<\/strong>。生长是细胞体积增大和数量增多；发育是细胞分裂、分化与凋亡的结果；繁殖通过配子或体细胞的分裂实现。"}, {"t": "p", "c": "（4）细胞是<strong>遗传的基本单位，具有遗传的全能性<\/strong>。遗传信息储存在细胞核（拟核）的 DNA 中，随细胞分裂在亲子代间传递；分化细胞的核含全套基因组，具有发育成完整个体的潜能。"}, {"t": "p", "c": "（5）细胞是<strong>生命起源和进化的基本单位<\/strong>。生命起源于原始细胞；病毒必须在宿主细胞内才能表现生命特征，从反面说明细胞是生命活动的基本单位。"}], "trap": "判断题联动：“细胞是生命活动的唯一表现形式”是错的（病毒无细胞结构也能繁殖，但离不开细胞）。"}, {"num": 4, "title": "列表比较原核细胞与真核细胞的区别", "cat": "总论", "mnemonic": "与第 2 题同考点：表格共用表 2-1，另背两条“根本区别”", "outline": ["<strong>对比表<\/strong>：直接引用第 2 题【表 2-1】（重点写：细胞核、膜性细胞器、核糖体 70S/80S、DNA 形态、细胞分裂、转录翻译）。", "<strong>根本区别①<\/strong>：生物膜系统的分化与演变（真核形成核膜与功能专一的细胞器，实现分工）。", "<strong>根本区别②<\/strong>：遗传信息量与遗传装置的扩增与复杂化（基因增多、重复序列、核内转录/胞质翻译阶段化）。"], "body": [{"t": "p", "c": "本题与第 2 题考点相同，对比表格见<strong>第 2 题表 2-1<\/strong>。作答时先列表写出主要区别（其中核心标志是<strong>有无核膜、核仁等核结构<\/strong>），再补充归纳下面两条根本区别："}, {"t": "p", "c": "（1）根本区别一：<strong>生物膜系统的分化与演变<\/strong>。真核细胞以生物膜分化为基础形成核膜和功能专一的细胞器，使细胞内部结构与功能分工，是真核细胞区别于原核细胞的重要标志。"}, {"t": "p", "c": "（2）根本区别二：<strong>遗传信息量与遗传装置的扩增与复杂化<\/strong>。真核细胞基因数大大增多，出现重复序列、染色体与多倍性，遗传信息的复制、转录、翻译具有严格的阶段性与区域性（核内转录、胞质翻译）。"}, {"t": "p", "c": "（3）原核细胞的特例速记：支原体是目前已知最小、结构最简单的原核细胞，没有细胞壁；蓝细菌（蓝藻）属原核生物，但含光合片层能进行光合作用。"}], "trap": "原核生物举例别写错：细菌、蓝细菌（蓝藻）、放线菌、支原体、衣原体、立克次氏体是原核；酵母菌、霉菌、蘑菇（真菌）、草履虫、衣藻是真核！"}, {"num": 5, "title": "试述细胞膜的流动镶嵌模型及功能。", "cat": "膜与运输", "mnemonic": "1972 Singer 和 Nicolson：一骨架（脂双层）＋蛋白三类（外/内/脂锚定）＋两特性（流动性、不对称性）＋五功能", "outline": ["<strong>提出者与两大特征<\/strong>：1972 年 Singer 和 Nicolson；<strong>流动性<\/strong>和<strong>不对称性<\/strong>。", "<strong>脂双层骨架<\/strong>：亲水头朝水相、疏水尾相对；膜脂有流动性且内外层分布不对称。", "<strong>膜蛋白镶嵌<\/strong>：外在膜蛋白、内在（跨膜）膜蛋白、脂锚定蛋白三类；分布不对称、可运动。", "<strong>流动性与影响因素<\/strong>：侧向扩散（最基本）、旋转、摆动；受脂肪酸链不饱和度（越高越流动）、链长（越长越僵）、胆固醇（双向调节）、温度影响。", "<strong>不对称性与补充<\/strong>：脂质、蛋白、糖链均不对称，糖残基只在膜外表面（糖被）；脂筏模型补充。", "<strong>五大功能<\/strong>：物质运输、能量转换、信息接收与细胞识别、酶结合位点、维持形态与细胞连接（区室化）。"], "body": [{"t": "p", "c": "（1）提出：<strong>1972 年 Singer 和 Nicolson<\/strong> 提出流动镶嵌模型，强调膜的<strong>流动性和不对称性<\/strong>。"}, {"t": "p", "c": "（2）主要内容："}, {"t": "p", "c": "① <strong>脂质双分子层是膜的基本骨架<\/strong>。磷脂分子亲水头部朝向膜两侧水相，疏水尾部相对排列于膜内部；膜脂具有一定的流动性，且内外两层脂质的种类与分布不对称。"}, {"t": "p", "c": "② <strong>膜蛋白以不同方式镶嵌于脂双层中<\/strong>。可分为外在膜蛋白（表面蛋白）、内在膜蛋白（镶嵌或贯穿脂双层，多为跨膜蛋白）和脂锚定蛋白；膜蛋白的分布也是不对称的，并且可以运动。"}, {"t": "p", "c": "③ <strong>膜具有流动性<\/strong>。膜脂可发生<strong>侧向扩散（最基本的热运动）<\/strong>、旋转（自旋）、摆动等运动，膜蛋白也可侧向扩散和旋转；流动性受脂肪酸链的不饱和度（不饱和度越高流动性越强）、链长（链越长流动性越低）、胆固醇含量（高温限制运动、低温防止过度紧密排列的“双重调节”）和温度等影响。"}, {"t": "p", "c": "④ <strong>膜具有不对称性<\/strong>。脂质种类、膜蛋白分布及糖链分布均不对称，<strong>糖残基（糖被）只分布于膜的外表面<\/strong>。"}, {"t": "p", "c": "⑤ 补充：<strong>脂筏模型<\/strong>——膜上富含胆固醇和鞘脂的微区，参与信号转导与膜泡运输。"}, {"t": "p", "c": "（3）功能：① <strong>物质跨膜运输<\/strong>：被动运输、主动运输和膜泡运输，维持细胞内环境稳定；② <strong>能量转换<\/strong>：线粒体内膜、叶绿体类囊体膜上的电子传递与 ATP 合成；③ <strong>信息接收与细胞识别<\/strong>：膜上受体接收信号，糖被参与细胞识别、免疫应答和信号转导；④ <strong>酶的结合位点<\/strong>：许多酶定位于膜上，使代谢反应有序高效进行；⑤ <strong>维持细胞形态、参与细胞连接<\/strong>，形成膜区室保证多种反应同时独立进行。"}], "trap": "选择题易错：“膜脂是生物膜功能的执行者”是错的——功能的执行者主要是膜蛋白！膜脂主要构成骨架并提供疏水屏障与流动性环境。"}, {"num": 6, "title": "比较细胞质膜、细胞内膜、生物膜在概念上的区别与关系。", "cat": "膜与运输", "mnemonic": "生物膜 = 质膜 + 细胞内膜（总与分）；内膜系统比细胞内膜范围窄（不含线粒体叶绿体）", "outline": ["<strong>生物膜（总称）<\/strong>：脂双层＋蛋白质构成的具选择透过性膜结构总称。", "<strong>细胞质膜（部分1）<\/strong>：包在细胞质外、分隔细胞与外界的一层生物膜，厚约 7–10 nm。", "<strong>细胞内膜（部分2）<\/strong>：除质膜外，构成各种膜性细胞器的膜的总称；原核细胞无典型内膜系统。", "<strong>三者关系<\/strong>：生物膜 = 质膜 + 细胞内膜；化学组成、结构模型、基本特性一致，功能分工不同，可经膜泡相互转化。"], "body": [{"t": "p", "c": "（1）生物膜：泛指由<strong>脂质双分子层和蛋白质<\/strong>构成的、具有<strong>选择透过性<\/strong>的一类膜结构的总称，是对细胞内所有膜（质膜和内膜）的统称，是细胞区室化和功能分工的结构基础。"}, {"t": "p", "c": "（2）细胞质膜（质膜、细胞膜）：包被在细胞质外面、将细胞与外界环境分隔开的一层生物膜，是细胞与外界进行<strong>物质交换、能量转换和信号交流<\/strong>的界面，厚约 <strong>7–10 nm<\/strong>。"}, {"t": "p", "c": "（3）细胞内膜：真核细胞内<strong>除质膜以外、构成各种膜性细胞器<\/strong>（内质网、高尔基体、溶酶体、胞内体、线粒体、叶绿体、核膜等）的膜的总称；原核细胞没有典型的细胞内膜系统。"}, {"t": "p", "c": "（4）关系：三者是<strong>总称与部分<\/strong>的关系，即<strong>生物膜 = 细胞质膜 + 细胞内膜<\/strong>（真核细胞）。三者在化学组成（磷脂、蛋白质、少量糖）、结构（脂双层＋流动镶嵌）和基本特性（流动性、不对称性、选择透过性）上一致；但功能各有分工：质膜面向外界，细胞内膜构成细胞器、实现细胞内区室化。内膜系统各膜之间可通过<strong>膜泡出芽与融合<\/strong>相互转化（内质网→高尔基体→溶酶体或质膜）。"}], "trap": "概念微差：“细胞内膜”（广义，含线粒体、叶绿体膜）≠“细胞内膜系统”（狭义，不含线粒体、叶绿体膜）。判断题“生物膜是包在细胞最外层的膜”错误，生物膜是细胞内所有单位膜的总称。"}, {"num": 7, "title": "论述细胞膜物质运输方式有哪些类型，并列表比较被动运输与主动运输的差异。", "cat": "膜与运输", "mnemonic": "小分子分被动（简单/协助）与主动（原发/继发/光泵），大分子走膜泡（胞吞胞吐）；被动主动看“浓度梯度、能量、载体”", "outline": ["<strong>小分子被动运输<\/strong>（顺浓度/电化学梯度，不耗代谢能）：简单扩散（脂溶性小分子、O₂/CO₂）＋协助扩散（通道蛋白 / 载体蛋白，如 GLUT）。", "<strong>小分子主动运输<\/strong>（逆浓度梯度，耗能，需载体/泵）：原发性（直接耗 ATP：Na⁺-K⁺ 泵、Ca²⁺ 泵、ABC 转运体）、继发性（离子梯度势能：同向协同 Na⁺-葡萄糖，反向协同 Na⁺-H⁺）、光驱动泵（菌紫质）。", "<strong>大分子膜泡运输<\/strong>：胞吞（吞噬、胞饮、受体介导胞吞）与胞吐；耗能，依赖骨架与 SNARE 等。", "<strong>对比表<\/strong>：方向、耗能、膜蛋白、动力学（饱和性）、举例、生理意义六维度。", "<strong>共同点<\/strong>：依赖膜完整性、具选择透过性；协助扩散与主动运输都需膜蛋白。"], "body": [{"t": "p", "c": "（1）小分子和离子的跨膜运输：① <strong>被动运输<\/strong>（顺浓度梯度、不耗代谢能）：<strong>简单扩散<\/strong>——脂溶性小分子、O₂、CO₂、水等直接穿过脂双层（速率与浓度差成正比，无饱和性）；<strong>协助扩散<\/strong>——经通道蛋白的通道扩散（离子通道按激活信号分电压门控、配体门控、应力门控；水通道）和经载体蛋白的易化扩散（如葡萄糖转运体 GLUT，有饱和性与特异性）。"}, {"t": "p", "c": "② <strong>主动运输<\/strong>（逆浓度梯度、需耗能、需载体蛋白）：由 ATP 直接供能的<strong>原发性主动运输<\/strong>（Na⁺-K⁺ 泵、Ca²⁺ 泵、H⁺ 泵、ABC 转运体等，多具 ATP 酶活性）；间接由 ATP 供能的<strong>继发性主动运输（协同运输）<\/strong>，包括同向协同（Na⁺-葡萄糖同向运输）与反向协同（Na⁺-H⁺ 交换）；以及光驱动泵（如菌紫质）。"}, {"t": "p", "c": "（2）大分子和颗粒的膜泡运输：<strong>胞吞<\/strong>（吞噬、胞饮、受体介导的胞吞）与<strong>胞吐<\/strong>（分组成型与调节型外排）；需消耗能量，依赖细胞骨架和膜泡运输蛋白（如 SNARE 复合体）。"}, {"t": "table", "caption": "表 2-2　被动运输与主动运输的差异", "headers": ["比较项目", "被动运输", "主动运输"], "widths": [20, 40, 40], "rows": [["运输方向", "顺浓度梯度（或电化学梯度）", "逆浓度梯度（或电化学梯度）"], ["是否耗能", "不消耗代谢能（不直接耗 ATP）", "消耗能量（ATP 直接或间接供能）"], ["是否需膜蛋白", "简单扩散不需要；协助扩散需通道蛋白或载体蛋白", "需要载体蛋白（转运体或泵）"], ["动力学特征", "简单扩散速率与浓度差呈线性；协助扩散有饱和性、特异性", "有饱和性、特异性，可被竞争性抑制剂抑制"], ["典型举例", "O₂、CO₂ 扩散；水经水通道；葡萄糖进入红细胞", "Na⁺-K⁺ 泵、Ca²⁺ 泵；Na⁺-葡萄糖同向运输"], ["生理意义", "不耗能地趋向平衡，参与气体交换、水盐平衡等", "建立维持离子浓度差与膜电位，维持渗透平衡，吸收营养"]]}, {"t": "p", "c": "（4）共同点：都依赖膜的完整性，都具有选择透过性；协助扩散与主动运输都需要膜蛋白参与。"}], "trap": "必背细节：Na⁺-K⁺ 泵每消耗 1 分子 ATP，泵出 3 个 Na⁺、泵入 2 个 K⁺（维持胞内低钠高钾）。协同运输是主动运输，不是协助扩散（判断题常考）！简单扩散速度排序：乙醇 > 甘油 > 葡萄糖（极性小分子中脂溶性/分子量影响）。"}, {"num": 8, "title": "以80s的核糖体为例，说明核糖体的结构及其功能。", "cat": "蛋白质合成", "mnemonic": "80S = 60S（28S+5.8S+5S，约47种蛋白）+ 40S（18S，约33种蛋白）；A进P肽E出；起延终三步，肽酰转移靠 rRNA", "outline": ["<strong>化学组成与沉降系数<\/strong>：无膜核糖核蛋白颗粒（rRNA 约60% + 蛋白约40%）；80S = <strong>60S 大亚基<\/strong>（28S、5.8S、5S rRNA＋约47种蛋白）＋ <strong>40S 小亚基<\/strong>（18S rRNA＋约33种蛋白）。", "<strong>结构与功能位点<\/strong>：大亚基圆锥形（隆起、柄、嵴），小亚基扁长形；<strong>A 位<\/strong>（氨酰位）、<strong>P 位<\/strong>（肽酰位）、<strong>E 位<\/strong>（排出位）、mRNA 结合槽（小亚基）；大亚基有肽链出口。", "<strong>催化本质<\/strong>：肽酰转移酶活性由 <strong>28S rRNA<\/strong> 催化 → 核糖体是<strong>核酶<\/strong>；需 <strong>Mg²⁺<\/strong> 维持结构。", "<strong>功能（翻译三步）<\/strong>：起始（小亚基先结合 mRNA，再合大亚基）→ 延伸（进位→成肽→移位，核糖体沿 mRNA 5′→3′ 移动，多肽 N→C 延伸）→ 终止（释放因子识别终止密码子）。", "<strong>分工与效率<\/strong>：多聚核糖体提效；游离核糖体合成胞内蛋白，附着核糖体（糙面内质网）合成分泌蛋白、膜蛋白和溶酶体蛋白。"], "body": [{"t": "p", "c": "（1）化学组成：核糖体是无膜包被的核糖核蛋白颗粒（rRNA 约占 60%、蛋白质约占 40%）。真核细胞 <strong>80S 核糖体由 60S 大亚基和 40S 小亚基<\/strong>构成：60S 含 <strong>28S、5.8S、5S rRNA<\/strong> 及约 47 种蛋白质；40S 含 <strong>18S rRNA<\/strong> 及约 33 种蛋白质。（原核为 70S＝50S＋30S，线粒体和叶绿体内为 70S。）"}, {"t": "p", "c": "（2）结构：① 形态：大亚基呈圆锥形，有中央隆起、柄和嵴；小亚基呈扁长形；大小亚基在核仁装配后运至细胞质基质结合（完整核糖体形成于<strong>细胞质基质<\/strong>）。② 功能位点：<strong>A 位（氨酰位）<\/strong>结合氨酰-tRNA，<strong>P 位（肽酰位）<\/strong>结合肽酰-tRNA，<strong>E 位（排出位）<\/strong>释放空载 tRNA；<strong>mRNA 结合槽位于小亚基<\/strong>，大亚基内有肽链出口通道。③ 催化：<strong>肽酰转移酶活性由 28S rRNA<\/strong>（原核为 23S rRNA）承担，说明核糖体是一种<strong>核酶<\/strong>；结构维持需要 <strong>Mg²⁺<\/strong>。"}, {"t": "p", "c": "（3）功能：核糖体是<strong>蛋白质合成（翻译）的场所<\/strong>。① 起始：小亚基、mRNA、起始 tRNA 结合形成起始复合物，再与大亚基结合（首先与 mRNA 结合的是小亚基）；② 延伸：<strong>进位<\/strong>（密码子与反密码子配对，氨酰-tRNA 进 A 位）→ <strong>成肽<\/strong>（肽酰转移酶催化形成肽键）→ <strong>移位<\/strong>（延伸因子 EF 催化，核糖体沿 mRNA 5′→3′ 移动一个密码子）；多肽链从 N 端向 C 端合成；③ 终止：释放因子（RF）识别终止密码子，肽链释放，核糖体解离。"}, {"t": "p", "c": "④ 效率与空间分工：一条 mRNA 结合多个核糖体形成<strong>多聚核糖体<\/strong>提高翻译效率；<strong>游离核糖体<\/strong>合成胞内蛋白，<strong>附着于糙面内质网的核糖体<\/strong>合成分泌蛋白、膜蛋白和溶酶体蛋白。"}], "trap": "选择题坑：核糖体蛋白在外、rRNA 在内？错！rRNA 主要在内部（具催化活性），蛋白质多在表面。翻译方向 mRNA 5′→3′、肽链 N端→C端，别写反。"}, {"num": 9, "title": "简述细胞骨架的类型，为什么说细胞骨架是一种动态结构？", "cat": "细胞骨架", "mnemonic": "微管25有极性，微丝7有极性，中间丝10无极性；动态在“组装去组装＋马达蛋白”", "outline": ["<strong>狭义三类型（广义含核骨架、膜骨架、细胞外基质）<\/strong>：", "① <strong>微管（MT）<\/strong>：α/β-微管蛋白异二聚体 → 13 条原纤维中空管，外径约 25 nm，有极性；功能：形态、纺锤体、细胞器定位、纤毛鞭毛、胞内运输轨道（驱动蛋白/动力蛋白）。", "② <strong>微丝（MF）<\/strong>：肌动蛋白（G-actin → F-actin）双螺旋，直径约 7 nm，有极性；功能：细胞运动（伪足）、胞质环流、收缩环、微绒毛、肌肉收缩、胞吞胞吐。", "③ <strong>中间丝（IF）<\/strong>：直径约 10 nm，纤维状蛋白（角蛋白、波形蛋白、结蛋白、核纤层蛋白），<strong>无极性<\/strong>、有组织特异性；功能：抗张强度、桥粒/半桥粒、核纤层。", "<strong>动态性四大理由<\/strong>：组装与去组装动态平衡（临界浓度＋ATP/GTP 水解＋结合蛋白）→ 微管动态不稳定性（生长-灾变-救援）→ 微丝踏车与可逆聚合解聚 → 马达蛋白协同快速重塑。"], "body": [{"t": "p", "c": "（1）类型：狭义细胞骨架包括<strong>微管、微丝和中间丝<\/strong>（广义还包括细胞质骨架、核骨架、膜骨架与细胞外基质）。① <strong>微管<\/strong>：由 α、β-微管蛋白异二聚体聚合成 13 条原纤维围成的中空管，外径约 <strong>24–25 nm<\/strong>，具极性；功能是维持细胞形态、形成纺锤体参与染色体分离、维持细胞器定位、构成纤毛和鞭毛（属微管永久结构）、作为胞内物质运输轨道（驱动蛋白与动力蛋白）。② <strong>微丝<\/strong>：由球状肌动蛋白（G-actin）聚合成双螺旋纤维，直径约 <strong>7 nm<\/strong>，具极性；参与细胞运动（变形足靠肌动蛋白装卸）、胞质环流、胞质分裂收缩环、微绒毛支持、肌肉收缩及胞吞胞吐。③ <strong>中间丝<\/strong>：直径约 <strong>10 nm<\/strong>，由纤维状蛋白（角蛋白、波形蛋白、结蛋白、核纤层蛋白等）构成，<strong>无极性<\/strong>、分布有严格组织特异性；提供抗张强度、维持形态、参与细胞连接（桥粒、半桥粒）和核纤层。"}, {"t": "p", "c": "（2）细胞骨架是动态结构的原因：① 骨架纤维的<strong>组装与去组装处于动态平衡<\/strong>，受游离亚基浓度（临界浓度）、GTP/ATP 水解以及骨架结合蛋白调控；② 微管具有<strong>动态不稳定性<\/strong>（生长—灾变—救援），纺锤体微管在分裂期快速组装与解聚；③ 微丝具有<strong>踏车行为和可逆聚合解聚<\/strong>，迁移细胞前缘的片状伪足不断重组；④ 骨架与<strong>马达蛋白协同<\/strong>快速重塑并定向运输物质（如收缩环缢缩、细胞迁移），以响应环境变化、信号刺激和细胞分裂需要。"}, {"t": "table", "caption": "表 2-3　三种细胞骨架成分对比（小题速记）", "headers": ["项目", "微管", "微丝", "中间丝"], "widths": [17, 28, 28, 27], "rows": [["直径与单体", "约 25 nm；αβ微管蛋白二聚体", "约 7 nm；肌动蛋白（G-actin）", "约 10 nm；纤维状蛋白（分5类）"], ["极性与踏车", "有极性；有踏车行为", "有极性；有踏车行为", "无极性；无典型踏车行为"], ["解聚/破坏药物", "秋水仙素、长春花碱（解聚）", "细胞松弛素（破坏）", "无特异化学药物"], ["稳定药物", "紫杉醇（稳定微管，抗癌药）", "鬼笔环肽（稳定微丝）", "—"], ["马达蛋白", "驱动蛋白（向正极）、动力蛋白（向负极）", "肌球蛋白（头部具 ATP 酶活性）", "无马达蛋白"]]}], "trap": "经典判断题：“微丝、微管和中间纤维装配中都有踏车行为”错误！紫杉醇“稳定”微管反而阻断纺锤体动态从而抑制分裂（抗癌药），不是“促进装配对细胞有利”。"}, {"num": 10, "title": "为什么说高尔基体是一个有极性的细胞器？", "cat": "内膜系统", "mnemonic": "顺（形成面）朝核/内质网，反（成熟面）朝质膜：结构、酶分布、物质流向、空间取向四极性", "outline": ["<strong>形态结构极性<\/strong>：扁平囊平行堆叠；形成面（顺面 cis）凸出朝向内质网和核，最外层为 CGN；成熟面（反面 trans）凹陷朝向质膜，最外层为 TGN。", "<strong>酶分布与功能极性<\/strong>：各层扁囊糖基转移酶/糖苷酶顺序分布，修饰按顺→反依次进行（N-糖链进一步加工、O-糖基化、磷酸化、硫酸化）。", "<strong>物质流向极性<\/strong>：CGN → 顺面囊 → 中间囊 → 反面囊 → TGN 单向流动；TGN 分选包装 → 溶酶体（M6P 途径）/质膜/胞外分泌。", "<strong>空间取向极性<\/strong>：沿微管由马达蛋白定向定位；植物细胞形成面朝内质网、成熟面朝质膜。"], "body": [{"t": "p", "c": "（1）形态结构具有极性：高尔基体由若干扁平囊（池）平行堆叠而成，有两个不同的面——<strong>形成面（顺面，cis face）凸出，朝向内质网和细胞核<\/strong>，接收来自内质网的运输小泡（COPⅡ小泡）；<strong>成熟面（反面，trans face）凹陷，朝向质膜<\/strong>，产生分泌小泡；顺面最外层为<strong>顺面高尔基网状结构（CGN）<\/strong>，反面最外层为<strong>反面高尔基网状结构（TGN）<\/strong>。"}, {"t": "p", "c": "（2）酶分布与功能具有极性：各层扁囊的酶种类不同，糖基转移酶（高尔基体<strong>标志酶<\/strong>）、糖苷酶等按顺序分布在不同层，使蛋白质的糖基修饰按从顺面到反面的方向依次进行（如 N-糖链进一步加工、O-糖基化、磷酸化、硫酸化）。"}, {"t": "p", "c": "（3）物质流向具有极性：蛋白质和脂质由 <strong>CGN → 顺面囊 → 中间囊 → 反面囊 → TGN<\/strong> 单向流动，TGN 对产物进行<strong>分选、包装<\/strong>，定向运往溶酶体（<strong>M6P 途径<\/strong>）、质膜或分泌到细胞外。"}, {"t": "p", "c": "（4）空间取向具有极性：高尔基体在胞内沿微管由马达蛋白定向运输和定位；植物细胞中形成面朝向内质网、成熟面朝向质膜。综上，高尔基体在<strong>结构、酶分布、物质流向和空间取向<\/strong>上均表现出明显方向性，故是有极性的细胞器。"}], "trap": "糖基化起点与定位：N-连接糖基化最早发生在糙面内质网，连接在天冬酰胺（Asn）残基上；O-糖基化主要在高尔基体，连在丝氨酸/苏氨酸（Ser/Thr）上。"}, {"num": 11, "title": "简述内质网的类型及各自主要功能。", "cat": "内膜系统", "mnemonic": "糙面有核糖体管蛋白（合、加、控），滑面无核糖体管脂解糖钙", "outline": ["<strong>总述<\/strong>：单层膜围成的扁囊、管、泡连成的网状细胞器，分 rER 与 sER。", "<strong>糙面内质网（rER）<\/strong>：膜面附着核糖体，多扁囊状，外核膜常与糙面内质网相连。功能：①合成分泌/膜/溶酶体蛋白并经共翻译转运入腔（N 端信号肽引导）②加工修饰（切信号肽、N-糖基化、二硫键、折叠装配，BiP/PDI 参与）③部分膜脂合成 ④质量控制（ERAD 相关降解）。", "<strong>滑面内质网（sER）<\/strong>：无核糖体，多管状。功能：①脂质合成（磷脂在膜胞质侧合成、胆固醇、类固醇激素）②解毒（肝细胞 P450 酶系）③糖原代谢（葡萄糖-6-磷酸酶）④储放 Ca²⁺（肌细胞肌质网）⑤膜泡运输与膜更新。"], "body": [{"t": "p", "c": "内质网是由单层膜围成的扁平囊、管状和泡状结构相互连接构成的网状细胞器，分为两类："}, {"t": "p", "c": "（1）糙面（粗面）内质网（rER）：膜表面附着核糖体，多呈扁平囊状，常与核膜相连（核被膜外膜常与糙面内质网相连）。功能：① <strong>蛋白质合成与转运<\/strong>：分泌蛋白、膜蛋白和溶酶体蛋白的合成，N 端信号肽结合信号识别颗粒（SRP）引导至内质网膜，经共翻译转运进入腔或插入膜中；② <strong>蛋白质加工与修饰<\/strong>：切除信号肽、N-糖基化（连于天冬酰胺残基）、二硫键形成、折叠与装配（分子伴侣 BiP、PDI 参与）；③ 参与部分膜脂合成；④ <strong>质量控制<\/strong>：未正确折叠的蛋白质经内质网相关降解（ERAD）途径运出降解。"}, {"t": "p", "c": "（2）滑面（光面）内质网（sER）：膜表面无核糖体，多呈管状。功能：① <strong>脂质合成<\/strong>：磷脂（在 sER 膜的胞质侧面合成，靠膜泡运输和磷脂转运蛋白转运）、胆固醇及类固醇激素（内分泌细胞）合成；② <strong>解毒作用<\/strong>：肝细胞 sER 的细胞色素 P450 酶系对药物、毒物羟化修饰使其易于排出；③ <strong>糖原代谢<\/strong>：含葡萄糖-6-磷酸酶参与糖原分解；④ <strong>Ca²⁺ 储存与释放<\/strong>：肌细胞肌质网储存 Ca²⁺ 控制肌肉收缩；⑤ 参与膜泡运输与细胞膜更新。"}, {"t": "p", "c": "（3）两类内质网结构与功能相互联系、可相互转化，比例随细胞类型与功能状态改变（分泌旺盛的细胞糙面内质网越发达）。"}], "trap": "膜蛋白方向性在哪里确定？在“内质网”（合成与插膜时确定），不是在质膜或高尔基体！所有蛋白质合成最初都起始于细胞质基质中的游离核糖体，再决定是否转往内质网。"}, {"num": 12, "title": "简述线粒体的结构与功能", "cat": "能量代谢", "mnemonic": "四区室：外膜透、间隙泵氢、内膜嵴呼吸（心磷脂）、基质三羧酸；功能：供能、代谢、钙稳态、ROS、凋亡、半自主", "outline": ["<strong>四个结构区室<\/strong>：①外膜（平滑，孔蛋白，允许 &lt;5 kDa 小分子通过）②膜间隙（呼吸链泵入 H⁺ 形成质子梯度）③内膜（折叠成嵴，富含心磷脂、通透性低，分布呼吸链复合体Ⅰ–Ⅳ与 ATP 合酶）④基质（三羧酸循环、脂肪酸 β-氧化、mtDNA、70S 核糖体、tRNA）。", "<strong>功能六条<\/strong>：①氧化磷酸化合成 ATP（化学渗透偶联）②物质代谢（三羧酸循环、β-氧化等）③钙稳态 ④活性氧（ROS）产生与调控 ⑤参与细胞凋亡（释放细胞色素 c）⑥半自主性（mtDNA 编码 13 种蛋白）。"], "body": [{"t": "p", "c": "（1）结构：线粒体是由双层膜包被的细胞器，分为四个功能区室：① <strong>外膜<\/strong>：平滑，含孔蛋白，通透性大，允许小于约 5 kDa 的小分子通过；② <strong>膜间隙<\/strong>：内外膜之间的腔隙，含多种酶，呼吸链将 H⁺ 泵入此处形成<strong>质子电化学梯度（质子动力势）<\/strong>；③ <strong>内膜<\/strong>：向内折叠形成<strong>嵴<\/strong>增大表面积，富含<strong>心磷脂<\/strong>、通透性低，其上分布<strong>呼吸链复合体（Ⅰ–Ⅳ）和 ATP 合酶（F₀F₁-ATP 酶）<\/strong>；④ <strong>基质<\/strong>：内膜围成的腔，含<strong>三羧酸循环酶系、脂肪酸 β-氧化酶系、mtDNA、70S 线粒体核糖体、tRNA<\/strong> 等。"}, {"t": "p", "c": "（2）功能：① <strong>氧化磷酸化与 ATP 合成<\/strong>（核心功能）：三羧酸循环产生的 NADH、FADH₂ 经呼吸链传递电子（复合物Ⅰ为 NADH 脱氢酶、Ⅱ为琥珀酸脱氢酶、Ⅲ为细胞色素 c 还原酶、Ⅳ为细胞色素 c 氧化酶），电子按<strong>氧化还原电位由低到高<\/strong>传递，将 H⁺ 泵至膜间隙建立电化学梯度，H⁺ 顺梯度经 ATP 合酶回流驱动 ADP 磷酸化生成 ATP（化学渗透偶联学说）。② <strong>物质代谢<\/strong>：三羧酸循环（基质）、脂肪酸 β-氧化、氨基酸分解及尿素循环部分反应、血红素合成等。③ <strong>钙稳态<\/strong>：摄取与释放 Ca²⁺。④ <strong>活性氧（ROS）的产生与调控<\/strong>（复合体Ⅰ和Ⅲ是电子漏出主要位点）。⑤ <strong>参与细胞凋亡<\/strong>：内膜通透性改变、膜电位下降，<strong>细胞色素 c<\/strong> 释放入胞质激活内源性凋亡途径。⑥ <strong>半自主性<\/strong>：含环状 mtDNA（人约 16.6 kb），编码 13 种氧化磷酸化复合体亚基，能自身转录翻译，但多数蛋白由核基因编码。"}], "trap": "标志酶配对（选择题考过）：线粒体外膜—单胺氧化酶；膜间隙—腺苷酸激酶；内膜—细胞色素（c）氧化酶；基质—柠檬酸合成酶。复合物Ⅱ（琥珀酸脱氢酶）只传递电子、不泵质子！哺乳动物成熟红细胞没有线粒体。"}, {"num": 13, "title": "试比较线粒体与叶绿体在结构功能上的区别（可列表）。", "cat": "能量代谢", "mnemonic": "同：双膜半自主、环状DNA＋70S、电子传递偶联ATP、内共生；异：分布、嵴vs类囊体、化学能vs光能、O₂终点vs H₂O供体、质子蓄积部位", "outline": ["<strong>先写相同点（加分关键，别漏）<\/strong>：双层膜、半自主性、环状 DNA＋70S 核糖体、电子传递偶联磷酸化产 ATP、内共生起源（线粒体←好氧细菌，叶绿体←蓝细菌）。", "<strong>不同点核心对照<\/strong>：分布（所有真核 vs 植物绿色细胞与藻类）→ 第三套膜系统（无 vs 类囊体膜）→ 能量来源（有机物化学能 vs 光能）→ 电子供体/终受体（NADH·FADH₂→O₂ vs H₂O→NADP⁺）→ 酶系（三羧酸 vs 卡尔文）→ 基质/腔数。", "<strong>质子梯度记忆<\/strong>：线粒体 H⁺ 泵入膜间隙（膜间隙 H⁺ 高）；叶绿体 H⁺ 泵入类囊体腔（类囊体腔内 H⁺ 高、基质 H⁺ 低）。"], "body": [{"t": "p", "c": "相同点：两者都是<strong>双层膜包被的半自主性细胞器<\/strong>，都含<strong>环状 DNA 和 70S 核糖体<\/strong>，都能进行<strong>电子传递并偶联磷酸化合成 ATP<\/strong>，都以分裂或出芽方式增殖，均起源于<strong>内共生<\/strong>（线粒体起源于好氧细菌，叶绿体起源于光合蓝细菌）。"}, {"t": "p", "c": "不同点见表 2-4。"}, {"t": "table", "caption": "表 2-4　线粒体与叶绿体的比较", "headers": ["比较项目", "线粒体", "叶绿体"], "widths": [19, 40, 41], "rows": [["分布", "几乎所有真核细胞（动物、植物、真菌等）", "植物绿色细胞和藻类"], ["形态大小", "较小，短棒状或球状，直径 0.5–1 μm、长 2–3 μm", "较大，双凸透镜形或球形，直径 2–10 μm"], ["膜系统", "外膜＋内膜（向内折叠形成嵴）", "外膜＋内膜＋类囊体膜系统（基粒类囊体堆叠成基粒，基质类囊体相连，非彼此独立）"], ["围成的腔", "2 个：膜间隙、基质", "3 个：膜间隙、基质、类囊体腔"], ["能量转换", "有机物中的化学能 → ATP（氧化磷酸化）", "光能 → 化学能（光合磷酸化＋碳同化）"], ["电子供体与终受体", "NADH、FADH₂ 供电子，经呼吸链传给 O₂ 生成水", "H₂O 光解供电子（PSⅡ 电子供体为水，PSⅠ 电子供体为质体蓝素 PC），终受体为 NADP⁺ 生成 NADPH，释放 O₂"], ["质子梯度与 ATP 合酶", "H⁺ 蓄积于膜间隙；ATP 合酶位于内膜", "H⁺ 蓄积于类囊体腔（腔内 H⁺ 高、基质 H⁺ 低）；ATP 合酶位于类囊体膜"], ["色素", "无", "含叶绿素、类胡萝卜素等光合色素"], ["基质酶系", "三羧酸循环、脂肪酸 β-氧化酶系等", "卡尔文循环酶系（Rubisco 等，暗反应场所）、淀粉合成酶"], ["DNA 与核糖体", "环状 mtDNA（人约 16.6 kb），70S 核糖体", "环状 cpDNA（约 120–200 kb），70S 核糖体"], ["主要功能", "供能、物质代谢、钙稳态、细胞凋亡调控", "光合作用、合成有机物与淀粉、释放 O₂"], ["内共生起源", "好氧细菌", "光合蓝细菌"]]}], "trap": "位置易混：卡尔文循环（暗反应）在“叶绿体基质”不在类囊体膜；光反应（原初反应、电子传递、光合磷酸化）在“类囊体膜”。"}, {"num": 14, "title": "简述溶酶体的类型与功能。", "cat": "内膜系统", "mnemonic": "初级（新形成未消化）→ 次级（正消化：异噬/自噬）→ 残余体（残质如脂褐素）；标志酶酸性磷酸酶，腔 pH 4.5–5.0", "outline": ["<strong>三类类型<\/strong>：初级溶酶体（刚由高尔基体形成，含约60种酸性水解酶，未消化）→ 次级溶酶体（融合后正消化：异噬溶酶体/自噬溶酶体）→ 残余体（残质体，如脂褐素、髓样结构，随年龄沉积）。", "<strong>五大功能<\/strong>：①细胞内消化（异噬+自噬循环利用）②防御（吞噬杀灭病原体）③细胞器更新清除（线粒体自噬）④参与凋亡与自噬（释放组织蛋白酶）⑤特殊功能（精子顶体=特化溶酶体、骨重塑、植物液泡类似功能）。", "<strong>结构特征补充<\/strong>：单层膜，腔内 pH 4.5–5.0（V 型 H⁺-ATP 酶把 H⁺ 泵入腔内维持酸性），膜蛋白高度糖基化防自溶，酶靠 M6P（甘露糖-6-磷酸）标志分选进入。"], "body": [{"t": "p", "c": "（1）类型：① <strong>初级溶酶体<\/strong>：刚从高尔基体（TGN）形成，含多种酸性水解酶（约 60 种，如蛋白酶、核酸酶、脂酶、糖苷酶等），尚未参与消化作用；② <strong>次级溶酶体<\/strong>：初级溶酶体与吞噬体或自噬体融合后、正在进行消化的溶酶体，包括<strong>异噬溶酶体<\/strong>（消化外源物质）和<strong>自噬溶酶体<\/strong>（消化内源物质），还包括多泡体等；③ <strong>残余体（残质体）<\/strong>：消化后不能分解的残渣，如<strong>脂褐素<\/strong>、髓样结构，随年龄增长在细胞内沉积。"}, {"t": "p", "c": "（2）功能：① <strong>细胞内消化<\/strong>：异噬作用降解外源物质（摄取营养、防御病原体），自噬作用清除衰老损伤的细胞器和大分子，实现物质循环利用；② <strong>防御功能<\/strong>：巨噬细胞、中性粒细胞吞噬并杀灭降解病原体；③ <strong>细胞器的更新与清除<\/strong>：如线粒体自噬；④ <strong>参与细胞凋亡与自噬<\/strong>：通透性改变可释放组织蛋白酶等；⑤ <strong>特殊功能<\/strong>：精子<strong>顶体（特化的溶酶体）<\/strong>释放酶消化卵丘细胞完成受精；参与骨骼重塑；植物细胞中液泡执行类似功能。"}, {"t": "p", "c": "（3）特征补充：单层膜囊泡，腔内 <strong>pH 4.5–5.0<\/strong>（由膜上 V 型 H⁺-ATP 酶将 H⁺ 泵入腔内维持酸性），膜蛋白高度糖基化以防止自身被水解酶降解；酸性水解酶因带 <strong>M6P 标志<\/strong>而被选择性分选入溶酶体。"}], "trap": "标志酶与质子泵方向：溶酶体标志酶是酸性磷酸酶（高尔基体是糖基转移酶，过氧化物酶体是过氧化氢酶）；膜上质子泵是把 H⁺“泵进”溶酶体内，不是泵出！矽肺与溶酶体膜受损/消化障碍有关。"}, {"num": 15, "title": "细胞核孔复合体有哪几部分结构？试述蛋白质进入细胞核的过程。", "cat": "核与染色体", "mnemonic": "四部结构填空：胞质环、核质环、辐、中央栓（另加核篮）；入核五步：NLS识别 → 停靠 → Ran-GTP驱动易位 → Ran-GTP解离释放 → 受体回收", "outline": ["<strong>NPC 结构<\/strong>：内外核膜融合处的盘状结构，直径约 120 nm，八重对称，30 余种核孔蛋白组成。四大基本部分：<strong>胞质环<\/strong>（连胞质丝）、<strong>核质环<\/strong>（连核篮）、<strong>辐<\/strong>（连接内外环的柱状亚基）、<strong>中央栓（中央颗粒）<\/strong>（孔道中央，主要运输屏障）；另加核篮（核纤丝）与锚定膜蛋白。", "<strong>蛋白质入核过程（主动运输，需 NLS、importin α/β、Ran-GTP）<\/strong>：", "① 识别：货物蛋白含核定位信号（NLS）→ 被输入蛋白 importin α/β 结合；", "② 停靠：复合物被胞质丝和 FG 核孔蛋白募集停靠在胞质面；", "③ 易位：与 FG 核孔蛋白瞬时作用穿中央通道入核，由 RanGTP 浓度梯度驱动；", "④ 释放：核内 RanGTP 与 importin β 结合 → 复合体解离、释放货物蛋白；", "⑤ 循环：importin β—RanGTP 运回胞质，在 RanGAP 作用下 GTP 水解，释放 importin 重新利用。", "<strong>梯度维持与扩散界限<\/strong>：核内 RanGEF（RCC1）使核内 Ran-GTP 高、胞质 Ran-GDP 高；小于约 40–60 kDa 蛋白可被动扩散通过核孔。"], "body": [{"t": "p", "c": "（1）核孔复合体（NPC）的结构：镶嵌在内外核膜融合处的盘状结构，直径约 120 nm，呈八重对称，由 30 余种核孔蛋白组成，主要包括：① <strong>胞质环（外环）<\/strong>：位于胞质面，上连胞质丝；② <strong>核质环（内环）<\/strong>：位于核质面，上连核篮；③ <strong>辐<\/strong>：连接内外环，形成柱状亚基；④ <strong>中央栓（中央颗粒）<\/strong>：位于孔道中央，是物质运输的主要屏障；⑤ <strong>核篮（核纤丝）<\/strong>：核质侧向核内延伸的篮状纤维束；⑥ 锚定膜蛋白：将 NPC 固定在孔膜（内外核膜融合处）。（注：填空题标准四空答“胞质环、核质环、辐、中央栓”。）"}, {"t": "p", "c": "（2）蛋白质进入细胞核的过程（<strong>主动运输<\/strong>，需 NLS、受体 importin 和 Ran-GTP）："}, {"t": "p", "c": "① <strong>识别<\/strong>：货物蛋白（亲核蛋白）含核定位信号（NLS），被输入蛋白（importin α/β）识别结合，形成货物—受体复合物；"}, {"t": "p", "c": "② <strong>停靠<\/strong>：复合物被胞质丝和 FG 核孔蛋白募集，停靠在 NPC 胞质面；"}, {"t": "p", "c": "③ <strong>易位<\/strong>：复合物与 FG 核孔蛋白瞬时相互作用，经中央通道进入核内，该过程由 <strong>RanGTP 浓度梯度<\/strong>驱动；"}, {"t": "p", "c": "④ <strong>释放<\/strong>：进入核内后，RanGTP 与 importin β 结合使复合体解离，货物蛋白释放；"}, {"t": "p", "c": "⑤ <strong>循环<\/strong>：importin β—RanGTP 复合体运回细胞质，在 RanGAP 作用下水解 GTP，释放 importin 重新利用。"}, {"t": "p", "c": "（3）补充：小分子和小于约 40–60 kDa 的蛋白质可通过核孔被动扩散；Ran-GTP/GDP 梯度由核内 RanGEF（RCC1）与胞质 RanGAP 维持，是核质运输方向性的基础。"}], "trap": "真核细胞核五部分（填空题）：核被膜、核仁、染色质、核基质、核纤层。核仁三大超微结构：纤维中心（FC）、致密纤维组分（DFC，电镜下电子密度最高）、颗粒组分（GC）；核仁功能是 rRNA 合成加工与核糖体亚基装配。"}, {"num": 16, "title": "由DNA形成染色体的一级结构是什么？简述核小体的结构。", "cat": "核与染色体", "mnemonic": "一级核小体（10nm）→ 二级螺线管（30nm）→ 三级环（300nm）→ 染色单体（压 1万倍）；八聚体＋146bp 绕1.75圈＋H1锁连接区", "outline": ["<strong>一级结构<\/strong>：核小体（10 nm 纤维，压缩约 7 倍）→ 二级 30 nm 螺线管（累计约 40 倍）→ 三级超螺旋环/支架环（300 nm）→ 染色单体（总压缩约 1∶8000–1∶10000）。", "<strong>核心颗粒<\/strong>：H2A、H2B、H3、H4 各 2 分子组成八聚体（盘状，直径约 11 nm），外绕 1.75 圈、约 146 bp DNA。", "<strong>连接区与 H1<\/strong>：组蛋白 H1 结合于 DNA 进出核心颗粒处，锁连接 DNA，防止滑脱；相邻核心由 20–60 bp 连接 DNA 相连，核小体重复长度约 200 bp（165–200 bp）。", "<strong>化学性质与修饰<\/strong>：组蛋白为碱性蛋白（富含 Lys、Arg），静电吸附负电 DNA；N 端尾部伸出核外发生乙酰化/甲基化/磷酸化（组蛋白密码）。"], "body": [{"t": "p", "c": "（1）一级结构：是<strong>核小体（nucleosome）<\/strong>，由 DNA 与核心组蛋白组装成的念珠状 <strong>10 nm 纤维<\/strong>，是染色质包装的基本结构单位。染色质包装层次为：核小体（一级，10 nm，DNA 压缩约 7 倍）→ <strong>螺线管<\/strong>（二级，30 nm，累计约 40 倍）→ 超螺旋环/染色体支架环（三级，300 nm）→ 染色单体，总压缩比约 1∶8000–1∶10000。（另有骨架—放射环模型。）"}, {"t": "p", "c": "（2）核小体的结构：① <strong>核心颗粒<\/strong>：由核心组蛋白 <strong>H2A、H2B、H3、H4 各 2 分子<\/strong>组成八聚体（盘状，直径约 11 nm），其外围绕 <strong>1.75 圈、约 146 bp 的 DNA<\/strong>；② <strong>连接区<\/strong>：组蛋白 <strong>H1<\/strong> 结合于 DNA 进出核心颗粒的部位，锁住约 20 bp 连接 DNA（防止 DNA 滑脱），相邻核心颗粒由连接 DNA（约 20–60 bp）相连，核小体重复长度约 165–200 bp（通常记约 200 bp）；③ 组蛋白为<strong>碱性蛋白<\/strong>，富含赖氨酸（Lys）、精氨酸（Arg），通过静电作用与带负电的 DNA 结合；④ 核心组蛋白的 <strong>N 端尾部<\/strong>伸出核小体外，可发生乙酰化（一般促转录开放）、甲基化、磷酸化等共价修饰，调控染色质结构与基因表达（组蛋白密码）。"}], "trap": "组蛋白保守性：进化最保守、无种属及组织特异性的是 H4（其次 H3）；H1 变异最大且有组织特异性。常染色体 DNA 三大关键序列：复制起点、着丝粒、端粒。着丝粒（DNA 染色质主体）≠ 着丝点/动粒（蛋白质复合体）！"}, {"num": 17, "title": "试述减数分裂Ⅰ前期各阶段的变化。", "cat": "增殖与分裂", "mnemonic": "细—偶—粗—双—终；细线凝缩、偶线配对、粗线互换、双线交叉（灯刷）、终变端化破核膜", "outline": ["<strong>细线期（leptotene）<\/strong>：染色质凝缩成细线，DNA 已复制（含两条姐妹染色单体），可见染色粒。", "<strong>偶线期（zygotene）<\/strong>：同源染色体开始配对（联会），联会复合体（SC）开始形成，合成约 0.3% zyg-DNA。", "<strong>粗线期（pachytene）<\/strong>：完全联会形成<strong>二价体（四分体）<\/strong>，SC 成熟，<strong>非姐妹染色单体间发生交叉互换与基因重组<\/strong>（重组节），合成少量 P-DNA。", "<strong>双线期（diplotene）<\/strong>：<strong>SC 解体<\/strong>，因交叉存在出现<strong>交叉（chiasma）<\/strong>而部分分离；RNA 合成活跃；卵母细胞长期停滞于此期形成<strong>灯刷染色体<\/strong>（核网期）。", "<strong>终变期（diakinesis）<\/strong>：凝集程度最大，<strong>交叉端化<\/strong>；核仁消失、核膜破裂，纺锤体开始形成，准备进入中期Ⅰ。"], "body": [{"t": "p", "c": "减数分裂Ⅰ前期（前期Ⅰ）时间长、变化复杂，按染色体形态分为五个时期（见表 2-5）："}, {"t": "table", "caption": "表 2-5　减数分裂Ⅰ前期五个时期的主要变化", "headers": ["时期", "核心词", "主要变化"], "widths": [16, 17, 67], "rows": [["细线期（leptotene）", "凝缩成细线", "染色质开始凝缩形成细长线状染色体；DNA 已在间期复制完成，每条染色体由两条姐妹染色单体组成；可见染色粒。"], ["偶线期（zygotene）", "开始联会", "同源染色体开始配对（联会），联会复合体（SC）开始形成；合成约 0.3% 的 DNA（zyg-DNA）。"], ["粗线期（pachytene）", "四分体＋互换", "同源染色体完全联会形成二价体（四分体）；SC 成熟，非姐妹染色单体间发生交叉互换与基因重组（出现重组节）；染色体变粗变短；合成少量 P-DNA（约 0.1%–0.2%）。"], ["双线期（diplotene）", "交叉显现", "联会复合体解体，同源染色体因存在交叉而部分分离，出现交叉（chiasma）；RNA 合成活跃；卵母细胞长期停滞于此期（核网期，形成灯刷染色体）。"], ["终变期（diakinesis）", "交叉端化", "染色体缩短变粗至最大程度，交叉端化（移向染色体端部）；核仁消失、核膜破裂，纺锤体开始形成，准备进入中期Ⅰ。"]]}, {"t": "p", "c": "小结：前期Ⅰ的核心事件是<strong>同源染色体的配对、联会与交叉互换（基因重组）<\/strong>，为同源染色体的准确分离奠定基础。前期Ⅰ之后不进行 DNA 复制，减数分裂是“复制一次、连续分裂两次”。"}], "trap": "交叉互换发生在“粗线期”（联会成熟时），交叉现象在“双线期”才看见（SC 解体后）——这是最容易混淆的点！灯刷染色体也在双线期，不在偶线期。"}, {"num": 18, "title": "简述有丝分裂M期各时期的主要事件。", "cat": "增殖与分裂", "mnemonic": "前（凝缩）→ 前中（破膜抓动粒）→ 中（列赤道板）→ 后（分姐妹）→ 末（重建＋胞质分裂）", "outline": ["<strong>注意分 5 个时期（含前中期）<\/strong>：前期、前中期、中期、后期、末期。", "<strong>前期<\/strong>：染色质凝缩成染色体，核仁消失，中心体移向两极（动物），纺锤体开始形成。", "<strong>前中期<\/strong>：核膜崩解为膜泡（核纤层蛋白磷酸化致核纤层解聚），纺锤体微管捕获动粒，染色体向赤道板会聚。", "<strong>中期<\/strong>：所有染色体排列在赤道板上；纺锤体组装检验点（SAC）监控动粒附着与张力。", "<strong>后期<\/strong>：APC/C 活化 → 降解 securin 释放分离酶 → 切割黏连蛋白（cohesin）→ 着丝粒分裂、姐妹染色单体分开移向两极（后期 A 动粒微管去聚合＋后期 B 极微管滑动延长）。", "<strong>末期<\/strong>：子染色体到两极去凝集；核膜重建（核纤层去磷酸化）、核仁重现；胞质分裂：动物微丝收缩环缢缩，植物成膜体形成细胞板。", "<strong>机制补充<\/strong>：M 期由 MPF（Cyclin B-Cdk1）启动；退出 M 期靠 APC/C 降解 Cyclin B 使 CDK1 失活。"], "body": [{"t": "table", "caption": "表 2-6　有丝分裂 M 期各时期的主要事件", "headers": ["时期", "速记词", "主要事件"], "widths": [14, 16, 70], "rows": [["前期（prophase）", "凝缩", "染色质凝缩成染色体；核仁消失；中心体移向两极（动物细胞），纺锤体开始形成；核膜、核纤层开始解聚。"], ["前中期（prometaphase）", "破膜抓动粒", "核膜崩解为膜泡（核纤层蛋白磷酸化）；纺锤体微管捕获染色体动粒（着丝点）；染色体在动粒微管牵引下向赤道板运动（会聚）。"], ["中期（metaphase）", "列赤道板", "所有染色体排列在赤道板上，纺锤体形态典型；纺锤体组装检验点（SAC）监控动粒附着与张力，未正确附着时细胞阻滞于中期。"], ["后期（anaphase）", "分姐妹", "APC/C 被激活，降解 securin 释放分离酶，切割黏连蛋白（cohesin），着丝粒分裂，姐妹染色单体分开移向两极；后期 A（动粒微管去聚合）与后期 B（极微管滑动延长使两极距离增大）。"], ["末期（telophase）", "重建与胞质裂", "子染色体到两极并去凝集；核膜重建（核纤层蛋白去磷酸化）、核仁重新形成；胞质分裂：动物形成微丝收缩环，植物形成成膜体与细胞板。"]]}, {"t": "p", "c": "机制补充：M 期启动由 <strong>MPF（Cyclin B-Cdk1）<\/strong>驱动；M 期退出依赖 <strong>Cyclin B 经 APC/C 泛素化降解<\/strong>、CDK1 失活，使细胞进入下一个 G1 期。M 期是细胞周期中<strong>最短<\/strong>的时期（培养人细胞约 1 h）。纺锤体三类微管：<strong>动粒微管、极微管、星体微管<\/strong>。"}], "trap": "动植物分裂差异：植物细胞无中心体（两极直接组织微管）、末期靠成膜体→细胞板完成胞质分裂（不是收缩环缢裂）；有丝分裂没有同源染色体联会配对！"}, {"num": 19, "title": "试述减数分裂的概念及意义。", "cat": "增殖与分裂", "mnemonic": "复制一次、分裂两次、四子减半（2n→n）；意义：恒数目、生多样（重组＋自由组合）、定律细胞学基础、异常致病", "outline": ["<strong>概念<\/strong>：有性生殖生物形成成熟配子过程中特有；DNA 复制一次，连续分裂两次，产生 4 个染色体数目减半（2n→n）的子细胞。", "<strong>两次分裂分工<\/strong>：减数分裂Ⅰ（同源染色体联会、互换并分离，数目减半，reductional）→ 减数分裂Ⅱ（姐妹染色单体分开，类似有丝分裂的等数分裂，两次之间无 DNA 复制）。", "<strong>意义四条<\/strong>：①减数＋受精保证染色体数目世代恒定；②交叉互换＋非同源染色体自由组合产生遗传多样性，为进化提供原材料；③孟德尔分离定律与自由组合定律的细胞学基础；④不分离导致染色体数目异常（如 21 三体）与流产。"], "body": [{"t": "p", "c": "（1）概念：减数分裂是进行有性生殖的生物在形成成熟配子过程中特有的细胞分裂方式：<strong>染色体 DNA 复制一次，细胞连续分裂两次<\/strong>，形成四个染色体数目减半（2n → n）的子细胞。① <strong>减数分裂Ⅰ<\/strong>：同源染色体配对、互换并分离，染色体数目减半（reductional division，减数分裂）；② <strong>减数分裂Ⅱ<\/strong>：姐妹染色单体分开，过程类似有丝分裂（等数分裂）。两次分裂之间无 DNA 复制。"}, {"t": "p", "c": "（2）意义：① <strong>保证物种染色体数目世代恒定<\/strong>：配子染色体减半，受精后恢复 2n；② <strong>产生遗传多样性<\/strong>：前期Ⅰ非姐妹染色单体的交叉互换（基因重组）与中期Ⅰ非同源染色体的自由组合，使配子基因组合多样，为生物变异和进化提供原材料；③ 是<strong>孟德尔分离定律与自由组合定律的细胞学基础<\/strong>；④ 同源染色体或姐妹染色单体不分离会导致染色体数目异常（如 <strong>21 三体综合征<\/strong>），与遗传病和流产密切相关。"}], "trap": "同源染色体联会配对只发生在减数分裂，有丝分裂不发生！21 三体综合征属于染色体数目变异（非整倍体）。"}, {"num": 20, "title": "什么是细胞分化？其本质和意义是什么？", "cat": "分化与衰老", "mnemonic": "概念（稳定性差异）＋本质（基因选择性表达，基因组不变）＋特点（稳定、时空、全能、可逆）＋意义（发育分工、肿瘤、重编程）", "outline": ["<strong>概念<\/strong>：个体发育中，一种细胞经分裂产生形态、结构和生理功能上发生稳定性差异的细胞类群的过程（人体约 200 多种细胞），构建组织器官系统。", "<strong>本质<\/strong>：基因的选择性表达（差异性基因表达）。体细胞基因组相同 → 奢侈基因选择性激活＋管家基因持续表达 → 合成不同蛋白质 → 不同表型；基因组通常不变（例外：Ig/TCR 基因重排、X 染色体失活）。", "<strong>特点<\/strong>：稳定性、时空性、全能性（细胞核全能性）、一定条件下可去分化或转分化。", "<strong>意义<\/strong>：①个体发育基础；②功能特化与分工提高整体效率；③分化异常与畸形、肿瘤相关；④干细胞、细胞重编程与再生医学理论基础。"], "body": [{"t": "p", "c": "（1）概念：细胞分化是指在个体发育过程中，由一种类型的细胞经分裂产生在<strong>形态、结构和生理功能上发生稳定性差异<\/strong>的细胞类群的过程，结果是形成多种类型的细胞（人体约 200 多种），进而构成组织、器官和系统。"}, {"t": "p", "c": "（2）本质：<strong>基因的选择性表达（差异性基因表达）<\/strong>。同一生物体的体细胞来自同一个受精卵，<strong>基因组相同<\/strong>，但不同细胞在特定发育阶段按时空顺序开启或关闭特定基因——组织特异性基因（奢侈基因）选择性激活、管家基因持续表达，从而合成不同的蛋白质，表现出不同的表型。分化中基因组通常不变（例外：免疫球蛋白基因与 T 细胞受体基因重排、X 染色体失活等）。"}, {"t": "p", "c": "（3）特点：<strong>稳定性<\/strong>（分化后表型可稳定遗传）、<strong>时空性<\/strong>（按时间和空间顺序进行）、<strong>全能性<\/strong>（细胞核具有全能性）、在一定条件下可<strong>去分化或转分化<\/strong>。"}, {"t": "p", "c": "（4）意义：① 是个体发育（胚胎发育、器官形成）的基础；② 使细胞功能特化、分工合作，提高多细胞生物的整体效率；③ 分化异常与畸形、肿瘤发生相关（如分化受阻、去分化）；④ 为干细胞、细胞重编程（iPS）与再生医学提供理论基础。"}], "trap": "填空联动：发育中通过细胞增殖增加细胞数目，通过细胞分化增加细胞类型；分化关键在于组织特异性蛋白的合成，实质是基因选择性表达；保持不变的通常只有细胞核的全套遗传信息。"}, {"num": 21, "title": "简述成熟促进因子（MPF）的主要成分、功能。", "cat": "增殖与分裂", "mnemonic": "Cdk1（催化，恒定）＋ Cyclin B（调节，G2 积累 M 峰）；推动 G2→M：破核膜、凝染色、装纺锤体、散细胞器", "outline": ["<strong>成分（异二聚体蛋白激酶）<\/strong>：催化亚基 <strong>Cdk1<\/strong>（p34cdc2，含 PSTAIRE 序列，Ser/Thr 激酶，浓度恒定）＋ 调节亚基 <strong>周期蛋白 B（Cyclin B）<\/strong>（G2 期积累、M 期达峰、后期降解）。", "<strong>活性调节<\/strong>：Wee1/Myt1 磷酸化 Thr14/Tyr15 抑制 → Cdc25 磷酸酶去除抑制性磷酸化 ＋ CAK 磷酸化 Thr161 → MPF 激活；M 期后期 APC/C 使 Cyclin B 泛素化降解 → MPF 失活。", "<strong>功能（推动 G2→M，即 M 期启动）<\/strong>：①促 G2 进入 M（最初在卵母细胞成熟中发现，故又称 M 期促进因子）②磷酸化核纤层蛋白 → 核纤层解聚、核膜崩解 ③磷酸化组蛋白 H1、H3 及凝缩蛋白 → 染色质凝缩 ④磷酸化微管结合蛋白和中心体蛋白 → 纺锤体形成 ⑤磷酸化高尔基体、内质网膜蛋白 → 细胞器解聚便于分配。"], "body": [{"t": "p", "c": "（1）主要成分：MPF 是一种异二聚体蛋白激酶（成熟促进因子 / M 期促进因子）：① <strong>催化亚基：Cdk1<\/strong>（又称 p34cdc2 激酶，含 PSTAIRE 序列），为丝氨酸/苏氨酸蛋白激酶，浓度在细胞周期中相对恒定；② <strong>调节亚基：周期蛋白 B（Cyclin B）<\/strong>，浓度在 G2 期逐渐积累、M 期达到高峰，M 期后期被泛素化降解。"}, {"t": "p", "c": "（2）活性的调节：Cyclin B 与 Cdk1 结合形成复合物；Wee1/Myt1 激酶磷酸化 Cdk1 的 Thr14、Tyr15 而抑制其活性，Cdc25 磷酸酶去除这两个抑制性磷酸化、CAK 磷酸化 Thr161 后 MPF 被激活；M 期后期 APC/C 使 Cyclin B 泛素化降解，MPF 失活，细胞退出 M 期。"}, {"t": "p", "c": "（3）功能：① 促进 G2 期细胞进入 M 期（MPF 最初在未成熟卵母细胞成熟中发现，又称 M 期促进因子）；② 磷酸化核纤层蛋白，使核纤层解聚、核膜崩解；③ 磷酸化组蛋白 H1、H3 及凝缩蛋白，促进染色质凝缩；④ 磷酸化微管结合蛋白和中心体蛋白，促进纺锤体形成；⑤ 磷酸化高尔基体、内质网等膜相关蛋白，使细胞器解聚，便于在分裂时分配给子细胞。"}], "trap": "选择题坑：周期蛋白与 CDK 结合后“不一定”立刻有激酶活性，还必须依赖特定位点的磷酸化/去磷酸化状态（CDK 调控三要素：结合周期蛋白＋磷酸化状态）。MPF 调控的是 G2→M 转换，不是 G1→S。"}, {"num": 22, "title": "简述奢侈基因的概念及其在细胞分化过程中功能特点。", "cat": "分化与衰老", "mnemonic": "概念同名词11；五大特点：组织时空特异、定特化表型、非生存必需、受多层调控、程序开关可记忆", "outline": ["<strong>概念<\/strong>：组织特异性基因；特定细胞类型/发育阶段表达；非基本生存必需；产物赋予特殊形态与功能（珠蛋白、胰岛素、角蛋白基因）。", "<strong>五大功能特点<\/strong>：", "① 表达具严格的组织特异性和时空特异性，与分化状态一致；", "② 产物决定细胞的特化表型（多为特化结构蛋白或功能蛋白）；", "③ 对细胞基本生存非必需，是细胞分化的分子标志（区别于管家基因）；", "④ 表达受严格调控（特异性启动子/增强子、转录因子组合调控、DNA 甲基化、组蛋白修饰、染色质重塑、非编码 RNA）；", "⑤ 程序化开启或关闭并可稳定遗传（细胞记忆）；去分化、iPS 重编程或肿瘤中可被重新抑制或异常激活。"], "body": [{"t": "p", "c": "（1）概念：奢侈基因又称<strong>组织特异性基因<\/strong>，指只在特定类型（或特定发育时期）的细胞中表达、对维持细胞基本生命活动并非必需、其产物赋予细胞特殊形态结构与功能的基因，如红细胞中的珠蛋白基因、胰岛 B 细胞中的胰岛素基因、表皮细胞的角蛋白基因等。"}, {"t": "p", "c": "（2）在细胞分化中的功能特点：① 表达具有严格的<strong>组织特异性和时空特异性<\/strong>，只在特定细胞、特定发育阶段表达，与细胞分化状态一致；② <strong>产物决定细胞的特化表型<\/strong>：多为细胞特化结构蛋白或功能蛋白，赋予细胞专一功能；③ <strong>对细胞基本生存非必需<\/strong>：其表达是细胞分化的标志，区别于维持基本生存的管家基因；④ <strong>表达受严格调控<\/strong>：受组织特异性启动子/增强子、转录因子组合调控，以及 DNA 甲基化、组蛋白修饰、染色质重塑和非编码 RNA 等表观遗传机制控制；⑤ 分化过程中<strong>程序化地开启或关闭，并可稳定遗传（细胞记忆）<\/strong>；在去分化、细胞重编程（iPS 细胞）或肿瘤发生中可被重新抑制或异常激活。"}], "trap": "答题结构与第 20 题（细胞分化本质）互相呼应：先写概念 4 要素，再按“特异性—定表型—非必需—严调控—可记忆”五条展开，条理清晰易拿满分。"}, {"num": 23, "title": "试述细胞衰老时形态学特征。", "cat": "分化与衰老", "mnemonic": "按部位背：整体（体内小体外大）、核（内折固缩边凝）、质（脂褐素＋SA-β-gal）、器（线粒体肿、溶酶体大）、膜（流动低）、功能（代谢降 ROS 升）", "outline": ["<strong>① 细胞整体<\/strong>：体内衰老细胞体积变小皱缩；体外培养成纤维细胞体积增大、扁平、突起多、排列疏松，分裂能力下降（Hayflick 界限）。", "<strong>② 细胞核<\/strong>：核膜内折凹陷分叶、核固缩、染色质凝集；核仁变大或解体，lamin B1 减少，端粒缩短。", "<strong>③ 细胞质<\/strong>：浓缩、脂褐素（残余体）沉积、空泡增多；SA-β-gal（衰老相关 β-半乳糖苷酶）活性升高。", "<strong>④ 细胞器<\/strong>：线粒体减少、肿胀、嵴紊乱空泡化；内质网减少扩张；高尔基体减少；溶酶体增多增大（残余体多）；自噬下降。", "<strong>⑤ 膜表面与⑥功能<\/strong>：膜流动性降低、微绒毛减少变短、糖被改变；代谢率下降、蛋白合成减少、抗氧化酶活性降低 ROS 增多、分泌 SASP 因子。"], "body": [{"t": "p", "c": "（1）细胞整体：体内衰老细胞<strong>体积变小、皱缩<\/strong>；体外培养的衰老细胞（如成纤维细胞）<strong>体积增大、扁平<\/strong>，失去原有形态，突起增多，排列疏松，分裂能力下降（海弗利克界限，Hayflick limit）。"}, {"t": "p", "c": "（2）细胞核：<strong>核膜内折、凹陷甚至分叶；核固缩，染色质凝集<\/strong>；核仁变大或解体，核纤层蛋白（lamin B1）减少；DNA 损伤灶增多，端粒缩短。"}, {"t": "p", "c": "（3）细胞质：细胞质浓缩，胞质内<strong>脂褐素<\/strong>（残余体）等色素颗粒沉积，空泡增多；<strong>衰老相关 β-半乳糖苷酶（SA-β-gal）活性升高<\/strong>（常用衰老检测指标）。"}, {"t": "p", "c": "（4）细胞器：<strong>线粒体数量减少、肿胀、嵴排列紊乱甚至空泡化<\/strong>，mtDNA 缺失；内质网减少、扩张；高尔基体减少；<strong>溶酶体增多、体积增大<\/strong>，残余体增多；自噬能力下降。"}, {"t": "p", "c": "（5）细胞膜与表面：膜流动性降低，微绒毛减少、变短或形态不规则，糖被改变。（6）功能改变：代谢率下降，蛋白质合成减少，抗氧化酶活性降低而 ROS 增多，分泌衰老相关分泌表型（SASP）因子。"}], "trap": "选择题坑：“脂褐素减少”不是衰老特征，衰老时脂褐素是增多的！膜脂变化是“磷脂含量下降、胆固醇含量上升”（所以膜流动性降低）。体内衰老细胞体积变小 vs 体外培养变大扁平，别答成一样。"}, {"num": 24, "title": "生活中有很多人长期熬夜、不规律作息常导致疲劳、发胖甚至代谢异常。请从线粒体功能、活性氧（ROS）、细胞凋亡等角度分析其细胞生物学机制，并提出合理建议。", "cat": "综合分析", "mnemonic": "总链条：节律紊乱 → 线粒体功能障碍（ATP↓）→ ROS↑氧化应激 → 线粒体途径凋亡＋β细胞受损/胰岛素抵抗 → 发胖代谢病 → 建议（睡、光、食、动）", "outline": ["<strong>① 昼夜节律紊乱致线粒体障碍<\/strong>：下丘脑视交叉上核主时钟＋外周钟基因（CLOCK、BMAL1、PER、CRY）失调 → PGC-1α 介导线粒体生物发生减少、嵴受损、融合分裂（Mfn1/2、Drp1）与线粒体自噬（PINK1-Parkin）异常 → 复合体Ⅰ/Ⅲ电子漏增加、ATP 合成↓ → 疲劳。", "<strong>② ROS 增多与氧化应激<\/strong>：电子漏出使 O₂ 单电子还原生成超氧阴离子 → H₂O₂、羟自由基；抗氧化系统（SOD、CAT、GSH-Px、GSH）活性下降 → 脂质过氧化、蛋白质氧化、mtDNA 损伤（无组蛋白保护、修复弱）形成“ROS 诱导 ROS”恶性循环；IRS-1/PI3K/Akt 通路异常 → 胰岛素抵抗、血糖血脂升高。", "<strong>③ 细胞凋亡与代谢细胞损伤<\/strong>：p53 激活 → Bax/Bak↑、Bcl-2↓ → 线粒体外膜通透化（mPTP 开放、膜电位下降）→ 细胞色素 c 释放 → 与 Apaf-1、caspase-9 形成凋亡小体 → 激活 caspase-9 → caspase-3/7 → 内源性凋亡（外源 Fas/FasL、TNF-α → caspase-8）。胰岛 β 细胞抗氧化能力弱、对 ROS 极敏感 → 凋亡 → 胰岛素分泌不足。", "<strong>④ 发胖与代谢异常其他机制<\/strong>：皮质醇、饥饿素（ghrelin）↑，瘦素（leptin）↓ → 食欲亢进偏好糖脂；HPA 轴与交感神经紊乱 → 内脏脂肪堆积；脂肪巨噬细胞浸润、TNF-α/IL-6↑ → 慢性低度炎症加重胰岛素抵抗。", "<strong>⑤ 合理建议（能落地）<\/strong>：规律作息 7–9 h 尽量 23 点前睡；白天自然光、夜间少蓝光；三餐规律少夜宵、少高糖脂多全谷蔬果；每周 ≥150 min 中等强度有氧（促线粒体生物发生与自噬）；戒烟限酒减压；定期查血糖血脂血压体重。"], "body": [{"t": "p", "c": "（1）昼夜节律紊乱导致线粒体功能障碍：人体昼夜节律受下丘脑视交叉上核主时钟与外周细胞时钟基因（CLOCK、BMAL1、PER、CRY 等）调控，钟基因直接调控线粒体生物发生（PGC-1α）、氧化磷酸化基因、线粒体融合与分裂（Mfn1/2、Drp1）及线粒体自噬（PINK1-Parkin 途径）。长期熬夜使节律紊乱，线粒体生物发生减少、嵴结构受损、复合体Ⅰ和Ⅲ电子漏出增加、ATP 合成效率下降，导致疲劳乏力。"}, {"t": "p", "c": "（2）ROS 生成增多与氧化应激：线粒体是细胞内 ROS 的主要来源，呼吸链电子漏出使 O₂ 单电子还原生成超氧阴离子，进而生成 H₂O₂、羟自由基等。熬夜使抗氧化系统（SOD、CAT、GSH-Px、谷胱甘肽）活性下降，ROS 产生超过清除能力引起氧化应激：脂质过氧化破坏膜结构，蛋白质氧化失活，mtDNA 氧化损伤（mtDNA 缺乏组蛋白保护、修复能力弱）进一步损伤呼吸链，形成“ROS 诱导 ROS”恶性循环；同时胰岛素信号通路（IRS-1/PI3K/Akt）磷酸化异常引起胰岛素抵抗，血糖、血脂升高。"}, {"t": "p", "c": "（3）细胞凋亡与代谢相关细胞损伤：氧化应激和 DNA 损伤激活 p53，上调 Bax/Bak、拮抗 Bcl-2，使线粒体外膜通透性增加、膜电位下降、mPTP 开放，细胞色素 c 释放入胞质，与 Apaf-1、caspase-9 组装成凋亡小体（ apoptosome ），依次激活 caspase-9 和 caspase-3/7，引起内源性线粒体途径凋亡；死亡受体（Fas/FasL、TNF-α）可经 caspase-8 启动外源性途径。胰岛 β 细胞抗氧化酶表达低、对 ROS 高度敏感，氧化应激使其凋亡、功能减退，导致胰岛素分泌不足。"}, {"t": "p", "c": "（4）发胖与代谢异常的其他机制：睡眠不足使皮质醇、生长素/饥饿素（ghrelin）升高而瘦素（leptin）下降，食欲增加、偏好高糖高脂食物；HPA 轴与交感神经紊乱使脂肪代谢失衡、内脏脂肪堆积；脂肪组织巨噬细胞浸润、TNF-α 与 IL-6 升高引起慢性低度炎症，加重胰岛素抵抗；线粒体自噬不足使受损线粒体堆积。"}, {"t": "p", "c": "（5）合理建议：① 规律作息：固定起床入睡时间，成年人保证 7–9 h 睡眠，尽量 23 点前入睡，避免周末大幅补觉；② 改善光照与睡眠环境：白天多接触自然光，夜间减少手机蓝光，睡前避免咖啡因和剧烈运动；③ 合理饮食：三餐规律、少吃夜宵，控制高糖高脂，增加蔬果与全谷物；④ 规律运动：每周 150 min 以上中等强度有氧运动，促进线粒体生物发生和自噬，提高抗氧化酶活性；⑤ 戒烟限酒、减轻精神压力；⑥ 定期体检监测血糖、血脂、血压和体重。"}], "trap": "这种材料分析题阅卷看“角度关键词是否齐全＋逻辑链是否闭环”。背熟“CLOCK/BMAL1 → PGC-1α/复合体ⅠⅢ → ROS/SOD → p53/Bax·Bcl-2 → 细胞色素 c/Apaf-1/caspase-9 → 3/7”这条主线，再加上 ghrelin/leptin 激素变化，就能稳拿高分。"}], "fills": [{"group": "（一）总论、膜与运输", "items": [["最早发现并命名细胞的人与著作：____，1665 年《____》；他看到的实际是____。", "R. Hooke（罗伯特·虎克）；《显微图谱》；植物死亡细胞的细胞壁。"], ["1674 年 ____ 观察到精子、细菌等活细胞；最小最简单的原核细胞是 ____。", "Leeuwenhoek（列文虎克）；支原体。"], ["分辨率（两点间最小距离）：肉眼约 ____，光镜约 ____，电镜约 ____。", "0.2 mm；0.2 μm；0.2 nm。"], ["膜脂三种类型：____、____、____；膜脂最基本的热运动是 ____。", "磷脂、糖脂、胆固醇；沿膜平面的侧向扩散（侧向运动）。"], ["Na⁺-K⁺ 泵每消耗 1 分子 ATP，泵出 ____ 个 Na⁺，泵入 ____ 个 K⁺；钠钾泵与钙泵均具 ____ 酶活性。", "3；2；ATP。"], ["离子通道按激活信号分为 ____、____、____ 三种。", "电压门控、配体门控、应力门控。"], ["细胞连接三大类：封闭连接（如紧密连接）、锚定连接（与微丝连：____；与中间丝连：____）、通讯连接（____、____、胞间连丝）。", "黏着带/黏着斑；桥粒/半桥粒；间隙连接、化学突触。"], ["不依赖 Ca²⁺ 的细胞黏附分子是 ____ 家族；机械连接最强、表皮细胞中最丰富的是 ____。", "免疫球蛋白超家族；桥粒。"], ["简单扩散中按扩散速度由快到慢：乙醇、硝酸钠、甘油、葡萄糖的排序为 ____。", "乙醇 ＞ 甘油 ＞ 葡萄糖 ＞ 硝酸钠（无机盐离子最慢）。"]]}, {"group": "（二）内膜系统与蛋白质修饰", "items": [["蛋白质糖基化：N-连接糖基化发生在 ____，连接在 ____ 氨基酸残基上；O-连接糖基化主要在 ____。", "糙面（粗面）内质网；天冬酰胺（Asn）；高尔基体。"], ["分泌蛋白定位靠 N 端 ____ 序列，需 ____（SRP）识别；内质网驻留蛋白 C 端返回信号是 ____。", "信号肽；信号识别颗粒；KDEL 序列。"], ["细胞器标志酶：高尔基体 ____，溶酶体 ____，过氧化物酶体 ____；线粒体内膜 ____、基质 ____。", "糖基转移酶；酸性磷酸酶；过氧化氢酶；细胞色素（c）氧化酶；柠檬酸合成酶。"], ["水解酶选择性进入溶酶体依靠 ____ 标志；过氧化物酶体内常可见 ____ 结构。", "M6P（甘露糖-6-磷酸）；晶状核心（类核体）。"], ["微管特异药物：促解聚 ____、____，稳定微管 ____；微丝破坏药 ____，稳定药 ____。", "秋水仙素、长春花碱；紫杉醇；细胞松弛素；鬼笔环肽。"], ["肌肉收缩粗肌丝主成分 ____（具 ATP 酶活性），细肌丝三种蛋白 ____、____、____。", "肌球蛋白；肌动蛋白、原肌球蛋白、肌钙蛋白。"]]}, {"group": "（三）线粒体、叶绿体与细胞核", "items": [["呼吸链四种复合物：Ⅰ ____，Ⅱ ____（只传电子不泵质子），Ⅲ ____，Ⅳ ____。", "NADH 脱氢酶；琥珀酸脱氢酶；细胞色素 c 还原酶；细胞色素（c）氧化酶。"], ["电子传递方向按氧化还原电位 ____ 传递；叶绿体光反应在 ____，暗反应（卡尔文循环）在 ____。", "由低到高；类囊体膜；叶绿体基质。"], ["叶绿体类囊体分 ____ 和 ____；PSⅡ 电子供体是 ____，PSⅠ 电子供体是 ____。", "基粒类囊体、基质类囊体；水（H₂O）；质体蓝素（PC）。"], ["真核细胞核由 ____、____、____、____ 和 ____ 五部分组成。", "核被膜、核仁、染色质、核基质、核纤层。"], ["核仁超微结构：____、____（电镜下电子密度最高）、____；除 ____ 外 rDNA 均定位于核仁组织区（NOR）。", "纤维中心（FC）、致密纤维组分（DFC）、颗粒组分（GC）；5S rDNA。"], ["染色体 DNA 三个关键序列：____、____、____；着丝粒三个结构域中主体是 ____。", "复制起点、着丝粒、端粒；中央结构域。"], ["催化 mRNA 合成的酶是 ____；催化 tRNA 和 5S rRNA 合成的是 ____；进化最保守的组蛋白是 ____。", "RNA 聚合酶Ⅱ；RNA 聚合酶Ⅲ；H4。"], ["端粒酶本质是 ____ 复合物，具有 ____ 活性；普通体细胞中端粒随分裂 ____（缩短/延长）。", "核糖核蛋白；逆转录酶；缩短（每分裂一次缩短一部分）。"]]}, {"group": "（四）信号转导、细胞周期、分化与凋亡", "items": [["细胞表面受体三大类：____、____、____；甾类激素受体属于 ____ 受体。", "离子通道偶联受体、G 蛋白偶联受体、酶联受体；细胞内（核/胞质）。"], ["G 蛋白活化形式是 ____；在信号传递中起 ____ 作用；异三聚体 G 蛋白解离后产生活性片段与亚基。", "Gα-GTP；分子开关；α 亚基与 βγ 二聚体。"], ["转录调控两要素：____（启动子、增强子、沉默子，化学本质为 DNA）与 ____（化学本质为蛋白质）。", "顺式作用元件；反式作用因子（转录因子）。"], ["构成纺锤体的三类微管：____、____、____；所有染色体排列在 ____ 上标志进入中期。", "动粒微管、极微管、星体微管；赤道板。"], ["细胞周期长短差别主要在 ____ 期；DNA 复制发生在 ____ 期；合成大量 RNA 与蛋白质主要在 ____ 期。", "G1；S；G1。"], ["CDK 是一种蛋白激酶，必须与 ____ 结合才具活性，且受磷酸化状态调控。", "周期蛋白（Cyclin）。"], ["细胞凋亡 DNA 断裂发生在 ____，产生 ____ bp 整倍数的片段；内源性凋亡以 ____ 为核心。", "核小体连接区；180–200；线粒体。"], ["诱导细胞凋亡的因子分 ____ 和 ____ 两类；凋亡小体形成伴随细胞膜 ____（完整/破裂）。", "生理性诱导因子、病理性诱导因子；完整。"]]}], "judges": [{"s": "生物膜是围绕在细胞最外层、由脂质和蛋白质组成的膜结构。", "ans": false, "why": "错。生物膜是细胞内所有膜结构（单位膜）的总称，包括质膜和细胞内膜，不只是细胞最外层的膜。"}, {"s": "细胞是生命活动的基本功能单位，也是生命的唯一表现形式。", "ans": false, "why": "错。病毒没有细胞结构（但仍具生命特征），故细胞并非生命的唯一表现形式。"}, {"s": "膜蛋白在脂双层内可以进行自由的翻转（跨层翻转）运动，脂双层膜脂也都是对称分布的。", "ans": false, "why": "错。膜蛋白一般不翻转、具有明确方向性；膜脂、膜蛋白、糖类在内外层均呈不对称分布。"}, {"s": "协同运输就是协助扩散。", "ans": false, "why": "错。协同运输逆浓度梯度、消耗离子梯度势能，属于继发性主动运输；协助扩散顺梯度不耗能。"}, {"s": "间隙连接可允许分子量小于约 1000 的小分子代谢物与信号分子通过。", "ans": true, "why": "对。间隙连接是通讯连接，通透孔径约允许 &lt;1000 Da 的小分子（如 cAMP、离子、代谢物）通过。"}, {"s": "细胞中所有蛋白质的合成都起始于细胞质基质，有些合成开始后转移到内质网上继续进行。", "ans": true, "why": "对。胞质游离核糖体起始翻译，具信号肽的蛋白质经 SRP 引导转至糙面内质网进行共翻译转运。"}, {"s": "ARF 蛋白是 COPⅡ 有被膜泡的衣被召集 GTP 酶。", "ans": false, "why": "错。ARF 对应 COPⅠ（高尔基体→内质网逆向运输）；COPⅡ 对应 Sar1。"}, {"s": "在膜泡运输中，驱动蛋白（kinesin）运输货物沿微管从正极趋向负极。", "ans": false, "why": "错。驱动蛋白一般向微管正极（+）运输（向外/向末梢），动力蛋白（dynein）向负极（−）运输。"}, {"s": "微丝、微管和中间纤维装配过程中都存在踏车行为。", "ans": false, "why": "错。中间纤维无极性，无典型踏车行为；踏车行为只见于有极性的微管和微丝。"}, {"s": "紫杉醇能促进微管装配，因此对正常细胞是有利的。", "ans": false, "why": "错。紫杉醇虽稳定微管促进装配，但抑制解聚使纺锤体失去动态性、阻断有丝分裂，属于抗癌药而非“对细胞有利”。"}, {"s": "具有破坏微丝结构的特异性药物是细胞松弛素。", "ans": true, "why": "对。细胞松弛素（如细胞松弛素B）结合微丝末端阻止聚合破坏微丝；鬼笔环肽则稳定微丝。"}, {"s": "由于线粒体和叶绿体的绝大多数蛋白质由自身基因组编码，故称半自主性细胞器。", "ans": false, "why": "错。恰好相反：90% 以上蛋白质由核基因编码，少数（如人 mtDNA 仅 13 种）由自身基因组编码。"}, {"s": "线粒体内膜上各类电子传递复合物按照氧化还原电位由高向低排列传递电子。", "ans": false, "why": "错。电子按氧化还原电位由低到高（自由能降低方向）传递，最终传给高电位的 O₂。"}, {"s": "卡尔文循环发生在叶绿体的类囊体膜上。", "ans": false, "why": "错。卡尔文循环（暗反应/碳同化）发生在叶绿体基质；类囊体膜上进行光反应。"}, {"s": "核仁是 rRNA 合成、加工和核糖体亚基组装的场所。", "ans": true, "why": "对。核仁主要功能为 rRNA 转录加工及核糖体大、小亚基的装配（注意：亚基最后在细胞质结合为完整核糖体）。"}, {"s": "常染色质的所有基因都有转录活性；所有真核细胞都有细胞核。", "ans": false, "why": "错。常染色质并非全部基因都活跃转录；某些真核细胞无核（如哺乳动物成熟红细胞）。"}, {"s": "在减数分裂前期Ⅰ的偶线期，染色体去凝集形成巨大的灯刷染色体。", "ans": false, "why": "错。灯刷染色体出现在减数分裂Ⅰ前期Ⅰ的双线期（典型于两栖类卵母细胞）；偶线期是同源染色体开始联会。"}, {"s": "有丝分裂和减数分裂期间，染色体都要进行联会配对，才能进行均等分配。", "ans": false, "why": "错。联会配对是减数分裂Ⅰ前期Ⅰ的特征，有丝分裂不发生同源染色体联会。"}, {"s": "植物细胞和动物细胞的中心体里都有两个中心粒。", "ans": false, "why": "错。高等植物细胞通常没有中心体（也无中心粒），细胞分裂时直接由两极组织微管形成纺锤体。"}, {"s": "cAMP 作为第二信使，可直接激活蛋白激酶 C（PKC）。", "ans": false, "why": "错。cAMP 激活 PKA；DAG（配合 Ca²⁺）激活 PKC；cGMP 激活 PKG。"}, {"s": "在 G 蛋白偶联受体被激活后，异三聚体 G 蛋白解离成 α、β、γ 三个游离亚基独立传递信号。", "ans": false, "why": "错。解离为 Gα-GTP 单体与 Gβγ 二聚体两部分（不是三个完全游离的亚基），活化信号主要由 Gα-GTP（及部分 Gβγ）传递。"}, {"s": "顺式作用元件和反式作用因子都是蛋白质。", "ans": false, "why": "错。顺式作用元件是 DNA 序列（启动子、增强子、沉默子等）；反式作用因子才是蛋白质（转录因子）。"}, {"s": "一旦细胞接受了分化决定，其在发育中的分化方向仍可以随时随意改变。", "ans": false, "why": "错。细胞决定通常具有稳定性，先于可识别的分化表型出现且不易中途改变（仅在特殊实验重编程等条件下可逆）。"}, {"s": "细胞坏死往往会引起炎症，而细胞凋亡通常不引起炎症，根本原因是凋亡细胞膜保持完整、内容物不泄漏。", "ans": true, "why": "对。凋亡形成凋亡小体被吞噬、膜不破裂；坏死细胞膜破裂、内容物外溢引发炎症。"}], "extraTables": {"vesicle": {"caption": "附表 4-1　三种包被运输膜泡对比（内膜系统必背补充）", "headers": ["膜泡类型", "召集 GTP 酶", "运输方向（核心考点）", "功能"], "widths": [18, 16, 38, 28], "rows": [["COPⅡ 有被小泡", "Sar1", "内质网 → 高尔基体（顺向运输）", "把新合成蛋白与脂质从内质网运往高尔基体"], ["COPⅠ 有被小泡", "ARF", "高尔基体 → 内质网（逆向回收）；高尔基体内部逆向转运", "回收内质网驻留蛋白（识别 C 端 KDEL 信号）与膜脂"], ["网格蛋白包被膜泡", "—（接头蛋白 AP）", "高尔基体 TGN → 胞内体/溶酶体；质膜 → 胞内体（胞吞）", "受体介导的胞吞（如 LDL 进入细胞）；分选水解酶（M6P）"]]}, "signal": {"caption": "附表 4-2　G 蛋白偶联受体（GPCR）相关三条经典信号通路速记", "headers": ["通路名称", "膜上效应酶", "第二信使", "激活的蛋白激酶", "关键备注"], "widths": [20, 20, 16, 18, 26], "rows": [["cAMP 信号通路", "腺苷酸环化酶（AC）", "cAMP（ATP 生成）", "PKA（蛋白激酶 A）", "G 蛋白活化形式为 Gα-GTP；信号级联放大"], ["磷脂酰肌醇通路（IP₃/DAG）", "磷脂酶 C（PLC）", "IP₃ 和 DAG（由 PIP₂ 分解产生）", "PKC（受 DAG 和 Ca²⁺ 激活）；IP₃ 促胞内 Ca²⁺ 释放", "双信使分工：IP₃ 管钙动员，DAG 管激酶激活"], ["NO / cGMP 通路", "可溶性鸟苷酸环化酶（GC）", "cGMP（GTP 生成）", "PKG（蛋白激酶 G）", "NO 由 L-精氨酸经 NO 合酶生成；舒张血管平滑肌（缓解心绞痛）"]]}, "receptor": {"caption": "附表 4-3　细胞表面受体三大类与作用特点", "headers": ["受体类型", "本质与激活方式", "特点"], "widths": [24, 36, 40], "rows": [["离子通道偶联受体", "通道蛋白本身；亲水性配体结合后通道开放", "跨膜信号转换不耗能；对配体和通透离子均有选择性"], ["G 蛋白偶联受体（GPCR）", "七次跨膜糖蛋白，激活异三聚体 G 蛋白", "解离为 Gα-GTP（活化）与 Gβγ；介导 cAMP 与 IP₃/DAG 通路"], ["酶联受体", "酪氨酸蛋白激酶受体（本身具酶活性）等", "注意：“与酪氨酸蛋白激酶联系的受体”本身不具酶活性"]]}}};
+
+const LS_KEY = "cellbio_bj_v1";
+const memoryFallback = {};
+function loadStore() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }
+  catch(e) { return memoryFallback.store || {}; }
+}
+function saveStore() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(store)); }
+  catch(e) { memoryFallback.store = store; }
+}
+let store = loadStore();
+if (!store.status) store.status = {};
+if (!store.judge) store.judge = {};
+if (!store.settings) store.settings = {};
+
+const ALL_ITEMS = [
+  ...DATA.terms.map(t => ({
+    id: "t" + t.num, kind: "term", num: t.num, title: t.title, en: t.en, cat: t.cat,
+    mnemonic: t.mnemonic, brief: t.brief, trap: t.trap, points: t.points || []
+  })),
+  ...DATA.questions.map(q => ({
+    id: "q" + q.num, kind: "q", num: q.num, title: q.title, en: "", cat: q.cat,
+    mnemonic: q.mnemonic, outline: q.outline, body: q.body, trap: q.trap
+  }))
+];
+const ITEM_MAP = Object.fromEntries(ALL_ITEMS.map(x => [x.id, x]));
+
+const STATUS_LABEL = {0: "未标记", 1: "不认识", 2: "模糊", 3: "掌握", 4: "熟练"};
+function getStatus(id) { return store.status[id] || 0; }
+function setStatus(id, s) {
+  if (getStatus(id) === s) delete store.status[id];
+  else store.status[id] = s;
+  saveStore(); updateTopStats(); renderSidebar();
+  document.querySelectorAll('[data-card-id="' + id + '"]').forEach(cardEl => {
+    cardEl.querySelectorAll('.status-btns button').forEach(b => b.classList.toggle('active', +b.dataset.st === getStatus(id)));
+  });
+}
+function updateTopStats() {
+  const done = ALL_ITEMS.filter(x => getStatus(x.id) > 0).length;
+  const master = ALL_ITEMS.filter(x => getStatus(x.id) >= 3).length;
+  document.getElementById("statDone").textContent = done + "/" + ALL_ITEMS.length;
+  const pct = Math.round(master / ALL_ITEMS.length * 100);
+  document.getElementById("statMaster").textContent = pct + "%";
+  document.getElementById("masterBar").style.width = pct + "%";
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function statusBtnsHtml(id) {
+  const cur = getStatus(id);
+  const arr = [[1, "不认识"], [2, "模糊"], [3, "掌握"], [4, "熟练"]];
+  return '<div class="status-btns">' + arr.map(([v, t]) =>
+    `<button class="st${v}${cur===v?' active':''}" data-st="${v}" data-act="status">${t}</button>`).join("") + "</div>";
+}
+function renderTable(tbl) {
+  const colgroup = "<colgroup>" + tbl.widths.map(w => `<col style="width:${w}%">`).join("") + "</colgroup>";
+  const head = "<thead><tr>" + tbl.headers.map(h => `<th>${escHtml(h)}</th>`).join("") + "</tr></thead>";
+  const rows = tbl.rows.map(r => "<tr>" + r.map(c => `<td>${c}</td>`).join("") + "</tr>").join("");
+  return `<div class="table-wrap"><table class="st-table">${colgroup}<caption>${escHtml(tbl.caption || "")}</caption>${head}<tbody>${rows}</tbody></table></div>`;
+}
+function bodyHtml(blocks) {
+  return blocks.map(b => b.t === "table" ? renderTable(b) : `<p class="ans-p">${b.c}</p>`).join("");
+}
+function briefHtml(x) {
+  if (x.kind === "term") {
+    return `<p class="ans-p">${x.brief}</p>` + (x.points && x.points.length ? `<div style="margin-top:8px;font-size:12.5px;color:var(--muted)">拆解要点：${x.points.map(p => escHtml(p)).join(" ")}</div>` : "");
+  }
+  return (x.outline ? "" : "") + bodyHtml(x.body);
+}
+
+/* ---------- 速记浏览 ---------- */
+let studyState = { mode: "full", filter: "all", search: "", activeId: null };
+function plainText(html) {
+  const d = document.createElement("div"); d.innerHTML = html; return d.textContent || d.innerText || "";
+}
+function getFilteredItems() {
+  const kw = studyState.search.trim().toLowerCase();
+  return ALL_ITEMS.filter(x => {
+    const s = getStatus(x.id);
+    if (studyState.filter === "term" && x.kind !== "term") return false;
+    if (studyState.filter === "q" && x.kind !== "q") return false;
+    if (studyState.filter === "unmarked" && s !== 0) return false;
+    if (studyState.filter === "weak" && !(s === 1 || s === 2)) return false;
+    if (kw) {
+      const hay = (x.num + " " + x.title + " " + (x.en||"") + " " + x.cat + " " + x.mnemonic + " " + (x.brief||"") + " " + (x.outline ? x.outline.join(" ") : "") + " " + (x.trap||"")).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+function renderSidebar() {
+  const list = getFilteredItems();
+  const terms = list.filter(x => x.kind === "term");
+  const qs = list.filter(x => x.kind === "q");
+  const itemHtml = x => {
+    const st = getStatus(x.id);
+    return `<button class="side-item${studyState.activeId===x.id?' active':''}" data-side-id="${x.id}" title="${escHtml(x.title)}">
+      <span class="dot s${st}"></span><span class="side-num">${x.num}.</span><span>${escHtml(x.title)}</span></button>`;
+  };
+  let html = "";
+  if (terms.length) html += `<div class="side-group-label">名词解释（${terms.length}）</div>` + terms.map(itemHtml).join("");
+  if (qs.length) html += `<div class="side-group-label">问答题（${qs.length}）</div>` + qs.map(itemHtml).join("");
+  document.getElementById("sidebarList").innerHTML = html || '<div style="padding:14px;color:var(--muted);font-size:12px">没有匹配的题目</div>';
+  document.getElementById("resultCount").textContent = `当前显示 ${list.length} 条`;
+}
+function cardHtml(x) {
+  const badge = x.kind === "term" ? '<span class="btype">名词解释</span>' : '<span class="btype q">问答题</span>';
+  const outlineHtml = x.kind === "q"
+    ? `<div class="outline-region"><div class="outline-box"><div class="outline-title">背诵骨架（先背这 ${x.outline.length} 点）</div>${x.outline.map(o => `<div class="outline-item">${o}</div>`).join("")}</div></div>`
+    : "";
+  const mnemonicHtml = `<div class="mnemonic"><b class="lbl">${x.kind === "term" ? "记忆钩子：" : "框架口诀："}</b>${x.mnemonic}</div>`;
+  const promptActions = `<div class="prompt-actions">
+    <button class="prompt-btn" data-act="hint">💡 看口诀提示</button>
+    ${x.kind === "q" ? '<button class="prompt-btn" data-act="outline">🧱 看背诵骨架</button>' : ""}
+    <button class="prompt-btn" data-act="ans">✅ 看完整答案</button>
+  </div>`;
+  return `<article class="qcard" id="card-${x.id}" data-card-id="${x.id}">
+    <div class="qcard-head">
+      <div>
+        <div class="badge-row">${badge}<span class="bcat">${escHtml(x.cat)}</span></div>
+        <h3 class="qtitle">${x.num}. ${escHtml(x.title)}${x.en ? `<span class="qen">（${escHtml(x.en)}）</span>` : ""}</h3>
+      </div>
+      ${statusBtnsHtml(x.id)}
+    </div>
+    ${mnemonicHtml}
+    ${outlineHtml}
+    ${promptActions}
+    <div class="ans-region cloze-scope">
+      <div class="ans-label">${x.kind === "term" ? "考场默写版" : "标准参考答案"}</div>
+      ${briefHtml(x)}
+    </div>
+    ${x.trap ? `<div class="trap-box"><b>${x.kind === "term" ? "易错辨析：" : "易错与真题联动："}</b>${x.trap}</div>` : ""}
+  </article>`;
+}
+function renderCards() {
+  const list = getFilteredItems();
+  const box = document.getElementById("cardsContainer");
+  box.innerHTML = list.length ? list.map(cardHtml).join("") : '<div class="empty-tip">没有找到符合条件的题目。<br>换个关键词，或把上方筛选切回“全部”。</div>';
+  if (studyState.mode === "cloze") wrapClozeTargets(box);
+}
+function wrapClozeTargets(root) {
+  root.querySelectorAll(".cloze-scope strong").forEach(st => {
+    if (st.parentElement && st.parentElement.classList.contains("kw-wrap")) return;
+    const span = document.createElement("span");
+    span.className = "kw-wrap";
+    st.parentNode.insertBefore(span, st);
+    span.appendChild(st);
+  });
+}
+
+/* ---------- 闪卡 ---------- */
+let flash = { pool: "all", filter: "all", order: [], idx: 0, flipped: false, hint: false, showFull: false };
+function buildFlashPool(resetOrder) {
+  let arr = ALL_ITEMS.filter(x => {
+    if (flash.pool === "term" && x.kind !== "term") return false;
+    if (flash.pool === "q" && x.kind !== "q") return false;
+    const s = getStatus(x.id);
+    if (flash.filter === "unmarked" && s !== 0) return false;
+    if (flash.filter === "weak" && !(s === 0 || s === 1 || s === 2)) return false;
+    return true;
+  });
+  const ids = arr.map(x => x.id);
+  if (!resetOrder) {
+    const keep = flash.order.filter(id => ids.includes(id));
+    const add = ids.filter(id => !keep.includes(id));
+    flash.order = [...keep, ...add];
+  } else {
+    flash.order = ids;
+  }
+  if (flash.idx >= flash.order.length) flash.idx = Math.max(0, flash.order.length - 1);
+  flash.flipped = false; flash.hint = false; flash.showFull = false;
+  renderFlash();
+}
+function renderFlash() {
+  const total = flash.order.length;
+  document.getElementById("flashPos").textContent = total ? `第 ${flash.idx + 1} / ${total} 张` : "0 / 0";
+  const card = document.getElementById("flashCard");
+  const act = document.getElementById("flashActions");
+  const gr = document.getElementById("flashGrades");
+  if (!total) {
+    card.className = "flash-card";
+    card.innerHTML = '<p class="fc-q">当前筛选下没有卡片</p><p class="fc-tap-tip">可切换上方筛选条件或清空背诵标记后重试</p>';
+    act.innerHTML = ""; gr.innerHTML = ""; return;
+  }
+  const x = ITEM_MAP[flash.order[flash.idx]];
+  const st = getStatus(x.id);
+  document.getElementById("flashStatusTag").textContent = "当前状态：" + STATUS_LABEL[st];
+  card.className = "flash-card" + (flash.flipped ? " is-flipped" : "");
+  if (!flash.flipped) {
+    card.innerHTML = `<div class="fc-front-tag">${x.kind === "term" ? "名词解释 · 正面" : "问答题 · 正面"}</div>
+      <p class="fc-q">${x.num}. ${escHtml(x.title)}${x.en ? `<div style="font-size:15px;font-weight:400;color:var(--muted);margin-top:6px">${escHtml(x.en)}</div>` : ""}</p>
+      <div class="fc-hint-box" onclick="event.stopPropagation()">
+        <button class="btn-ghost" id="btnFlashHint">${flash.hint ? "收起口诀提示" : "💡 给个口诀提示"}</button>
+        ${flash.hint ? `<div class="fc-hint-text">${x.mnemonic}</div>` : ""}
+      </div>
+      <div class="fc-tap-tip">点击卡片或按「空格」翻面核对答案</div>`;
+    act.innerHTML = `<button class="btn-ghost" data-fact="prev">← 上一张</button><button class="btn-primary" data-fact="flip">翻面看答案（空格）</button><button class="btn-ghost" data-fact="next">下一张 →</button>`;
+    gr.innerHTML = "";
+  } else {
+    card.innerHTML = `<div class="fc-back" onclick="event.stopPropagation()">
+      <div class="fc-back-title">${x.num}. ${escHtml(x.title)}（背面 · 标准答案）</div>
+      <div class="mnemonic" style="margin-top:4px;margin-bottom:8px"><b class="lbl">口诀：</b>${x.mnemonic}</div>
+      <div class="fc-scroll cloze-scope">
+        ${x.kind === "q" ? `<div class="outline-box" style="margin-bottom:10px"><div class="outline-title">背诵骨架</div>${x.outline.map(o => `<div class="outline-item">${o}</div>`).join("")}</div>` : ""}
+        <p class="ans-label">${x.kind === "term" ? "考场默写版" : "标准参考答案"}</p>
+        ${x.kind === "term" ? `<p class="ans-p">${x.brief}</p>` : (flash.showFull ? bodyHtml(x.body) : '<p style="color:var(--muted);font-size:13px">点击底部「展开完整标准答案」查看逐句详解与表格。</p>')}
+        ${x.trap ? `<div class="trap-box"><b>易错提醒：</b>${x.trap}</div>` : ""}
+      </div>
+    </div>`;
+    act.innerHTML = `
+      ${x.kind === "q" && !flash.showFull ? '<button class="btn-ghost" data-fact="full">展开完整标准答案（含表格）</button>' : ''}
+      <button class="btn-ghost" data-fact="flipBack">翻回正面（空格）</button>
+      <button class="btn-ghost" data-fact="prev">← 上一张</button><button class="btn-ghost" data-fact="next">下一张 →</button>`;
+    gr.innerHTML = [
+      [1, "不认识", "重来一遍，强化记忆"], [2, "模糊", "有印象但没背全"], [3, "掌握", "能复述主要采分点"], [4, "熟练", "滚瓜烂熟，短期不用再刷"]
+    ].map(([v, t, sub]) => `<button class="grade-btn g${v}" data-grade="${v}">${v} · ${t}<span>${sub}</span></button>`).join("");
+  }
+}
+function gradeFlash(v) {
+  if (!flash.order.length || !flash.flipped) return;
+  const id = flash.order[flash.idx];
+  store.status[id] = v;
+  saveStore(); updateTopStats(); renderSidebar();
+  flash.flipped = false; flash.hint = false; flash.showFull = false;
+  flash.idx = (flash.idx + 1) % flash.order.length;
+  renderFlash();
+}
+
+/* ---------- 随机抽背 ---------- */
+let timerSec = 0, timerInt = null, timerRunning = false;
+function fmtSec(s) { return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
+function drawItems() {
+  const scope = document.getElementById("drawPool").value;
+  const n = parseInt(document.getElementById("drawCount").value, 10);
+  const pool = ALL_ITEMS.filter(x => scope === "mix" || (scope === "term" ? x.kind === "term" : x.kind === "q"));
+  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(n, pool.length));
+  document.getElementById("drawResults").innerHTML = shuffled.map((x, i) => `
+    <div class="draw-item" data-draw-id="${x.id}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div><span class="btype ${x.kind==='q'?'q':''}">第 ${i+1} 题 · ${x.kind==='term'?'名词解释':'问答题'}</span>
+          <div style="font-weight:700;font-size:16px;margin-top:6px">${escHtml(x.title)}${x.en ? '（'+escHtml(x.en)+'）' : ''}</div></div>
+        <div class="status-btns-wrap">${statusBtnsHtml(x.id)}</div>
+      </div>
+      <div class="draw-body" style="display:none;margin-top:12px">
+        <div class="mnemonic"><b class="lbl">口诀：</b>${x.mnemonic}</div>
+        <div class="cloze-scope">${x.kind === "q" ? `<div class="outline-box">${x.outline.map(o => `<div class="outline-item">${o}</div>`).join("")}</div>` : ""}${briefHtml(x)}</div>
+        ${x.trap ? `<div class="trap-box"><b>易错：</b>${x.trap}</div>` : ""}
+      </div>
+      <div style="margin-top:10px"><button class="btn-secondary" data-draw-toggle="${x.id}">翻开核对答案</button></div>
+    </div>`).join("");
+}
+
+/* ---------- 判断闯关 ---------- */
+let judgeState = { order: DATA.judges.map((_, i) => i), pos: 0, wrongOnly: false, modeLabel: "顺序刷题" };
+function currentJudgeIdx() { return judgeState.order[judgeState.pos]; }
+function answeredJudges() {
+  return judgeState.order.filter(i => store.judge[i] !== undefined).length;
+}
+function renderJudge() {
+  const total = judgeState.order.length;
+  const done = judgeState.order.filter(i => store.judge[i] !== undefined);
+  const right = done.filter(i => store.judge[i] === DATA.judges[i].ans).length;
+  document.getElementById("jDone").textContent = done.length;
+  document.getElementById("jTotal").textContent = total;
+  document.getElementById("jRight").textContent = right;
+  document.getElementById("jRate").textContent = done.length ? Math.round(right/done.length*100) + "%" : "—";
+  const box = document.getElementById("judgeBox");
+  if (!total) {
+    box.innerHTML = '<div class="empty-tip">太棒了！当前没有错题。<br><button class="btn-primary" onclick="judgeSetMode(false)">返回顺序刷题</button></div>';
+  } else {
+    const i = currentJudgeIdx();
+    const j = DATA.judges[i];
+    const chosen = store.judge[i];
+    const answered = chosen !== undefined;
+    const clsTrue = !answered ? "" : (j.ans ? "correct" : (chosen === true ? "wrong" : ""));
+    const clsFalse = !answered ? "" : (!j.ans ? "correct" : (chosen === false ? "wrong" : ""));
+    const ok = answered && chosen === j.ans;
+    box.innerHTML = `
+      <div style="font-size:13px;color:var(--muted)">第 ${judgeState.pos + 1} / ${total} 题 · 原题库第 ${i+1} 题 ${answered ? (ok ? '（回答正确 ✓）' : '（回答错误 ✗）') : ''}</div>
+      <div class="judge-stem">${j.s}</div>
+      <div class="judge-choices">
+        <button class="judge-choice ${clsTrue}" data-jchoice="true" ${answered ? "disabled" : ""}>√ 正确</button>
+        <button class="judge-choice ${clsFalse}" data-jchoice="false" ${answered ? "disabled" : ""}>× 错误</button>
+      </div>
+      ${answered ? `<div class="judge-explain ${ok?'ok':'no'}"><div style="font-weight:700;margin-bottom:4px">${ok ? "✓ 回答正确" : "✗ 回答错误（正确答案：" + (j.ans ? "正确 √" : "错误 ×") + "）"}</div>${j.why}</div>` : ""}
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-primary" data-jact="next" ${!answered ? "style='opacity:.5'" : ""}>下一题 →</button>
+        ${answered ? '<button class="btn-ghost" data-jact="redo">重答本题</button>' : ''}
+      </div>`;
+  }
+  document.getElementById("judgeDots").innerHTML = judgeState.order.map((origIdx, pos) => {
+    const c = store.judge[origIdx];
+    const cls = c === undefined ? "" : (c === DATA.judges[origIdx].ans ? "r" : "w");
+    return `<button class="judge-dot ${cls}${pos===judgeState.pos?' cur':''}" data-jdot="${pos}" title="第 ${pos+1} 题">${pos+1}</button>`;
+  }).join("");
+}
+function judgeSetMode(wrongOnly) {
+  judgeState.wrongOnly = wrongOnly;
+  const orig = DATA.judges.map((_, i) => i);
+  const pool = wrongOnly ? orig.filter(i => {
+    const c = store.judge[i]; return c !== undefined && c !== DATA.judges[i].ans;
+  }) : orig;
+  judgeState.order = pool;
+  judgeState.pos = 0;
+  renderJudge();
+}
+function judgeNext() {
+  if (!judgeState.order.length) return;
+  if (judgeState.pos < judgeState.order.length - 1) judgeState.pos++;
+  else { alert("已到最后！可以点击右上角“重新开始”或“只刷错题”继续。"); return; }
+  renderJudge();
+}
+
+/* ---------- 填空 ---------- */
+let fillCovered = true;
+function renderFill() {
+  const kw = (document.getElementById("fillSearch").value || "").trim().toLowerCase();
+  let html = "";
+  DATA.fills.forEach(g => {
+    const items = g.items.filter(([q, a]) => !kw || (q + a).toLowerCase().includes(kw));
+    if (!items.length) return;
+    html += `<div class="fill-group-title">${escHtml(g.group)}</div>`;
+    items.forEach(([q, a]) => {
+      const qHtml = escHtml(q).replace(/_{2,}/g, "<mark>＿＿</mark>");
+      html += `<div class="fill-row">
+        <div class="fill-q">${qHtml}</div>
+        <div class="fill-a ${fillCovered ? 'covered' : ''}" title="点击切换显示/遮挡">${fillCovered ? '点击核对答案' : escHtml(a)}</div>
+      </div>`;
+    });
+  });
+  document.getElementById("fillContainer").innerHTML = html || '<div class="empty-tip">没有匹配的填空题</div>';
+}
+
+/* ---------- 对比表总览 ---------- */
+function renderTablesOverview() {
+  const tables = [];
+  DATA.questions.forEach(q => q.body.filter(b => b.t === "table").forEach(b => {
+    tables.push({ ...b, tag: `问答题 ${q.num}` });
+  }));
+  tables.push({ ...DATA.extraTables.vesicle, tag: "内膜系统补充" });
+  tables.push({ ...DATA.extraTables.signal, tag: "信号转导补充" });
+  tables.push({ ...DATA.extraTables.receptor, tag: "信号转导补充" });
+  document.getElementById("tableAnchors").innerHTML = tables.map((t, i) =>
+    `<button data-tjump="${i}">${i+1}. ${escHtml(t.caption)}</button>`).join("");
+  document.getElementById("tablesContainer").innerHTML = tables.map((t, i) => `
+    <div class="table-card" id="tbl-card-${i}">
+      <h3>表 ${i+1}　${escHtml(t.caption)} <span style="font-size:12px;font-weight:400;color:var(--muted)">（${escHtml(t.tag)}）</span></h3>
+      ${renderTable({ ...t, caption: "" })}
+    </div>`).join("");
+}
+
+/* ---------- 全局事件绑定 ---------- */
+function switchView(v) {
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  document.querySelectorAll(".view").forEach(sec => sec.classList.toggle("active", sec.id === "view-" + v));
+}
+
+document.getElementById("navTabs").addEventListener("click", e => {
+  const b = e.target.closest(".nav-tab"); if (b) switchView(b.dataset.view);
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  studyState.search = e.target.value; renderSidebar(); renderCards();
+});
+document.getElementById("filterChips").addEventListener("click", e => {
+  const b = e.target.closest("[data-tfilter]"); if (!b) return;
+  studyState.filter = b.dataset.tfilter;
+  document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c === b));
+  renderSidebar(); renderCards();
+});
+document.getElementById("modeSeg").addEventListener("click", e => {
+  const b = e.target.closest("[data-mode]"); if (!b) return;
+  studyState.mode = b.dataset.mode;
+  document.querySelectorAll("#modeSeg button").forEach(x => x.classList.toggle("active", x === b));
+  document.getElementById("studyMain").dataset.mode = studyState.mode;
+  document.getElementById("btnRevealAllKw").style.display = studyState.mode === "cloze" ? "" : "none";
+  renderCards();
+});
+document.getElementById("btnRevealAllKw").addEventListener("click", () => {
+  const wraps = document.querySelectorAll("#cardsContainer .kw-wrap");
+  const anyClosed = Array.from(wraps).some(w => !w.classList.contains("open"));
+  wraps.forEach(w => w.classList.toggle("open", anyClosed));
+  document.getElementById("btnRevealAllKw").textContent = anyClosed ? "一键遮住全部挖空" : "一键揭开全部挖空";
+});
+document.getElementById("sidebarList").addEventListener("click", e => {
+  const b = e.target.closest("[data-side-id]"); if (!b) return;
+  const id = b.dataset.sideId;
+  studyState.activeId = id;
+  let target = document.getElementById("card-" + id);
+  if (!target) { studyState.filter = "all"; document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c.dataset.tfilter === "all")); renderCards(); target = document.getElementById("card-" + id); }
+  renderSidebar();
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.classList.add("flash-hl");
+    setTimeout(() => target.classList.remove("flash-hl"), 1400);
+  }
+});
+document.getElementById("cardsContainer").addEventListener("click", e => {
+  if (studyState.mode === "cloze") {
+    const wrap = e.target.closest(".kw-wrap");
+    if (wrap) { wrap.classList.toggle("open"); return; }
+  }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const cardEl = b.closest(".qcard"); const id = cardEl.dataset.cardId;
+  const act = b.dataset.act;
+  if (act === "status") { setStatus(id, +b.dataset.st); return; }
+  if (act === "hint") { cardEl.classList.toggle("show-hint"); b.textContent = cardEl.classList.contains("show-hint") ? "收起口诀提示" : "💡 看口诀提示"; }
+  else if (act === "outline") {
+    const showOutline = !cardEl.classList.contains("open-outline");
+    cardEl.classList.toggle("open-outline", showOutline);
+    cardEl.classList.toggle("open-ans", false);
+    b.textContent = showOutline ? "收起背诵骨架" : "🧱 看背诵骨架";
+  } else if (act === "ans") {
+    const showAns = !cardEl.classList.contains("open-ans");
+    cardEl.classList.toggle("open-ans", showAns);
+    cardEl.classList.toggle("open-outline", false);
+    b.textContent = showAns ? "收起答案" : "✅ 看完整答案";
+  }
+});
+</script>
+<script>
+// 闪卡事件
+document.getElementById("flashPool").addEventListener("change", e => { flash.pool = e.target.value; flash.idx = 0; buildFlashPool(true); });
+document.getElementById("flashFilter").addEventListener("change", e => { flash.filter = e.target.value; flash.idx = 0; buildFlashPool(true); });
+document.getElementById("btnFlashShuffle").addEventListener("click", () => {
+  flash.order.sort(() => Math.random() - 0.5); flash.idx = 0; flash.flipped = false; flash.hint = false; renderFlash();
+});
+document.getElementById("flashCard").addEventListener("click", e => {
+  if (e.target.closest("#btnFlashHint")) { flash.hint = !flash.hint; renderFlash(); return; }
+  if (e.target.closest("[data-fact]")) return;
+  flash.flipped = !flash.flipped; renderFlash();
+});
+document.getElementById("view-flash").addEventListener("click", e => {
+  const f = e.target.closest("[data-fact]");
+  if (f) {
+    const act = f.dataset.fact;
+    if (act === "flip" || act === "flipBack") flash.flipped = !flash.flipped;
+    if (act === "prev") { flash.idx = (flash.idx - 1 + flash.order.length) % flash.order.length; flash.flipped = false; flash.hint = false; }
+    if (act === "next") { flash.idx = (flash.idx + 1) % flash.order.length; flash.flipped = false; flash.hint = false; }
+    if (act === "full") flash.showFull = true;
+    renderFlash(); return;
+  }
+  const g = e.target.closest("[data-grade]");
+  if (g) gradeFlash(+g.dataset.grade);
+});
+
+// 随机抽背事件
+document.getElementById("btnDraw").addEventListener("click", drawItems);
+document.getElementById("drawResults").addEventListener("click", e => {
+  const t = e.target.closest("[data-draw-toggle]");
+  if (t) {
+    const body = t.closest(".draw-item").querySelector(".draw-body");
+    const show = body.style.display === "none";
+    body.style.display = show ? "block" : "none";
+    t.textContent = show ? "收起答案" : "翻开核对答案";
+    return;
+  }
+  const b = e.target.closest("[data-act='status']");
+  if (b) {
+    const wrap = b.closest("[data-draw-id]");
+    setStatus(wrap.dataset.drawId, +b.dataset.st);
+    wrap.querySelectorAll(".status-btns button").forEach(x => x.classList.toggle("active", +x.dataset.st === getStatus(wrap.dataset.drawId)));
+  }
+});
+document.getElementById("btnTimerToggle").addEventListener("click", () => {
+  timerRunning = !timerRunning;
+  document.getElementById("btnTimerToggle").textContent = timerRunning ? "暂停计时" : "继续计时";
+  if (timerRunning) timerInt = setInterval(() => { timerSec++; document.getElementById("drawTimer").textContent = fmtSec(timerSec); }, 1000);
+  else clearInterval(timerInt);
+});
+document.getElementById("btnTimerReset").addEventListener("click", () => {
+  timerRunning = false; clearInterval(timerInt); timerSec = 0;
+  document.getElementById("drawTimer").textContent = "00:00";
+  document.getElementById("btnTimerToggle").textContent = "开始计时";
+});
+
+// 判断闯关事件
+document.getElementById("view-judge").addEventListener("click", e => {
+  const c = e.target.closest("[data-jchoice]");
+  if (c) {
+    const i = currentJudgeIdx();
+    store.judge[i] = c.dataset.jchoice === "true";
+    saveStore(); renderJudge(); return;
+  }
+  const a = e.target.closest("[data-jact]");
+  if (a) {
+    if (a.dataset.jact === "next") judgeNext();
+    if (a.dataset.jact === "redo") { const i = currentJudgeIdx(); delete store.judge[i]; saveStore(); renderJudge(); }
+    return;
+  }
+  const d = e.target.closest("[data-jdot]");
+  if (d) { judgeState.pos = +d.dataset.jdot; renderJudge(); }
+});
+document.getElementById("btnJudgeModeNormal").addEventListener("click", () => judgeSetMode(false));
+document.getElementById("btnJudgeModeWrong").addEventListener("click", () => judgeSetMode(true));
+document.getElementById("btnJudgeRestart").addEventListener("click", () => {
+  judgeState.order.forEach(i => { delete store.judge[i]; });
+  judgeState.pos = 0; saveStore(); renderJudge();
+});
+
+// 填空事件
+document.getElementById("fillContainer").addEventListener("click", e => {
+  const el = e.target.closest(".fill-a"); if (!el) return;
+  const full = el.getAttribute("data-answer");
+  if (el.classList.contains("covered")) {
+    el.textContent = full; el.classList.remove("covered");
+  } else {
+    el.textContent = "点击核对答案"; el.classList.add("covered");
+  }
+});
+document.getElementById("fillSearch").addEventListener("input", () => { renderFill(); attachFillAnswers(); });
+document.getElementById("btnFillCover").addEventListener("click", () => {
+  document.querySelectorAll("#fillContainer .fill-a").forEach(el => { el.textContent = "点击核对答案"; el.classList.add("covered"); });
+});
+document.getElementById("btnFillShow").addEventListener("click", () => {
+  document.querySelectorAll("#fillContainer .fill-a").forEach(el => { el.textContent = el.getAttribute("data-answer"); el.classList.remove("covered"); });
+});
+function attachFillAnswers() {
+  // 按 DOM 顺序与数据过滤后的顺序一一对应写入完整答案，避免显示文本截断
+  const kw = (document.getElementById("fillSearch").value || "").trim().toLowerCase();
+  const flat = [];
+  DATA.fills.forEach(g => g.items.forEach(([q, a]) => {
+    if (!kw || (q + a).toLowerCase().includes(kw)) flat.push(a);
+  }));
+  document.querySelectorAll("#fillContainer .fill-a").forEach((el, i) => el.setAttribute("data-answer", flat[i] || ""));
+}
+
+// 对比表跳转
+document.getElementById("tableAnchors").addEventListener("click", e => {
+  const b = e.target.closest("[data-tjump]"); if (!b) return;
+  const t = document.getElementById("tbl-card-" + b.dataset.tjump);
+  if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// 主题、字号、重置
+function applySettings() {
+  const theme = store.settings.theme || "light";
+  document.documentElement.dataset.theme = theme;
+  document.getElementById("btnTheme").textContent = theme === "dark" ? "☀️ 浅色" : "🌙 深色";
+  document.documentElement.style.setProperty("--body-size", (store.settings.font || 15) + "px");
+}
+document.getElementById("btnTheme").addEventListener("click", () => {
+  store.settings.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  saveStore(); applySettings();
+});
+document.getElementById("btnFontMinus").addEventListener("click", () => {
+  store.settings.font = Math.max(13, (store.settings.font || 15) - 1); saveStore(); applySettings();
+});
+document.getElementById("btnFontPlus").addEventListener("click", () => {
+  store.settings.font = Math.min(20, (store.settings.font || 15) + 1); saveStore(); applySettings();
+});
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (confirm("确定清空本机保存的所有背诵进度、判断记录与主题字号设置吗？（不会修改文件本身）")) {
+    store = { status: {}, judge: {}, settings: {} };
+    try { localStorage.removeItem(LS_KEY); } catch(e) {}
+    saveStore(); applySettings(); updateTopStats(); renderSidebar(); renderCards(); renderFlash(); renderJudge();
+  }
+});
+
+// 键盘快捷键（仅闪卡页生效，且未在输入框中）
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("view-flash").classList.contains("active")) return;
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "select" || tag === "textarea") return;
+  if (e.code === "Space") { e.preventDefault(); flash.flipped = !flash.flipped; renderFlash(); }
+  else if (e.key === "ArrowLeft") { if (flash.order.length) { flash.idx = (flash.idx - 1 + flash.order.length) % flash.order.length; flash.flipped = false; renderFlash(); } }
+  else if (e.key === "ArrowRight") { if (flash.order.length) { flash.idx = (flash.idx + 1) % flash.order.length; flash.flipped = false; renderFlash(); } }
+  else if (["1","2","3","4"].includes(e.key)) { gradeFlash(+e.key); }
+});
+
+// 初始化
+applySettings();
+updateTopStats();
+renderSidebar();
+renderCards();
+buildFlashPool(true);
+drawItems();
+renderJudge();
+renderFill();
+attachFillAnswers();
+renderTablesOverview();
+</script>
+</body>
+</html>
