@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大学物理 · 期末复习</title>
+<style>
+:root{
+  --paper:#f3efe6; --card:#fffdf9; --ink:#20242c; --ink2:#4b5563; --muted:#7f8798;
+  --line:#e2dbcb; --line2:#efe9db;
+  --blue:#2e5c9a; --navy:#1f3864; --red:#bf3b2b; --green:#2e7d5b; --amber:#a9761a;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+  --shadow:0 1px 2px rgba(31,56,100,.05),0 14px 34px -20px rgba(31,56,100,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);line-height:1.6;
+  background:
+    radial-gradient(1200px 620px at 12% -12%, #fcf8ef 0%, rgba(252,248,239,0) 62%),
+    radial-gradient(900px 520px at 98% -4%, #eaf0f7 0%, rgba(234,240,247,0) 58%),
+    var(--paper);
+  background-attachment:fixed;
+}
+button,select,textarea{font-family:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 90px}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(243,239,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,219,203,.85)}
+.topbar-in{max-width:920px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.seal{width:38px;height:38px;border-radius:9px;flex:none;display:grid;place-items:center;background:linear-gradient(160deg,#2e5c9a,#1f3864);color:#fff;font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:1px;line-height:1.05;text-align:center;box-shadow:0 6px 14px -8px rgba(31,56,100,.9)}
+.brand b{display:block;font-size:15px;letter-spacing:.02em}
+.brand small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.03em}
+.tabs{display:flex;gap:4px;margin-left:auto;background:#eae4d6;border-radius:12px;padding:3px}
+.tabs button{border:0;background:transparent;color:var(--ink2);padding:7px 16px;border-radius:9px;font-size:13.5px;cursor:pointer;transition:.16s;white-space:nowrap}
+.tabs button:hover{color:var(--navy)}
+.tabs button.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(31,56,100,.14)}
+.topstat{font-size:12px;color:var(--muted);margin-left:14px;white-space:nowrap}
+
+/* 视图 */
+.view{display:none}
+.view.on{display:block;animation:fade .26s ease}
+@keyframes fade{from{transform:translateY(8px)}to{transform:none}}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--blue);font-weight:600;margin:0 0 10px}
+.hero{padding:38px 4px 8px}
+.hero h1{font-family:var(--serif);font-size:clamp(28px,4.6vw,40px);line-height:1.25;margin:0 0 12px;color:var(--navy);font-weight:700;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lead{max-width:640px;color:var(--ink2);font-size:15px;margin:0 0 16px}
+.strip{display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--ink2);background:#fbf8f0;border:1px dashed #d9cfb9;border-radius:12px;padding:9px 15px;margin-bottom:6px}
+.strip b{color:var(--navy);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 28px;box-shadow:var(--shadow)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 18px;font-size:14px;cursor:pointer;transition:.16s}
+.btn:hover{border-color:#c9bfa9;transform:translateY(-1px)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 10px 22px -12px rgba(31,56,100,.85)}
+.btn.navy:hover{background:#27467a}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 12px;font-size:12.5px;border-radius:10px}
+.btn:disabled{opacity:.35;pointer-events:none}
+
+/* 工具条 */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 10px}
+.seg{display:inline-flex;background:#eae4d6;border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-size:13px;color:var(--ink2);cursor:pointer;transition:.14s;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(31,56,100,.12)}
+.seg button i{font-style:normal;font-size:11px;color:var(--muted);margin-left:3px}
+.search{flex:1;min-width:180px;border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink);outline:none;transition:.16s}
+.search:focus{border-color:#9db6d6;box-shadow:0 0 0 3px rgba(46,92,154,.1)}
+select.sel{appearance:none;border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 30px 8px 12px;font-size:13px;color:var(--ink);cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%237f8798'/></svg>");background-repeat:no-repeat;background-position:right 11px center}
+.secchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.secchip{border:1px solid var(--line);background:#fffdf8;border-radius:99px;padding:5px 13px 5px 8px;font-size:12.5px;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.secchip:hover{border-color:#c9bfa9}
+.secchip .sn{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#eae4d6;color:var(--navy);font-family:var(--serif);font-weight:700;font-size:11.5px}
+.secchip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.secchip.on .sn{background:rgba(255,255,255,.2);color:#fff}
+.progress-line{display:flex;align-items:center;gap:12px;margin:8px 2px 0;font-size:12.5px;color:var(--muted)}
+.bar{flex:1;height:7px;background:#e9e2d3;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2e5c9a,#5b8fd0);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+
+/* 章节与题目 */
+.sec-head{display:flex;align-items:center;gap:12px;margin:30px 2px 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sec-head .num{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--navy);line-height:1;min-width:26px}
+.sec-head h2{font-family:var(--serif);font-size:19px;margin:0;color:var(--navy);font-weight:700;letter-spacing:.02em}
+.sec-head .meta{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.sec-intro{margin:6px 2px 0;font-size:13px;color:var(--ink2);line-height:1.75;background:#fbf8f0;border:1px dashed #ddd3bd;border-radius:12px;padding:9px 14px}
+.p-card{position:relative;background:var(--card);border:1px solid var(--line);border-left:3px solid transparent;border-radius:16px;padding:16px 20px 14px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
+.p-card:hover{box-shadow:0 8px 24px -18px rgba(31,56,100,.35)}
+.p-card.st1{border-left-color:#3f9a76}
+.p-card.st2{border-left-color:#d09a2e}
+.p-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.no{font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--blue);letter-spacing:.04em;background:rgba(46,92,154,.08);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.p-title{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.p-head .grow{flex:1}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+.b-0{background:#f0ece2;color:#7b7466;border-color:#e3dccd}
+.b-1{background:#e8f3ee;color:var(--green);border-color:#c9e3d6;font-weight:600}
+.b-2{background:#fbf3e0;color:var(--amber);border-color:#eedfbc;font-weight:600}
+.st-toggle{display:inline-flex;gap:5px}
+.stbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:4px 10px;font-size:12px;color:var(--ink2);cursor:pointer;transition:.14s;white-space:nowrap}
+.stbtn:hover{border-color:#c9bfa9}
+.stbtn.on1{background:#e8f3ee;border-color:#a9d3bf;color:var(--green);font-weight:600}
+.stbtn.on2{background:#fbf3e0;border-color:#e6cb92;color:var(--amber);font-weight:600}
+.notebtn{border:1px solid transparent;background:transparent;border-radius:9px;padding:4px 8px;font-size:12px;color:var(--muted);cursor:pointer;position:relative}
+.notebtn:hover{color:var(--navy);border-color:var(--line)}
+.notebtn.has::after{content:"";position:absolute;top:4px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.note-wrap{display:none;margin-top:10px}
+.p-card.note-open .note-wrap{display:block}
+.drill-card.note-open .note-wrap{display:block}
+.note-wrap textarea{width:100%;min-height:66px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#fdfbf5;padding:9px 12px;font-size:13.5px;line-height:1.7;color:var(--ink);outline:none}
+.note-wrap textarea:focus{border-color:#9db6d6;box-shadow:0 0 0 3px rgba(46,92,154,.08)}
+
+/* 题目正文与公式 */
+.prob-body{font-family:var(--serif);font-size:16.5px;line-height:1.9;color:#242a33;letter-spacing:.005em;padding-top:2px}
+.prob-body p{margin:.15em 0 .45em;text-wrap:pretty}
+.prob-body math{font-family:var(--math);font-size:1.12em;color:#10151d}
+.mblock{overflow-x:auto;overflow-y:hidden;padding:8px 0 4px;margin:2px 0}
+.mcenter{width:max-content;margin:0 auto}
+.figwrap{display:flex;justify-content:center;margin:10px 0 6px}
+.figwrap svg{width:min(320px,84vw);height:auto;display:block}
+
+/* 选项 / 解析 / 答案 */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:7px 14px;margin:8px 0 4px}
+.opts.figs{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.opt{border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:#fffdf8;font-size:14px;display:flex;gap:8px;align-items:flex-start;transition:.15s;font-family:var(--sans)}
+.opt.static{cursor:default}
+.opt:not(.static){cursor:pointer}
+.opt:not(.static):hover{border-color:#9db6d6;box-shadow:0 0 0 3px rgba(46,92,154,.08)}
+.opt .ol{font-weight:700;color:var(--blue);flex:none;font-size:13px;padding-top:1px}
+.opt .ov{min-width:0;line-height:1.8}
+.opt .of{width:100%;min-width:0}
+.opt .of svg{width:100%;height:auto;display:block}
+.opt.right{border-color:#a9d3bf;background:#e8f3ee}
+.opt.right .ol{color:var(--green)}
+.opt.wrong{border-color:#e0a49a;background:#fbeae7}
+.opt.wrong .ol{color:var(--red)}
+.opt.lock{pointer-events:none}
+.fb{margin:6px 0 2px;font-size:13.5px;font-weight:600}
+.fb.ok{color:var(--green)}
+.fb.no{color:var(--red)}
+.reveal-row{margin-top:10px}
+.p-card.sol-open .reveal-row{display:none}
+.sol-wrap{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.sol-wrap.on,.p-card.sol-open .sol-wrap{display:block}
+.sol-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--navy);background:rgba(31,56,100,.07);border-radius:6px;padding:2px 9px;letter-spacing:.08em;margin-bottom:6px}
+.sol-body{font-family:var(--serif);font-size:15.5px;line-height:1.9;color:#242a33}
+.sol-body p{margin:.2em 0 .5em}
+.sol-body math{font-family:var(--math);font-size:1.12em;color:#10151d}
+.ansline{font-weight:700;color:var(--red);font-size:14.5px;margin-top:10px;font-family:var(--serif)}
+
+/* 刷题 */
+.drill-card{margin-top:6px}
+.drill-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.drill-title{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy);line-height:1.4;margin:0}
+.drill-body{padding:6px 0 2px}
+.drill-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.drill-foot .sp{flex:1}
+.drill-progress{display:flex;align-items:center;gap:12px;margin:2px 2px 10px;font-size:12.5px;color:var(--muted)}
+.kbd-hint{margin:14px 2px 0;font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.kbd-hint kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;background:#ece6d8;border:1px solid #e0d8c7;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--ink2)}
+.done-wrap{text-align:center;padding:18px 6px 6px}
+.done-wrap h3{font-family:var(--serif);font-size:23px;color:var(--navy);margin:0 0 6px}
+.done-wrap p{color:var(--ink2);font-size:14px;margin:0 0 16px}
+.done-stats{display:flex;justify-content:center;gap:34px;margin:0 0 20px}
+.done-stats div{font-size:12.5px;color:var(--muted)}
+.done-stats b{display:block;font-size:24px;font-family:var(--serif);margin-bottom:2px}
+.done-stats .s1 b{color:var(--green)} .done-stats .s2 b{color:var(--amber)}
+.done-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.empty-tip{text-align:center;color:var(--muted);font-size:14px;padding:44px 0}
+.foot{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0}
+.linkbtn:hover{color:var(--red)}
+
+/* 知识点视图 */
+.k-card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:14px;box-shadow:var(--shadow);overflow:hidden}
+.k-card summary{list-style:none;cursor:pointer;padding:15px 22px;display:flex;align-items:center;gap:12px;user-select:none}
+.k-card summary::-webkit-details-marker{display:none}
+.k-card summary .k-num{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--navy);line-height:1}
+.k-card summary h3{font-family:var(--serif);font-size:17px;margin:0;color:var(--navy);font-weight:700;letter-spacing:.02em}
+.k-card summary .meta{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.k-card summary .caret{color:var(--muted);transition:.2s;font-size:12px}
+.k-card[open] summary .caret{transform:rotate(90deg)}
+.k-body{padding:2px 22px 20px;border-top:1px dashed var(--line);font-size:14.5px;color:#242a33;line-height:1.9}
+.k-item{margin:12px 0;padding-left:14px;border-left:3px solid #eae4d6}
+.k-item b.kl{color:var(--navy);font-family:var(--serif)}
+.k-item math{font-family:var(--math);font-size:1.12em;color:#10151d}
+.k-item .mblock{padding:4px 0 2px}
+.k-item p{margin:.2em 0 .4em}
+.ptag{font-size:11px;color:#8a8270;background:#f0ece2;border-radius:6px;padding:1px 7px;margin-left:7px;white-space:nowrap;font-family:var(--sans)}
+.xtable{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0 4px;background:#fffdf8}
+.xtable th{background:#f1ecdf;font-family:var(--serif);font-weight:700;color:var(--navy);font-size:13px}
+.xtable th,.xtable td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:middle;line-height:1.7}
+.xtable td math{font-family:var(--math);font-size:1.1em;color:#10151d}
+.xtable tr:nth-child(even) td{background:#fbf8f0}
+.tbl-note{font-size:11.5px;color:var(--muted);margin:2px 0 0}
+
+@media (max-width:720px){
+  .wrap{padding:0 14px 70px}
+  .topbar-in{padding:10px 14px;gap:8px}
+  .topstat{display:none}
+  .tabs{margin-left:auto}
+  .card{padding:18px 16px;border-radius:18px}
+  .p-card{padding:14px 14px 12px}
+  .hero{padding:26px 2px 6px}
+  .prob-body{font-size:15.5px}
+  .opts{grid-template-columns:1fr}
+  .opts.figs{grid-template-columns:repeat(2,1fr)}
+  .drill-title{font-size:17px}
+  .k-body{padding:2px 14px 16px}
+  .k-card summary{padding:13px 14px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="seal">物理</span>
+      <div><b>大学物理期末复习</b><small>力学 · 振动与波动 · 气体与热学</small></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-view="home" class="on">题库</button>
+      <button data-view="drill">刷题</button>
+      <button data-view="know">知识点</button>
+    </nav>
+    <span class="topstat" id="topStat"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-home" class="view on"></section>
+  <section id="view-drill" class="view"></section>
+  <section id="view-know" class="view"></section>
+</main>
+
+<script>
+/* =========================================================
+   知识点数据（录自《物理知识点（力学部分）》，个别 OCR 笔误已按原意订正）
+   ========================================================= */
+const KNOW = [
+  { id:'k1', num:'一', name:'质点运动学', items:[
+    String.raw`<p><b class="kl">求轨道（轨迹）方程</b>：从运动方程中消去时间 $t$；结果不应是 $t$ 的显函数，并保留 $t\ge 0$ 对应的范围（如 $x\ge 0$）。</p>`,
+    String.raw`<p><b class="kl">几个物理量</b>：位移 $\Delta\vec r=\vec r_2-\vec r_1$；速度 = 位矢对时间的一阶导数；加速度 = 速度对时间的一阶导数。</p>`,
+    String.raw`<p><b class="kl">切向与法向加速度</b>：$a_{\tau}=\frac{dv}{dt}$，反映速度<b>大小</b>的变化率；$a_n=\frac{v^2}{\rho}$，反映速度<b>方向</b>的变化率。</p>
+<p>四种组合：$a_{\tau}=0$、$a_n=0$ 匀速直线运动；$a_{\tau}=0$、$a_n\ne 0$ 匀速曲线运动；$a_{\tau}\ne 0$、$a_n=0$ 变速直线运动；$a_{\tau}\ne 0$、$a_n\ne 0$ 变速曲线运动。</p>`,
+    String.raw`<p><b class="kl">角量与线量</b>：角速度 $\omega=\frac{d\theta}{dt}$ (rad/s)；角加速度 $\alpha=\frac{d\omega}{dt}=\frac{d^2\theta}{dt^2}$ (rad/s²)。</p>
+$$\begin{cases} ds=Rd\theta, \\ v=\frac{ds}{dt}=R\frac{d\theta}{dt}=R\omega, \\ a_{\tau}=\frac{dv}{dt}=R\frac{d\omega}{dt}=R\alpha, \\ a_n=\frac{v^2}{R}=R\omega^2. \end{cases}$$`
+  ]},
+  { id:'k2', num:'二', name:'动量 · 功和能 · 角动量', items:[
+    String.raw`<p><b class="kl">动量定理</b>：合外力的冲量等于动量的增量 $I=\int_{t_0}^{t}F\,dt$；质点系：$\int_{t_1}^{t_2}\left(\sum_{i=1}^{n}F_{i\text{外}}\right)dt=\sum_{i=1}^{n}m_iv_{i2}-\sum_{i=1}^{n}m_iv_{i1}$，内力对质点系的总动量无贡献。</p>`,
+    String.raw`<p><b class="kl">动量守恒</b>：系统不受外力或所受合外力为零，总动量不变；若合外力在某一方向上的分量为零，则在该方向上动量守恒。</p>`,
+    String.raw`<p><b class="kl">功</b>：$W=\int_a^b\vec F\cdot d\vec r=\int_a^b F\cos\alpha|d\vec r|=\int_a^b F_{\tau}ds$（$F_{\tau}$ 是 $\vec F$ 在位移方向的投影）。直角坐标系下：</p>
+$$W=\int_{r_a}^{r_b}(F_xdx+F_ydy+F_zdz)$$`,
+    String.raw`<p><b class="kl">保守力做的功</b>（只与始末位置有关）：</p>
+<p>重力 $W_G=mg(h_1-h_2)=mgy_1-mgy_2$；万有引力 $W=\int_{r_1}^{r_2}\left(-\frac{GMm}{r^2}\right)dr=GMm\left(\frac{1}{r_2}-\frac{1}{r_1}\right)$；弹簧弹力 $W=\int_{x_1}^{x_2}(-kx)dx=\frac{1}{2}kx_1^2-\frac{1}{2}kx_2^2$。</p>
+<p>保守力沿任意闭合路径做功为零；非保守力（摩擦力、爆炸力等）做功与路径有关。</p>`,
+    String.raw`<p><b class="kl">动能定理</b>：外力对质点做的功等于动能的增量</p>
+$$W_{\text{合}}=\Delta E_k=E_{k2}-E_{k1}=\frac{1}{2}mv_2^2-\frac{1}{2}mv_1^2$$`,
+    String.raw`<p><b class="kl">势能</b>：万有引力 $E_p=-\frac{GMm}{r}$，重力 $E_p=mgy$，弹性 $E_p=\frac{1}{2}kx^2$。保守力做功等于势能的减少量。</p>
+<p>势能四要点：① 势能是相对量，其值与势能零点的选择有关；② 势能函数的形式与保守力的性质有关；③ 势能由以保守力相互作用的物体系统所共有；④ 保守力做功等于势能的减少量。</p>`,
+    String.raw`<p><b class="kl">机械能守恒定律</b>：当外力对系统做的功和非保守力做的功均为零，系统的机械能保持不变；系统势能的增量等于动能增量的负值。<span class="ptag">P36</span></p>`,
+    String.raw`<p><b class="kl">角动量</b>：$\vec L=\vec r\times m\vec v$，方向由右手螺旋定则确定，大小 $L=rmv\sin\varphi$（$\varphi$ 为 $\vec r$ 与 $m\vec v$ 的夹角）；圆周运动时 $L=rmv=mr^2\omega$。单位 $kg\cdot m^2\cdot s^{-1}$。<span class="ptag">P51</span></p>`,
+    String.raw`<p><b class="kl">力矩</b>：$\vec M=\vec r\times\vec F$，大小 $M=Fr\sin\varphi$，单位 $N\cdot m$。力矩为零的两种情况：力为零；力 $\vec F$ 的作用线与径矢 $\vec r$ 共线（过力心）。有心力对力心的力矩恒为零。<span class="ptag">P38</span></p>`,
+    String.raw`<p><b class="kl">角动量定理</b>：$\vec M=\frac{d\vec L}{dt}$，积分形式 $\int_{t_1}^{t_2}\vec M\,dt=\vec L_2-\vec L_1=\Delta\vec L$（左边称为冲量矩），与动量定理 $\int\vec F\,dt=\Delta\vec p$ 完全对应。<span class="ptag">P38</span></p>`,
+    String.raw`<p><b class="kl">角动量守恒</b>：若质点所受外力对某固定点的力矩为零，则对该点的角动量守恒：$M=0$ 时 $L=mrv_{\perp}=$ 常矢量。<span class="ptag">P39</span></p>`
+  ]},
+  { id:'k3', num:'三', name:'刚体力学基础', items:[
+    String.raw`<p><b class="kl">刚体</b>：任何情况下形状和大小都不变的物体；平动和转动是刚体最基本的两种运动形式；平动的刚体可看作质点（各质元轨迹、位移、速度、加速度都相同）。<span class="ptag">P56</span></p>`,
+    String.raw`<p><b class="kl">转动惯量</b>：$J=\sum_i\Delta m_ir_i^2$，单位 $kg\cdot m^2$。质点 $J=mr^2$；质点系 $J=\sum m_ir_i^2$；质量连续分布 $J=\int_m r^2dm$（$r$ 为质元到转轴的距离）。<span class="ptag">P58</span></p>`,
+    String.raw`<p><b class="kl">转动定律</b>：$M=J\alpha$——刚体绕定轴转动时，合外力矩等于转动惯量与角加速度的乘积；角加速度与合外力矩成正比、与转动惯量成反比。<span class="ptag">P59</span></p>`,
+    String.raw`<p><b class="kl">必记结论（例 3-1 均匀细棒）</b>：转轴过中心 $J=\frac{1}{12}ml^2$；转轴在一端 $J=\frac{1}{3}ml^2$。质量 $m$ 不变、长度变为 2 倍，则 $J$ 变为 4 倍。<span class="ptag">P60</span></p>`,
+    String.raw`<p><b class="kl">转动惯量的三个决定因素</b>：① 刚体的总质量；② 质量对转轴的分布（离轴越远越大）；③ 转轴的位置（质量分布均匀的物体对过质心的轴转动惯量最小）。</p>`,
+    String.raw`<p><b class="kl">转动动能</b>：$E_k=\frac{1}{2}J\omega^2$（与转轴位置有关）。<span class="ptag">P63</span></p>`,
+    String.raw`<p><b class="kl">刚体角动量</b>：$L=J\omega$；角动量定理 $M=\frac{dL}{dt}$，积分形式</p>
+$$\int_{t_0}^{t}M\,dt=L-L_0=J\omega-J\omega_0$$
+<p><b class="kl">角动量守恒</b>：$M=0$ 时 $J\omega=J\omega_0$。对非刚性物体同样成立：$J\omega=J_0\omega_0$，$J$ 增大则 $\omega$ 减小、$J$ 减小则 $\omega$ 增大——转台上收拢双臂转速变大，花样滑冰、芭蕾舞演员都用这一规律。<span class="ptag">P65-66</span></p>`
+  ]}
+];
+
+/* 表 3-1 常用转动惯量（依原资料表 3-1 整理） */
+const KT1 = [
+  ['细棒（质量 $m$、长 $l$）','通过中心、垂直于棒','$J=\\frac{1}{12}ml^2$'],
+  ['细棒（质量 $m$、长 $l$）','通过一端、垂直于棒','$J=\\frac{1}{3}ml^2$'],
+  ['细圆环（半径 $r$）','沿几何轴','$J=mr^2$'],
+  ['细圆环（半径 $r$）','沿直径','$J=\\frac{1}{2}mr^2$'],
+  ['薄圆筒','沿几何轴','$J=\\frac{m}{2}(r_1^2+r_2^2)$'],
+  ['薄圆盘（半径 $r$）','通过中心、垂直于盘面','$J=\\frac{1}{2}mr^2$'],
+  ['圆柱体（半径 $r$）','沿几何轴','$J=\\frac{1}{2}mr^2$'],
+  ['圆柱体（半径 $r$、长 $l$）','通过中心、垂直于几何轴','$J=\\frac{1}{4}mr^2+\\frac{1}{12}ml^2$'],
+  ['球体（半径 $r$）','沿直径','$J=\\frac{2}{5}mr^2$'],
+  ['球壳（半径 $r$）','沿直径','$J=\\frac{2}{3}mr^2$']
+];
+
+/* 表 3-2 质点运动与刚体定轴转动对照 */
+const KT2 = [
+  ['力 $F$，质量 $m$','力矩 $M=\\vec r\\times\\vec F$，转动惯量 $J=\\int r^2dm$'],
+  ['牛顿第二定律 $F=ma$','转动定律 $M=J\\alpha$'],
+  ['动量 $mv$，冲量 $\\int F\\,dt$','角动量 $L=J\\omega$，冲量矩 $\\int M\\,dt$'],
+  ['动量定理 $\\int F\\,dt=mv-mv_0$','角动量定理 $\\int M\\,dt=J\\omega-J\\omega_0$'],
+  ['动量守恒 $\\sum F_i=0$，$\\sum m_iv_i=$ 常矢量','角动量守恒 $M=0$，$\\sum J_i\\omega_i=$ 常矢量'],
+  ['平动动能 $\\frac{1}{2}mv^2$','转动动能 $\\frac{1}{2}J\\omega^2$'],
+  ['力做的功 $W=\\int\\vec F\\cdot d\\vec r$','力矩做的功 $W=\\int M\\,d\\theta$'],
+  ['动能定理 $W=\\frac{1}{2}mv^2-\\frac{1}{2}mv_0^2$','动能定理 $W=\\frac{1}{2}J\\omega^2-\\frac{1}{2}J\\omega_0^2$']
+];
+
+/* 附录：易错点速记 */
+const MIST = [
+  ['一、质点运动学','位移是矢量差 $\\Delta\\vec r=\\vec r_2-\\vec r_1$，不是位矢大小之差；求轨迹要消去参数 $t$，并保留 $t\\ge 0$ 对应的范围（如 $x\\ge 0$）。'],
+  ['二、动量守恒与动量定理','爆炸、碰撞先写动量守恒，再把动能换成 $p^2/2m$ 分配；变力冲量必须对时间积分，冲量与动量变化都是矢量。'],
+  ['三、刚体定轴转动','向心力指向转轴而不是球心，圆轨道半径是 $R\\sin\\theta$；人—转台问题用角动量守恒，人在中心时角动量为零。'],
+  ['四、振动与波动','旋转矢量看投影：位移为负、速度为正，矢量在第三象限（$\\varphi=240^\\circ$）；行波中质元的动能与势能同相，孤立振子反相。'],
+  ['五、气体动理论','温度是统计量，只对大量分子有意义；1 mol 气体用 $R$，单个分子用 $k$，两者不要混用。'],
+  ['六、热力学基础','等压 $Q=\\frac{i+2}{2}W$，等容 $Q=\\Delta E$，等温 $\\Delta E=0$；先判断过程中哪个量不变，再代入对应公式。']
+];
+/* =========================================================
+   内嵌 SVG 插图（手绘示意图，离线可用）
+   ========================================================= */
+let FIG_SEQ = 0;
+function arrowTri(tipX, tipY, dirX, dirY, size, color){
+  const L = Math.hypot(dirX, dirY) || 1; dirX /= L; dirY /= L;
+  const px = -dirY, py = dirX, s = size;
+  const bx = tipX - dirX * s, by = tipY - dirY * s;
+  return `<polygon points="${tipX},${tipY} ${bx + px*s*0.42},${by + py*s*0.42} ${bx - px*s*0.42},${by - py*s*0.42}" fill="${color}"/>`;
+}
+
+/* 旋转矢量图：theta 数学角度（度），tick 投影标签 */
+function vecFig(theta, tick){
+  const id = 'fg' + (++FIG_SEQ);
+  const cx = 128, cy = 100, r = 56;
+  const t = theta * Math.PI / 180;
+  const ux = Math.cos(t), uy = -Math.sin(t);           // 屏幕坐标方向
+  const px = cx + r * ux, py = cy + r * uy;
+  const ex = cx + r + 26;
+  const colA = '#1f3864', colAxis = '#5a6472', colSub = '#8a94a6';
+  const arcR = r + 13;
+  const a1 = 97, a2 = 148;                              // ω 弧：从顶部到左上，逆时针
+  const ra1 = a1 * Math.PI / 180, ra2 = a2 * Math.PI / 180;
+  const sx = cx + arcR * Math.cos(ra1), sy = cy - arcR * Math.sin(ra1);
+  const wx = cx + arcR * Math.cos(ra2), wy = cy - arcR * Math.sin(ra2);
+  const dx = -Math.sin(ra2), dy = -Math.cos(ra2);       // 弧终点切向（CCW）
+  const lx = cx + 0.55 * r * ux + (-uy) * 15, ly = cy + 0.55 * r * uy + ux * 15;
+  return `<svg viewBox="0 0 256 188" role="img" aria-label="旋转矢量图">
+  <defs><marker id="ah${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${colAxis}"/></marker></defs>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colSub}" stroke-width="1.4"/>
+  <line x1="${cx - r - 14}" y1="${cy}" x2="${ex}" y2="${cy}" stroke="${colAxis}" stroke-width="1.5" marker-end="url(#ah${id})"/>
+  <text x="${ex - 4}" y="${cy - 10}" font-size="13" font-style="italic" font-family="Cambria Math,serif" fill="${colAxis}">x</text>
+  <line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="${colA}" stroke-width="2.6" stroke-linecap="round"/>${arrowTri(px, py, ux, uy, 10, colA)}
+  <text x="${lx}" y="${ly}" font-size="14" font-style="italic" font-family="Cambria Math,serif" fill="${colA}">A</text>
+  <text x="${cx - 15}" y="${cy + 17}" font-size="12" font-family="Cambria Math,serif" fill="${colSub}">O</text>
+  <path d="M ${sx} ${sy} A ${arcR} ${arcR} 0 0 0 ${wx} ${wy}" fill="none" stroke="${colAxis}" stroke-width="1.4"/>${arrowTri(wx, wy, dx, dy, 8, colAxis)}
+  <text x="${wx + dx * 13 - 8}" y="${wy + dy * 13 - 6}" font-size="13" font-style="italic" font-family="Cambria Math,serif" fill="${colAxis}">ω</text>
+  <line x1="${px}" y1="${cy - 5}" x2="${px}" y2="${cy + 5}" stroke="#bf3b2b" stroke-width="2"/>
+  <text x="${px}" y="${cy - 11}" font-size="12" text-anchor="middle" font-family="Cambria Math,serif" fill="#bf3b2b">${tick}</text>
+</svg>`;
+}
+
+const FIGS = {
+  vecA: vecFig(60, 'A/2'),        // 第一象限，投影 +A/2
+  vecB: vecFig(240, '−A/2'),      // 第三象限，投影 −A/2
+  vecC: vecFig(300, 'A/2'),       // 第四象限，投影 +A/2
+  vecD: vecFig(120, '−A/2'),      // 第二象限，投影 −A/2
+
+  /* 题 2.1.9：竖直转筒，物块 A 紧靠内壁 */
+  cylinder: `<svg viewBox="0 0 256 188" role="img" aria-label="竖直转筒示意图">
+  <defs><marker id="cyl1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6472"/></marker></defs>
+  <line x1="128" y1="14" x2="128" y2="176" stroke="#8a94a6" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <ellipse cx="128" cy="38" rx="66" ry="13" fill="none" stroke="#1f3864" stroke-width="2"/>
+  <ellipse cx="128" cy="158" rx="66" ry="13" fill="none" stroke="#1f3864" stroke-width="2"/>
+  <line x1="62" y1="38" x2="62" y2="158" stroke="#1f3864" stroke-width="2"/>
+  <line x1="194" y1="38" x2="194" y2="158" stroke="#1f3864" stroke-width="2"/>
+  <path d="M 100 26 A 30 9 0 1 1 158 26" fill="none" stroke="#5a6472" stroke-width="1.4" marker-end="url(#cyl1)"/>
+  <text x="164" y="24" font-size="14" font-style="italic" font-family="Cambria Math,serif" fill="#5a6472">ω</text>
+  <rect x="186" y="94" width="9" height="26" rx="2" fill="#1f3864"/>
+  <text x="172" y="112" font-size="14" font-style="italic" font-family="Cambria Math,serif" fill="#1f3864">A</text>
+  <line x1="130" y1="107" x2="182" y2="107" stroke="#5a6472" stroke-width="1.4" marker-start="url(#cyl1)" marker-end="url(#cyl1)"/>
+  <text x="150" y="99" font-size="14" font-style="italic" font-family="Cambria Math,serif" fill="#5a6472">R</text>
+</svg>`,
+
+  /* 题 3.3.2：旋转半球碗，小球 P 高于碗底 h */
+  bowl: `<svg viewBox="0 0 256 188" role="img" aria-label="旋转半球碗示意图">
+  <defs><marker id="bowl1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6472"/></marker></defs>
+  <line x1="40" y1="52" x2="216" y2="52" stroke="#c9c2b2" stroke-width="1.3"/>
+  <path d="M 42 52 C 42 126 78 148 128 148 C 178 148 214 126 214 52" fill="none" stroke="#1f3864" stroke-width="2.2"/>
+  <line x1="128" y1="52" x2="128" y2="148" stroke="#8a94a6" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="132" y="48" font-size="13" font-style="italic" font-family="Cambria Math,serif" fill="#5a6472">O</text>
+  <text x="132" y="156" font-size="13" font-style="italic" font-family="Cambria Math,serif" fill="#5a6472">C</text>
+  <line x1="128" y1="52" x2="199" y2="89" stroke="#1f3864" stroke-width="1.8"/>
+  <text x="158" y="63" font-size="14" font-style="italic" font-family="Cambria Math,serif" fill="#1f3864">R</text>
+  <circle cx="199" cy="89" r="4.5" fill="#bf3b2b"/>
+  <text x="207" y="94" font-size="14" font-style="italic" font-family="Cambria Math,serif" fill="#bf3b2b">P</text>
+  <line x1="199" y1="89" x2="130" y2="89" stroke="#8a94a6" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="160" y="82" font-size="13" font-style="italic" font-family="Cambria Math,serif" fill="#8a94a6">r</text>
+  <line x1="128" y1="89" x2="128" y2="146" stroke="#5a6472" stroke-width="1.4" marker-end="url(#bowl1)"/>
+  <text x="134" y="124" font-size="13" font-style="italic" font-family="Cambria Math,serif" fill="#5a6472">h</text>
+  <path d="M 112 34 A 18 7 0 1 1 146 34" fill="none" stroke="#5a6472" stroke-width="1.4" marker-end="url(#bowl1)"/>
+  <text x="152" y="33" font-size="14" font-style="italic" font-family="Cambria Math,serif" fill="#5a6472">ω</text>
+</svg>`,
+
+  /* 题 4.1.11：两相干波源 S1、S2 传到 P 点 */
+  waves: `<svg viewBox="0 0 256 170" role="img" aria-label="两相干波源示意图">
+  <defs><marker id="wv1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f3864"/></marker></defs>
+  <circle cx="58" cy="40" r="5" fill="#1f3864"/>
+  <circle cx="58" cy="130" r="5" fill="#1f3864"/>
+  <circle cx="210" cy="85" r="5" fill="#bf3b2b"/>
+  <text x="38" y="45" font-size="14" font-family="Cambria Math,serif" fill="#1f3864">S₁</text>
+  <text x="38" y="136" font-size="14" font-family="Cambria Math,serif" fill="#1f3864">S₂</text>
+  <text x="218" y="90" font-size="14" font-style="italic" font-family="Cambria Math,serif" fill="#bf3b2b">P</text>
+  <line x1="64" y1="42" x2="204" y2="83" stroke="#1f3864" stroke-width="1.5" marker-end="url(#wv1)"/>
+  <line x1="64" y1="129" x2="204" y2="87" stroke="#1f3864" stroke-width="1.5" marker-end="url(#wv1)"/>
+  <text x="124" y="55" font-size="14" font-style="italic" font-family="Cambria Math,serif" fill="#1f3864">r₁</text>
+  <text x="124" y="122" font-size="14" font-style="italic" font-family="Cambria Math,serif" fill="#1f3864">r₂</text>
+</svg>`
+};
+/* =========================================================
+   迷你 TeX → MathML 转换器（只覆盖本页用到的 LaTeX 子集）
+   支持：^ _ \frac \sqrt \vec \int \sum \text \mathrm \begin{cases|aligned|pmatrix}
+   希腊字母 关系符 算符 \cos\sin\tan\arctan\ln \pm\cdot\times\neq\approx\propto 等
+   ========================================================= */
+const TEX = (function(){
+  const SYM = {
+    theta:'θ', lambda:'λ', varphi:'φ', phi:'ϕ', omega:'ω', alpha:'α', beta:'β',
+    gamma:'γ', delta:'δ', Delta:'Δ', mu:'μ', nu:'ν', tau:'τ', rho:'ρ', pi:'π',
+    sigma:'σ', epsilon:'ε', perp:'⊥', cdot:'·', times:'×', div:'÷', pm:'±',
+    mp:'∓', ne:'≠', neq:'≠', approx:'≈', propto:'∝', equiv:'≡',
+    ge:'≥', geq:'≥', le:'≤', leq:'≤', Rightarrow:'⇒', to:'→', rightarrow:'→',
+    leftarrow:'←', circ:'∘', infty:'∞', cdots:'⋯', ldots:'…', vdots:'⋮', ddots:'⋱',
+    partial:'∂', angle:'∠'
+  };
+  const OPS = { '+':'+', '-':'−', '=':'=', '<':'<', '>':'>', ',':',', ';':';', ':':':', '!':'!', '*':'*', '|':'|', '/':'/', '.':'.', '&':'&', '(':'(', ')':')', '[':'[', ']':']' };
+  function esc(s){ return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+  function conv(src, display){
+    // 预处理：\left \right 本页不需要自适应缩放，直接去掉
+    src = src.replace(/\\left|\\right/g, '');
+    let i = 0;
+
+    function seq(stops){
+      let out = '';
+      while (i < src.length){
+        const c = src[i];
+        if (stops && stops.indexOf(c) >= 0) break;
+        if (c === ' ' || c === '\n' || c === '\t'){ i++; continue; }
+        out += scripted();
+      }
+      return out;
+    }
+    function groupArg(){
+      if (src[i] === '{'){ i++; const s = seq('}'); if (src[i] === '}') i++; return s; }
+      return atom();
+    }
+    function rawArg(){
+      if (src[i] === '{'){
+        i++; let s = '', d = 1;
+        while (i < src.length){
+          const ch = src[i++];
+          if (ch === '{') d++;
+          else if (ch === '}'){ d--; if (!d) break; }
+          s += ch;
+        }
+        return s;
+      }
+      return src[i++];
+    }
+    function atom(){
+      const c = src[i];
+      if (c === '\\'){
+        i++;
+        let name = '';
+        if (/[a-zA-Z]/.test(src[i])){ while (i < src.length && /[a-zA-Z]/.test(src[i])) name += src[i++]; }
+        else { name = src[i]; i++; }
+        if (name === 'begin') return env();
+        if (name === 'frac'){ const a = groupArg(), b = groupArg(); return '<mfrac>' + a + b + '</mfrac>'; }
+        if (name === 'dfrac'){ const a = groupArg(), b = groupArg(); return '<mfrac>' + a + b + '</mfrac>'; }
+        if (name === 'sqrt'){ return '<msqrt>' + groupArg() + '</msqrt>'; }
+        if (name === 'vec'){ return '<mover accent="true">' + groupArg() + '<mo>→</mo></mover>'; }
+        if (name === 'overline' || name === 'underline'){ return '<munder>' + groupArg() + '<mo>‾</mo></munder>'; }
+        if (name === 'boxed' || name === 'textstyle' || name === 'limits' || name === 'nolimits') { return groupArg(); }
+        if (name === 'mathrm' || name === 'operatorname' || name === 'mathbf'){ const t = rawArg(); return '<mi mathvariant="normal">' + esc(t) + '</mi>'; }
+        if (name === 'text' || name === 'mbox' || name === 'mathrmx'){ return '<mtext>' + esc(rawArg()) + '</mtext>'; }
+        if (name === 'quad') return '<mspace width="1.7em"/>';
+        if (name === 'qquad') return '<mspace width="3.4em"/>';
+        if (name === ' ' ) return '<mspace width="0.28em"/>';
+        if (name === ',') return '<mspace width="0.17em"/>';
+        if (name === ';') return '<mspace width="0.28em"/>';
+        if (name === ':') return '<mspace width="0.17em"/>';
+        if (name === '!') return '';
+        if (name === 'cos' || name === 'sin' || name === 'tan' || name === 'cot' || name === 'ln' || name === 'log' || name === 'arctan' || name === 'max' || name === 'min') return '<mi>' + name + '</mi>';
+        if (name === 'int') return '<mo>∫</mo>';
+        if (name === 'sum') return '<mo>∑</mo>';
+        if (SYM[name]){
+          const ch = SYM[name];
+          if (name === 'circ') return '<mo>∘</mo>';
+          return (name === 'Delta') ? '<mi mathvariant="normal">' + ch + '</mi>' : '<mi>' + ch + '</mi>';
+        }
+        throw new Error('TeX: 未支持的命令 \\' + name);
+      }
+      if (c === '{'){ i++; const s = seq('}'); if (src[i] === '}') i++; return '<mrow>' + s + '</mrow>'; }
+      if (c === '(' || c === '['){
+        const close = c === '(' ? ')' : ']';
+        i++; const s = seq(close); if (src[i] === close) i++;
+        return '<mrow><mo>' + c + '</mo>' + s + '<mo>' + close + '</mo></mrow>';
+      }
+      if (/[0-9]/.test(c)){
+        let s = '';
+        while (i < src.length && /[0-9.]/.test(src[i])) s += src[i++];
+        return '<mn>' + s + '</mn>';
+      }
+      if (/[a-zA-Z]/.test(c)){ i++; return '<mi>' + c + '</mi>'; }
+      if (OPS[c] !== undefined){ i++; return '<mo>' + esc(OPS[c]) + '</mo>'; }
+      i++;
+      return '<mtext>' + esc(c) + '</mtext>';
+    }
+    function scripted(){
+      let base = atom();
+      let sub = null, sup = null;
+      while (i < src.length && (src[i] === '^' || src[i] === '_')){
+        const k = src[i++];
+        const a = '<mrow>' + groupArg() + '</mrow>';
+        if (k === '^') sup = a; else sub = a;
+      }
+      if (sub !== null && sup !== null) return '<msubsup>' + base + sub + sup + '</msubsup>';
+      if (sup !== null) return '<msup>' + base + sup + '</msup>';
+      if (sub !== null) return '<msub>' + base + sub + '</msub>';
+      return base;
+    }
+    function env(){
+      i++; let name = '';
+      while (i < src.length && src[i] !== '}') name += src[i++];
+      i++;
+      const endTag = '\\end{' + name + '}';
+      const end = src.indexOf(endTag, i);
+      if (end < 0) throw new Error('TeX: 环境未闭合 ' + name);
+      const content = src.slice(i, end);
+      i = end + endTag.length;
+      const rows = content.split(/\\\\/).map(r => r.split('&'));
+      let mt = '<mtable columnalign="' + (name === 'aligned' ? 'left' : 'left') + '" rowspacing="0.3em" columnspacing="1em">';
+      rows.forEach(cells => {
+        mt += '<mtr>' + cells.map(cl => {
+          const t = cl.trim();
+          if (!t) return '<mtd><mphantom><mi>a</mi></mphantom></mtd>';
+          return '<mtd>' + conv(t, false) + '</mtd>';
+        }).join('') + '</mtr>';
+      });
+      mt += '</mtable>';
+      if (name === 'pmatrix') return '<mrow><mo>(</mo>' + mt + '<mo>)</mo></mrow>';
+      if (name === 'vmatrix') return '<mrow><mo>|</mo>' + mt + '<mo>|</mo></mrow>';
+      if (name === 'bmatrix') return '<mrow><mo>[</mo>' + mt + '<mo>]</mo></mrow>';
+      if (name === 'cases')   return '<mrow><mo>{</mo>' + mt + '</mrow>';
+      return mt;
+    }
+    return '<math' + (display ? ' display="block"' : '') + '>' + seq() + '</math>';
+  }
+  return conv;
+})();
+
+/* 把题目里的 $…$ / $$…$$ 转为 MathML */
+function renderMath(html){
+  return html
+    .replace(/\$\$([\s\S]+?)\$\$/g, function(_, t){
+      return '<div class="mblock"><div class="mcenter">' + TEX(t.trim(), true) + '</div></div>';
+    })
+    .replace(/\$([^$]+?)\$/g, function(_, t){
+      return TEX(t.trim(), false);
+    });
+}
+/* =========================================================
+   题目数据（逐题录自《大学物理期末复习题-题目与解析》）
+   body/sol 用 HTML + $行内公式$ / $$独立公式$$，运行时转 MathML，离线可用
+   ========================================================= */
+const SECTIONS = [
+  { id:'s1', num:1, name:'质点运动学',
+    intro:'前两题是教材例题，训练把分量式合成矢量式、由运动方程消参求轨迹；后两题是课后习题，分别对应抛物线运动和匀速圆周运动的矢量描述。解题主线只有一条：先写分量，再对时间求导。',
+    items:[
+    { id:'s1-1', no:'例 1-2', kind:'ex', title:'位矢、位移、速度与加速度（6 问）',
+      body: String.raw`<p>一质点在 Oxy 平面上运动，运动方程为 $x=3t+5$，$y=\frac{1}{2}t^2+3t-4$，式中 $t$ 以 s 为单位，$x$、$y$ 均以 m 为单位。(1) 以时间 $t$ 为变量，写出质点位矢的表达式；(2) 求出 $t=1\ \text{s}$ 和 $t=2\ \text{s}$ 时刻的位矢，计算这 1 s 内质点的位移；(3) 计算 $t=0$ 到 $t=4\ \text{s}$ 内的平均速度；(4) 求出速度的表达式，并计算 $t=4\ \text{s}$ 时的速度；(5) 计算 $t=0$ 到 $t=4\ \text{s}$ 内的平均加速度；(6) 求出加速度的表达式，并计算 $t=4\ \text{s}$ 时的加速度。（位矢、位移、平均速度、瞬时速度、平均加速度、瞬时加速度都表示成直角坐标系中的矢量式。）</p>` },
+    { id:'s1-2', no:'例 1-6', kind:'ex', title:'由运动方程求轨迹、速度与加速度',
+      body: String.raw`<p>已知一质点的运动方程为 $\vec r=3t\vec i-4t^2\vec j$，式中 $r$ 以 m 为单位，$t$ 以 s 为单位，求质点运动的轨迹方程、速度和加速度。</p>` },
+    { id:'s1-3', no:'1.3.4', kind:'hw', title:'抛物线运动：轨迹方程与各运动学量',
+      body: String.raw`<p>一质点的运动方程为 $\vec r=2t\vec i+(4t^2-8)\vec j$ (SI)。求：(1) 质点的轨迹方程，并画出轨迹曲线；(2) 质点在 $t=1\ \text{s}$ 到 $t=2\ \text{s}$ 时间内的位移；(3) 质点的速度表达式以及在 $t=1\ \text{s}$ 时速度的大小和方向；(4) 质点的加速度表达式以及在 $t=1\ \text{s}$ 时加速度的大小和方向。</p>` },
+    { id:'s1-4', no:'1.3.5', kind:'hw', title:'匀速圆周运动的矢量描述',
+      body: String.raw`<p>一质点在 Oxy 平面内运动，其运动方程为 $x(t)=R\cos\omega t$ 和 $y(t)=R\sin\omega t$，式中 $R$ 和 $\omega$ 均为正值常量。求：(1) 质点的轨迹方程；(2) 质点在任意时刻的位矢、速度和加速度。</p>` }
+  ]},
+  { id:'s2', num:2, name:'动量守恒与动量定理',
+    intro:'概念辨析题抓“动量与角动量都是矢量、保守力与势能的对应关系”；爆炸题核心是把动能换成动量再分配；变力冲量必须对时间积分，注意冲量是矢量、积分要带方向。',
+    items:[
+    { id:'s2-1', no:'2.1.1', kind:'hw', mcq:1, ansIdx:2, title:'匀速圆周运动中的动量与角动量',
+      body: String.raw`<p>一质点做匀速圆周运动时（　）</p>`,
+      opts:['它的动量不变，对圆心的角动量也不变','它的动量不变，对圆心的角动量不断改变','它的动量不断改变，对圆心的角动量不变','它的动量不断改变，对圆心的角动量也不断改变'],
+      sol: String.raw`<p>速率不变，动量大小 $p=mv$ 不变，但速度方向沿切线时刻在变，所以动量不断改变，(A)(B) 错。对圆心的角动量 $\vec L=\vec r\times m\vec v$，大小 $L=mvR$ 恒定；方向垂直于圆平面，由右手螺旋定则确定，始终不变，故 (D) 错、(C) 对。</p>` },
+    { id:'s2-2', no:'2.1.2', kind:'hw', mcq:1, ansIdx:2, title:'内力可以改变系统的什么量',
+      body: String.raw`<p>质点系的内力可以改变（　）</p>`,
+      opts:['系统的总质量','系统的总动量','系统的总动能','系统的总角动量'],
+      sol: String.raw`<p>（原资料未附解析，以下提示供参考）内力成对出现、大小相等方向相反，不改变系统的总动量与总角动量；但一对内力作用点的位移可以不同，做功之和不一定为零——如爆炸时内力做功使系统总动能增大。故内力可以改变系统的总动能。</p>` },
+    { id:'s2-3', no:'2.1.3', kind:'hw', mcq:1, ansIdx:2, title:'功、势能与作用力的功',
+      body: String.raw`<p>对功的概念有以下几种说法：</p>
+<p>① 保守力做正功时，系统内相应的势能增加；</p>
+<p>② 质点沿闭合路径运动一周，保守力对质点做的功为零；</p>
+<p>③ 作用力与反作用力大小相等、方向相反，所以两者做的功的代数和必为零。</p>
+<p>在上述说法中（　）</p>`,
+      opts:['①、②是正确的','②、③是正确的','只有②是正确的','只有③是正确的'],
+      sol: String.raw`<p>①错：保守力做正功时势能减少，$W_{\text{保}}=-\Delta E_p$。②对：沿任意闭合路径保守力做功为零，这正是保守力的定义性质。③错：作用力与反作用力分别作用在两个物体上，各自位移一般不同，做功之和不一定为零——一对静摩擦力做功之和为零，一对滑动摩擦力做功之和为负，爆炸时内力做功之和为正。</p>` },
+    { id:'s2-4', no:'2.1.6', kind:'hw', mcq:1, ansIdx:1, title:'爆炸分裂中的动量守恒与动能',
+      body: String.raw`<p>质量为 $m$ 的炮弹水平飞行，其动能为 $E_k$。突然炮弹爆炸成质量相等的两块，其中一块向后飞行，动能为 $\frac{1}{2}E_k$，另一块向前飞行。则另一块的动能为（　）</p>`,
+      opts:['\\frac{8}{3}E_k','\\frac{9}{2}E_k','\\frac{1}{2}E_k','\\frac{3}{4}E_k'],
+      sol: String.raw`<p>爆炸瞬间内力远大于外力，系统水平方向动量守恒。取原飞行方向为正，爆炸前总动量</p>
+$$p_0=\sqrt{2mE_k}$$
+<p>向后的一块质量为 $m/2$、动能 $E_k/2$，其动量大小为</p>
+$$p_1=\sqrt{2\cdot\frac{m}{2}\cdot\frac{E_k}{2}}=\frac{1}{2}\sqrt{2mE_k}=\frac{p_0}{2}$$
+<p>方向向后，取 $-p_0/2$。由动量守恒，向前的一块动量为</p>
+$$p_2=p_0-\left(-\frac{p_0}{2}\right)=\frac{3}{2}p_0$$
+<p>其动能</p>
+$$E_{k2}=\frac{p_2^2}{2\cdot\frac{m}{2}}=\frac{9}{4}\cdot\frac{2mE_k}{m}=\frac{9}{2}E_k$$
+<p>故选 (B)。爆炸中化学能转化为动能，总动能由 $E_k$ 增至 $\frac{1}{2}E_k+\frac{9}{2}E_k=5E_k$。</p>` },
+    { id:'s2-5', no:'2.1.9', kind:'hw', mcq:1, ansIdx:2, fig:'cylinder', title:'转筒内壁上物块不下落的最小角速度',
+      body: String.raw`<p>一竖立的圆筒形转笼的半径为 $R$，绕中心轴转动，物块 A 紧靠在圆筒的内壁上，物块与圆筒间的静摩擦系数为 $\mu$。要使物块 A 不下落，圆筒转动的角速度 $\omega$ 至少应为（　）</p>`,
+      opts:['\\sqrt{\\frac{\\mu g}{R}}','\\sqrt{\\mu g}','\\sqrt{\\frac{g}{\\mu R}}','\\sqrt{\\frac{g}{R}}'],
+      sol: String.raw`<p>物块随筒一起转动，做半径 $R$ 的匀速圆周运动，向心力由筒壁弹力提供：$N=m\omega^2R$。竖直方向上重力与静摩擦平衡，恰好不滑落时静摩擦达到最大值 $f=\mu N$：</p>
+$$\mu m\omega^2R=mg$$
+<p>解得</p>
+$$\omega=\sqrt{\frac{g}{\mu R}}$$
+<p>角速度再大，所需摩擦更小，物块更不会下滑，故最小值即上式。</p>` },
+    { id:'s2-6', no:'2.3.6', kind:'hw', title:'变力冲量、动量变化与作用时间',
+      body: String.raw`<p>作用在质量为 $10\ \text{kg}$ 的物体上的力为 $\vec F=(10+2t)\vec i$ (N)，式中 $t$ 的单位是 s。(1) 求 4 s 后，该物体的动量和速度的变化量，以及力对物体的冲量；(2) 为了使该力的冲量为 $200\ \text{N·s}$，该力应在此物体上作用多久？</p>` },
+    { id:'s2-7', no:'2.3.9', kind:'hw', title:'枪管内变力的冲量与子弹质量',
+      body: String.raw`<p>一颗子弹由枪口射出时速率为 $v_0$，当子弹在枪筒内被加速时，它所受的合力为 $F=a-bt$ (N)，其中 $a$、$b$ 为常数，式中 $t$ 以 s 为单位。假设子弹运行到枪口处合力刚好为零。(1) 计算子弹通过枪筒全长所需的时间；(2) 求子弹所受的冲量；(3) 求子弹的质量。</p>` }
+  ]},
+  { id:'s3', num:3, name:'刚体定轴转动',
+    intro:'3.1.3 考转动惯量的物理意义；3.3.2 是转动参考系中的平衡问题，关键是支持力的方向沿半径、向心力指向转轴；3.3.4 是角动量守恒的典型模型（人—转台）。',
+    items:[
+    { id:'s3-1', no:'3.1.3', kind:'hw', mcq:1, ansIdx:2, title:'转动惯量的决定因素',
+      body: String.raw`<p>关于刚体的转动惯量，下列说法中正确的是（　）</p>`,
+      opts:['只取决于刚体的质量，与质量的空间分布和轴的位置无关','取决于刚体的质量和质量的空间分布，与轴的位置无关','取决于刚体的质量、质量的空间分布和轴的位置','只取决于轴的位置，与刚体的质量和质量的空间分布无关'],
+      sol: String.raw`<p>转动惯量 $J=\int r^2\,dm$，其中 $r$ 是质元到转轴的距离。因此它由总质量、质量的空间分布以及转轴位置三者共同决定，与刚体如何运动无关。故选 (C)。</p>` },
+    { id:'s3-2', no:'3.3.2', kind:'hw', fig:'bowl', title:'旋转半球碗内小球的角速度',
+      body: String.raw`<p>一光滑的内表面半径为 10 cm 的半球形碗，以角速度 $\omega$ 绕其对称轴 OC 旋转。若放在碗内表面上的一个小球 P 相对于碗静止，其位置高于碗底 4 cm，则碗旋转的角速度应为多少？</p>` },
+    { id:'s3-3', no:'3.3.4', kind:'hw', title:'转台上人沿半径外跑时的角速度',
+      body: String.raw`<p>一半径为 $R$ 的水平圆转台可绕通过其中心的竖直固定光滑轴转动，转动惯量为 $J$。开始时转台以角速度 $\omega_0$ 转动，此时有一质量为 $m$ 的人站在转台中心，随后人沿半径向外跑去，当人到达转台边缘时，转台的角速度为多少？</p>` }
+  ]},
+  { id:'s4', num:4, name:'振动与波动',
+    intro:'4.1.1 用旋转矢量判断初相，注意“位移为负、速率向正”对应矢量在第三象限；4.1.11 是相位差与干涉条件；4.1.12 要区分行波质元与孤立振子；4.3.9、4.3.10 都是同方向同频率简谐振动的合成，用旋转矢量（或余弦定理）最快。',
+    items:[
+    { id:'s4-1', no:'4.1.1', kind:'hw', mcq:1, ansIdx:1, figOpts:1, title:'简谐振动初态的旋转矢量表示',
+      body: String.raw`<p>一质点做简谐振动，振幅为 $A$，在起始时刻质点的位移为 $-A/2$，且沿 $x$ 轴正方向运动，代表此简谐振动的旋转矢量图为（　）</p>`,
+      opts:[{svg:'vecA'},{svg:'vecB'},{svg:'vecC'},{svg:'vecD'}],
+      sol: String.raw`<p>旋转矢量 $\vec A$ 以角速度 $\omega$ 逆时针转动，它在 $x$ 轴上的投影即位移 $x=A\cos(\omega t+\varphi)$。起始时刻 $x=-A/2$，故矢量只能指向第二象限（$\varphi=120^\circ$）或第三象限（$\varphi=240^\circ$）；又因质点沿 $x$ 轴正方向运动，投影须随转动增大，即</p>
+$$v_0=-A\omega\sin\varphi>0$$
+<p>要求 $\sin\varphi<0$，故 $\varphi=240^\circ$，矢量指向左下方。逐项看：图 (A) 矢量在第一象限，投影为 $+A/2$；图 (C) 矢量在第四象限，投影为 $+A/2$；图 (D) 矢量在第二象限，投影虽为 $-A/2$，但逆时针转下去投影将减小（质点向 $x$ 轴负向运动）；只有图 (B) 矢量在第三象限、投影为 $-A/2$ 且逆时针转动时投影增大。故选 (B)。</p>` },
+    { id:'s4-2', no:'4.1.7', kind:'hw', mcq:1, ansIdx:3, title:'动能和势能相等处的位移',
+      body: String.raw`<p>在简谐振动过程中，在动能和势能相等的位置，质点的位移等于（　）</p>`,
+      opts:['\\pm\\frac{A}{4}','\\pm\\frac{A}{2}','\\pm\\frac{\\sqrt{3}}{2}A','\\pm\\frac{\\sqrt{2}}{2}A'],
+      sol: String.raw`<p>简谐振动总能量：</p>
+$$E=\frac{1}{2}kA^2$$
+<p>势能：</p>
+$$E_p=\frac{1}{2}kx^2$$
+<p>动能与势能相等时 $E_p=\frac{1}{2}E$，即</p>
+$$\frac{1}{2}kx^2=\frac{1}{2}\cdot\frac{1}{2}kA^2\ \Rightarrow\ x^2=\frac{A^2}{2}$$
+<p>所以 $x=\pm\frac{\sqrt{2}}{2}A$，选 (D)。</p>` },
+    { id:'s4-3', no:'4.1.11', kind:'hw', mcq:1, ansIdx:3, fig:'waves', title:'两相干波干涉加强的条件',
+      body: String.raw`<p>两列波长均为 $\lambda$ 的相干波在 P 点相遇。波在 $S_1$ 点的振动初相位是 $\varphi_1$，$S_1$ 点到 P 点的距离是 $r_1$；波在 $S_2$ 点的振动初相位是 $\varphi_2$，$S_2$ 点到 P 点的距离是 $r_2$。以 $k$ 表示零或正、负整数，则 P 点干涉加强的条件为（　）</p>`,
+      opts:['r_2-r_1=k\\lambda','\\varphi_2-\\varphi_1=2k\\pi','\\varphi_2-\\varphi_1+\\frac{2\\pi(r_2-r_1)}{\\lambda}=2k\\pi','\\varphi_2-\\varphi_1+\\frac{2\\pi(r_1-r_2)}{\\lambda}=2k\\pi'],
+      sol: String.raw`<p>设波沿 $r$ 方向传播，波源初相为 $\varphi$，则传到距离 $r$ 处时相位落后 $\frac{2\pi r}{\lambda}$（时间延迟 $r/u$ 乘以 $\omega$）。于是 P 点处两列波的相位分别为</p>
+$$\varphi_{1P}=\varphi_1-\frac{2\pi r_1}{\lambda},\qquad \varphi_{2P}=\varphi_2-\frac{2\pi r_2}{\lambda}$$
+<p>相位差</p>
+$$\Delta\varphi=\varphi_{2P}-\varphi_{1P}=(\varphi_2-\varphi_1)+\frac{2\pi}{\lambda}(r_1-r_2)$$
+<p>干涉加强要求 $\Delta\varphi=2k\pi$，即 (D) 式。若两波源同相（$\varphi_1=\varphi_2$），则退化为波程差 $r_1-r_2=k\lambda$。</p>` },
+    { id:'s4-4', no:'4.1.12', kind:'hw', mcq:1, ansIdx:3, title:'行波中质元的能量传递',
+      body: String.raw`<p>一平面简谐波在弹性介质中传播，质元从平衡位置到最大位移处的过程中（　）</p>`,
+      opts:['它的动能转化为势能','它的势能转化为动能','它从相邻的一段质元获得能量，其能量逐渐增大','它把自己的能量传给相邻的一段质元，其能量逐渐减小'],
+      sol: String.raw`<p>平面简谐行波中，质元的动能和势能<b>同相</b>变化：在平衡位置时速度最大、形变也最大，二者同时最大；在最大位移处速度为零、形变也为零，二者同时为零。所以质元从平衡位置到最大位移处的过程中，动能和势能都减小，总机械能减小——减小的能量传给了相邻质元。这与孤立的弹簧振子（动能势能互相转化、总能量守恒）完全不同。故选 (D)。</p>` },
+    { id:'s4-5', no:'4.3.9', kind:'hw', title:'同方向同频率简谐振动的合成',
+      body: String.raw`<p>采用最简单的方法求出下列两组简谐振动合成后所得合振幅：</p>
+<p>(1) $x_1=5\cos(3t+\pi/3)\ \text{cm}$，$x_2=5\cos(3t+7\pi/3)\ \text{cm}$；</p>
+<p>(2) $x_1=5\cos(3t+\pi/3)\ \text{cm}$，$x_2=5\cos(3t+4\pi/3)\ \text{cm}$。</p>` },
+    { id:'s4-6', no:'4.3.10', kind:'hw', title:'相位相反的振动合成与合振动方程',
+      body: String.raw`<p>一质点同时参与两个在同一直线上的简谐振动，振动方程分别为 $x_1=0.4\cos(2t+\pi/6)\ \text{m}$，$x_2=0.3\cos(2t-5\pi/6)\ \text{m}$。求合振动的振幅和初相位，并写出振动方程。</p>` }
+  ]},
+  { id:'s5', num:5, name:'气体动理论',
+    intro:'5.1.4 辨析温度的微观意义（统计性、对应平均平动动能）；5.1.6 直接套理想气体内能公式，注意区分“1 mol 用 R”与“一个分子用 k”。',
+    items:[
+    { id:'s5-1', no:'5.1.4', kind:'hw', mcq:1, ansIdx:1, title:'温度概念的微观意义',
+      body: String.raw`<p>关于温度的意义，有下列几种说法：</p>
+<p>① 气体的温度是分子平均平动动能的量度；</p>
+<p>② 气体的温度是大量气体分子热运动的集体表现，具有统计意义；</p>
+<p>③ 温度的高低反映物质内部分子运动剧烈程度的不同；</p>
+<p>④ 从微观上看，气体的温度表示每个气体分子的冷热程度。</p>
+<p>这些说法中正确的是（　）</p>`,
+      opts:['①②④','①②③','②③④','①③④'],
+      sol: String.raw`<p>温度为分子平均平动动能的量度（平均平动动能只由温度决定），①对；温度是大量分子热运动的集体表现、具有统计意义，对单个分子谈温度没有意义，②对、④错；温度越高分子热运动越剧烈，③对。故选 (B)。</p>` },
+    { id:'s5-2', no:'5.1.6', kind:'hw', mcq:1, ansIdx:2, title:'刚性双原子分子理想气体的内能',
+      body: String.raw`<p>$1\ \text{mol}$ 刚性双原子分子理想气体，当温度为 $T$ 时，其内能为（　）</p>`,
+      opts:['\\frac{3}{2}RT','\\frac{3}{2}kT','\\frac{5}{2}RT','\\frac{5}{2}kT'],
+      sol: String.raw`<p>刚性双原子分子的自由度 $i=3+2=5$（3 个平动、2 个转动）。理想气体内能是分子各种运动形式动能的总和：一个分子为 $\frac{i}{2}kT$，1 mol 气体为</p>
+$$E=\nu\frac{i}{2}RT=\frac{5}{2}RT$$
+<p>(B)(D) 用的是玻尔兹曼常量 $k$，对应单个分子的平均能量而不是 1 mol 气体的内能，故错。选 (C)。</p>` }
+  ]},
+  { id:'s6', num:6, name:'热力学基础',
+    intro:'6.1.3、6.1.12 用热力学第一定律 $Q=\Delta E+W$ 做过程辨析，抓住“理想气体内能只由温度决定”这一条；6.3.6、6.3.7 是等容、等温、等压过程的热量计算，核心是 $Q=\nu C_{V,m}\Delta T$、$Q=\nu C_{p,m}\Delta T$ 与 $W=\nu R\Delta T$ 三组关系。',
+    items:[
+    { id:'s6-1', no:'6.1.3', kind:'hw', mcq:1, ansIdx:2, title:'温度升高与吸热、做功、内能的关系',
+      body: String.raw`<p>一定量的理想气体，经历某过程后，温度升高了。根据热力学定律，可以断定：</p>
+<p>① 该理想气体系统在此过程中吸了热；</p>
+<p>② 在此过程中外界对该理想气体系统做了正功；</p>
+<p>③ 该理想气体系统的内能增加了；</p>
+<p>④ 在此过程中理想气体系统既从外界吸了热，又对外界做了正功。</p>
+<p>以上说法中正确的是（　）</p>`,
+      opts:['①③','②③','③','③④','④'],
+      sol: String.raw`<p>理想气体内能只是温度的单值函数，温度升高则内能一定增加，③对。由 $Q=\Delta E+W$（$W$ 为系统对外做的功），$\Delta E>0$ 时 $Q$ 与 $W$ 可正、可负、可为零：绝热压缩时 $Q=0$、外界做功、温度升高；等容升温时 $W=0$；等压升温时 $Q>0$ 且 $W>0$。因此①②④都不能断定。选 (C)。</p>` },
+    { id:'s6-2', no:'6.1.12', kind:'hw', mcq:1, ansIdx:1, title:'理想气体各种过程的可能性判断',
+      body: String.raw`<p>对一定量的理想气体，下列所述过程中可能发生的是（　）</p>`,
+      opts:['等容加热，内能减少，压强升高','等温压缩，放出热量，压强升高','等压压缩，吸收热量，内能增加','绝热压缩，内能减少，压强升高'],
+      sol: String.raw`<p>(A) 等容加热 $Q=\Delta E>0$，温度升高、内能增加，与“内能减少”矛盾，错。(B) 等温压缩 $\Delta E=0$，外界对气体做功，气体放热；由 $pV=\text{常量}$，$V$ 减小则 $p$ 升高，可能，对。(C) 等压压缩，$V\propto T$，体积减小则温度降低，内能减少且放热，错。(D) 绝热压缩 $Q=0$，外界做正功，$\Delta E>0$，内能增加、温度升高、压强升高，与“内能减少”矛盾，错。选 (B)。</p>` },
+    { id:'s6-3', no:'6.3.6', kind:'hw', title:'氢气在等容、等温、等压过程中吸热后的状态',
+      body: String.raw`<p>将 500 J 的热量传递给标准状态下 2 mol 的氢气。(1) 若体积保持不变，氢气的温度变为多少？(2) 若温度保持不变，氢气的压强及体积各变为多少？(3) 若压强保持不变，氢气的温度及体积各变为多少？</p>` },
+    { id:'s6-4', no:'6.3.7', kind:'hw', title:'等压过程中做功与吸热的比例关系',
+      body: String.raw`<p>一定量的某种理想气体在等压过程中对外界做功 200 J。问：(1) 若气体为单原子分子气体，该过程中需要吸热多少？(2) 若气体为双原子分子气体，则需要吸热多少？</p>` }
+  ]}
+];
+
+/* 计算题解析与答案（原资料逐题录入） */
+const SOL = {
+'s1-1': { sol: String.raw`<p>(1) 把两个分量直接合成矢量式：</p>
+$$\vec r=(3t+5)\vec i+\left(\frac{1}{2}t^2+3t-4\right)\vec j$$
+<p>(2) 将 $t=1\ \text{s}$、$t=2\ \text{s}$ 分别代入，得 $\vec r_1=8\vec i-0.5\vec j$ (m)，$\vec r_2=11\vec i+4\vec j$ (m)。这 1 s 内的位移为</p>
+$$\Delta\vec r=\vec r_2-\vec r_1=3\vec i+4.5\vec j\ \text{m}$$
+<p>其大小 $|\Delta\vec r|=\sqrt{3^2+4.5^2}\approx 5.41\ \text{m}$，方向与 $x$ 轴正向夹角 $\arctan(4.5/3)\approx 56.3^\circ$。</p>
+<p>(3) $t=0$ 时 $\vec r_0=5\vec i-4\vec j$，$t=4\ \text{s}$ 时 $\vec r_4=17\vec i+16\vec j$，位移 $\Delta\vec r=12\vec i+20\vec j$，故平均速度</p>
+$$\vec v=\frac{\Delta\vec r}{\Delta t}=\frac{12\vec i+20\vec j}{4}=3\vec i+5\vec j\ \text{m/s}$$
+<p>(4) 对位矢求导得速度：</p>
+$$\vec v=\frac{d\vec r}{dt}=3\vec i+(t+3)\vec j\ \text{m/s}$$
+<p>(5) $t=0$ 时 $\vec v_0=3\vec i+3\vec j$，$t=4\ \text{s}$ 时 $\vec v_4=3\vec i+7\vec j$，平均加速度</p>
+$$\vec a=\frac{\vec v_4-\vec v_0}{\Delta t}=\frac{(3\vec i+7\vec j)-(3\vec i+3\vec j)}{4}=1\vec j\ \text{m/s}^2$$
+<p>(6) 对速度求导得加速度：</p>
+$$\vec a=\frac{d\vec v}{dt}=1\vec j\ \text{m/s}^2$$` },
+'s1-2': { sol: String.raw`<p>先写分量式：$x=3t$，$y=-4t^2$。</p>
+<p>消去参数 $t$：由 $x=3t$ 得 $t=x/3$，代入得 $y=-\frac{4}{9}x^2$，即轨迹方程为</p>
+$$4x^2+9y=0\quad(x\ge 0)$$
+<p>这是顶点在原点、开口沿 $y$ 轴负方向的抛物线；因 $t\ge 0$ 故 $x\ge 0$，只取右半支。</p>
+<p>速度：</p>
+$$\vec v=\frac{d\vec r}{dt}=3\vec i-8t\vec j$$
+<p>大小 $v=\sqrt{3^2+(-8t)^2}=\sqrt{9+64t^2}$ m/s，方向与 $x$ 轴正向的夹角 $\theta=\arctan(-8t/3)$（在第四象限）。</p>
+<p>加速度：</p>
+$$\vec a=\frac{d\vec v}{dt}=-8\vec j$$
+<p>即加速度为恒矢量，方向沿 $y$ 轴负向，大小 $8\ \text{m/s}^2$。</p>`,
+  ans: String.raw`轨迹 $4x^2+9y=0\ (x\ge 0)$；$\vec v=3\vec i-8t\vec j$；$\vec a=-8\vec j$。` },
+'s1-3': { sol: String.raw`<p>(1) 由分量式 $x=2t$，$y=4t^2-8$，得 $t=x/2$，代入得</p>
+$$y=x^2-8\quad(x\ge 0)$$
+<p>轨迹是顶点在 $(0,-8)$、开口向上的抛物线，因 $t\ge 0$ 取右半支。</p>
+<p>(2) $t=1\ \text{s}$ 时 $\vec r_1=2\vec i-4\vec j$；$t=2\ \text{s}$ 时 $\vec r_2=4\vec i+8\vec j$。故</p>
+$$\Delta\vec r=\vec r_2-\vec r_1=2\vec i+12\vec j$$
+<p>大小 $|\Delta\vec r|=\sqrt{2^2+12^2}=\sqrt{148}\approx 12.2\ \text{m}$，方向与 $x$ 轴正向夹角 $\arctan(6)\approx 80.5^\circ$。</p>
+<p>(3) $\vec v=\frac{d\vec r}{dt}=2\vec i+8t\vec j$。$t=1\ \text{s}$ 时 $\vec v_1=2\vec i+8\vec j$，大小 $v=\sqrt{68}\approx 8.25\ \text{m/s}$，方向与 $x$ 轴正向夹角 $\arctan(4)\approx 76.0^\circ$。</p>
+<p>(4) $\vec a=\frac{d\vec v}{dt}=8\vec j$，为恒矢量。$t=1\ \text{s}$ 时大小 $8\ \text{m/s}^2$，方向沿 $y$ 轴正向。</p>`,
+  ans: String.raw`(1) $y=x^2-8\ (x\ge 0)$；(2) $\Delta\vec r=2\vec i+12\vec j$；(3) $v=8.25\ \text{m/s}$，与 $x$ 轴正向夹角 $76.0^\circ$；(4) $a=8\ \text{m/s}^2$，沿 $y$ 轴正向。` },
+'s1-4': { sol: String.raw`<p>(1) 由两式平方相加，利用 $\cos^2\omega t+\sin^2\omega t=1$ 得</p>
+$$x^2+y^2=R^2$$
+<p>轨迹是以原点为圆心、半径为 $R$ 的圆。</p>
+<p>(2) 位矢</p>
+$$\vec r=R\cos\omega t\,\vec i+R\sin\omega t\,\vec j$$
+<p>速度</p>
+$$\vec v=\frac{d\vec r}{dt}=-R\omega\sin\omega t\,\vec i+R\omega\cos\omega t\,\vec j$$
+<p>大小 $v=R\omega$ 恒定，方向沿圆周切线（逆时针）。加速度</p>
+$$\vec a=\frac{d\vec v}{dt}=-R\omega^2\cos\omega t\,\vec i-R\omega^2\sin\omega t\,\vec j=-\omega^2\vec r$$
+<p>大小 $a=R\omega^2$，方向与位矢反向、始终指向圆心，即向心加速度。可见这是角速度为 $\omega$、周期 $T=2\pi/\omega$ 的匀速圆周运动。</p>`,
+  ans: String.raw`(1) $x^2+y^2=R^2$；(2) $\vec a=-\omega^2\vec r$，$a=R\omega^2$ 指向圆心，$v=R\omega$ 沿切线。` },
+'s2-6': { sol: String.raw`<p>(1) 变力的冲量用积分求：</p>
+$$\vec I=\int_0^4\vec F\,dt=\int_0^4(10+2t)\,dt\,\vec i=[10t+t^2]_0^4\,\vec i=56\vec i$$
+<p>即冲量大小为 $56\ \text{N·s}$，方向沿 $x$ 轴正向。由动量定理 $\Delta\vec p=\vec I$，得</p>
+$$\Delta\vec p=56\vec i\ \text{kg·m/s},\qquad \Delta\vec v=\frac{\Delta\vec p}{m}=\frac{56\vec i}{10}=5.6\vec i\ \text{m/s}$$
+<p>(2) 设作用时间为 $T$，则</p>
+$$\int_0^T(10+2t)\,dt=10T+T^2=200$$
+<p>解 $T^2+10T-200=0$，得 $T=10\ \text{s}$（$T=-20\ \text{s}$ 舍去）。</p>`,
+  ans: String.raw`(1) $\vec I=\Delta\vec p=56\vec i\ \text{N·s}$，$\Delta\vec v=5.6\vec i\ \text{m/s}$；(2) $T=10\ \text{s}$。` },
+'s2-7': { sol: String.raw`<p>(1) 子弹到枪口时合力刚好为零，即 $a-bt_0=0$，故</p>
+$$t_0=\frac{a}{b}$$
+<p>(2) 冲量</p>
+$$I=\int_0^{t_0}(a-bt)\,dt=\left[at-\frac{1}{2}bt^2\right]_0^{t_0}=at_0-\frac{1}{2}bt_0^2=\frac{a^2}{2b}$$
+<p>(3) 子弹由静止加速到 $v_0$，由动量定理 $I=mv_0-0$，得</p>
+$$m=\frac{I}{v_0}=\frac{a^2}{2bv_0}$$`,
+  ans: String.raw`(1) $t_0=\frac{a}{b}$；(2) $I=\frac{a^2}{2b}$；(3) $m=\frac{a^2}{2bv_0}$。` },
+'s3-2': { sol: String.raw`<p>设小球所在半径 OP 与竖直向下方向的夹角为 $\theta$。由几何关系</p>
+$$R\cos\theta=R-h$$
+<p>代入 $R=0.10\ \text{m}$、$h=0.04\ \text{m}$，得 $\cos\theta=0.6$，$\sin\theta=0.8$。</p>
+<p>小球随碗做水平匀速圆周运动，其圆半径为 $r=R\sin\theta$。受力：重力 $mg$ 竖直向下，碗壁支持力 $N$ 沿半径指向球心。竖直方向平衡、水平方向提供向心力：</p>
+$$N\cos\theta=mg,\qquad N\sin\theta=m\omega^2r=m\omega^2R\sin\theta$$
+<p>由第二式得 $N=m\omega^2R$，代入第一式得</p>
+$$\omega^2R\cos\theta=g$$
+<p>所以</p>
+$$\omega=\sqrt{\frac{g}{R\cos\theta}}=\sqrt{\frac{9.8}{0.10\times 0.6}}=\sqrt{163.3}\approx 12.8\ \text{rad/s}$$`,
+  ans: String.raw`$\omega\approx 12.8\ \text{rad/s}$（取 $g=10\ \text{m/s}^2$ 时约为 $12.9\ \text{rad/s}$）。` },
+'s3-3': { sol: String.raw`<p>把转台和人看作一个系统。竖直轴光滑，系统对该轴所受外力矩为零，角动量守恒。初态人在中心，对轴的角动量为零：</p>
+$$L_0=J\omega_0$$
+<p>末态人到达边缘（离轴 $R$），随转台以角速度 $\omega$ 转动：</p>
+$$L=(J+mR^2)\omega$$
+<p>由 $L=L_0$ 得</p>
+$$\omega=\frac{J\omega_0}{J+mR^2}$$
+<p>可见转台变慢。系统转动动能由 $\frac{1}{2}J\omega_0^2$ 变为 $\frac{1}{2}(J+mR^2)\omega^2=\frac{1}{2}\cdot\frac{J^2\omega_0^2}{J+mR^2}$，减小了，减少量用于人向外跑时肌肉做功所消耗的能量。</p>`,
+  ans: String.raw`$\omega=\frac{J\omega_0}{J+mR^2}$。` },
+'s4-5': { sol: String.raw`<p>同方向、同频率振动合成，合振幅</p>
+$$A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi},\qquad \Delta\varphi=\varphi_2-\varphi_1$$
+<p>最简便的方法是看相位差并直接用旋转矢量（同向相加、反向相减）。</p>
+<p>(1) $\Delta\varphi=(3t+7\pi/3)-(3t+\pi/3)=2\pi$，两振动同相，旋转矢量方向相同：</p>
+$$A=A_1+A_2=5+5=10\ \text{cm}$$
+<p>(2) $\Delta\varphi=(3t+4\pi/3)-(3t+\pi/3)=\pi$，两振动反相，旋转矢量方向相反：</p>
+$$A=|A_1-A_2|=|5-5|=0$$`,
+  ans: String.raw`(1) $10\ \text{cm}$；(2) $0$。` },
+'s4-6': { sol: String.raw`<p>两振动同方向、同角频率 $\omega=2\ \text{rad/s}$。相位差</p>
+$$\Delta\varphi=\varphi_2-\varphi_1=-\frac{5\pi}{6}-\frac{\pi}{6}=-\pi$$
+<p>即两振动反相，合振幅等于两振幅之差的绝对值：</p>
+$$A=|A_1-A_2|=|0.4-0.3|=0.1\ \text{m}$$
+<p>反相合成的初相位取振幅较大者的初相位，即 $\varphi=\pi/6$。所以合振动方程为</p>
+$$x=0.1\cos\left(2t+\frac{\pi}{6}\right)\ \text{m}$$
+<p>验证：$0.4\cos(2t+\pi/6)+0.3\cos(2t+\pi/6-\pi)=0.4\cos(2t+\pi/6)-0.3\cos(2t+\pi/6)=0.1\cos(2t+\pi/6)$。</p>`,
+  ans: String.raw`$A=0.1\ \text{m}$，$\varphi=\pi/6$，$x=0.1\cos(2t+\pi/6)\ \text{m}$。` },
+'s6-3': { sol: String.raw`<p>标准状态 $T_0=273\ \text{K}$，$p_0=1.013\times 10^5\ \text{Pa}$；氢气为刚性双原子分子气体，$i=5$，$C_{V,m}=\frac{5}{2}R$，$C_{p,m}=\frac{7}{2}R$。初态体积</p>
+$$V_0=\frac{\nu RT_0}{p_0}=\frac{2\times 8.31\times 273}{1.013\times 10^5}\approx 4.48\times 10^{-2}\ \text{m}^3=44.8\ \text{L}$$
+<p>(1) 等容过程 $W=0$，$Q=\Delta E=\nu C_{V,m}\Delta T=\nu\frac{5}{2}R\Delta T$，故</p>
+$$\Delta T=\frac{Q}{\nu\cdot\frac{5}{2}R}=\frac{500}{2\times\frac{5}{2}\times 8.31}\approx 12.0\ \text{K}$$
+<p>温度变为 $T=273+12.0=285\ \text{K}$（压强随之升高到约 $1.06\times 10^5\ \text{Pa}$）。</p>
+<p>(2) 等温过程 $\Delta T=0$、$\Delta E=0$，$Q=W=\nu RT_0\ln\frac{V}{V_0}$，故</p>
+$$\ln\frac{V}{V_0}=\frac{Q}{\nu RT_0}=\frac{500}{2\times 8.31\times 273}\approx 0.110$$
+<p>得 $\frac{V}{V_0}=e^{0.110}\approx 1.116$，于是</p>
+$$V=1.116V_0\approx 50.0\ \text{L},\qquad p=\frac{\nu RT_0}{V}=\frac{p_0}{1.116}\approx 9.08\times 10^4\ \text{Pa}$$
+<p>(3) 等压过程 $Q=\nu C_{p,m}\Delta T=\nu\frac{7}{2}R\Delta T$，故</p>
+$$\Delta T=\frac{Q}{\nu\cdot\frac{7}{2}R}=\frac{500}{2\times\frac{7}{2}\times 8.31}\approx 8.60\ \text{K}$$
+<p>温度变为 $T=273+8.60=281.6\ \text{K}$；等压时 $V\propto T$，</p>
+$$V=V_0\frac{T}{T_0}=44.8\times\frac{281.6}{273}\approx 46.2\ \text{L}$$`,
+  ans: String.raw`(1) $285\ \text{K}$；(2) $p\approx 9.08\times 10^4\ \text{Pa}$，$V\approx 50.0\ \text{L}$；(3) $T\approx 281.6\ \text{K}$，$V\approx 46.2\ \text{L}$。` },
+'s6-4': { sol: String.raw`<p>等压过程对外做功与吸热量都正比于 $\Delta T$：</p>
+$$W=p\Delta V=\nu R\Delta T=200\ \text{J}$$
+$$Q=\nu C_{p,m}\Delta T=\frac{C_{p,m}}{R}\cdot\nu R\Delta T=\frac{i+2}{2}W$$
+<p>(1) 单原子分子 $i=3$，$C_{p,m}=\frac{5}{2}R$：</p>
+$$Q=\frac{5}{2}\times 200=500\ \text{J}$$
+<p>(2) 双原子分子 $i=5$，$C_{p,m}=\frac{7}{2}R$：</p>
+$$Q=\frac{7}{2}\times 200=700\ \text{J}$$`,
+  ans: String.raw`(1) $500\ \text{J}$；(2) $700\ \text{J}$。` }
+};
+/* =========================================================
+   数据预处理 + 存储
+   ========================================================= */
+const LETTERS = 'ABCDE';
+const ALL = [], BYID = {}, SECBYID = {};
+function ansHTML(it){
+  if (it.mcq) return '<div class="ansline">答案 ' + LETTERS[it.ansIdx] + '</div>';
+  if (it.ans) return '<div class="ansline">答案 ' + renderMath(it.ans) + '</div>';
+  return '';
+}
+function figHTML(it){ return (it.fig && FIGS[it.fig]) ? '<div class="figwrap">' + FIGS[it.fig] + '</div>' : ''; }
+
+SECTIONS.forEach(sec => {
+  SECBYID[sec.id] = sec;
+  sec.items.forEach(it => {
+    const s = SOL[it.id];
+    if (s){ it.sol = s.sol; if (s.ans) it.ans = s.ans; }
+    it.secId = sec.id; it.secName = sec.name; it.secNum = sec.num;
+    it.html = renderMath(it.body);
+    it.solHTML = it.sol ? '<div class="sol-tag">解析</div><div class="sol-body">' + renderMath(it.sol) + '</div>' + ansHTML(it) : '<div class="sol-tag">解析</div><div class="sol-body" style="color:var(--muted)">（原资料未提供解析）</div>';
+    it.plain = (it.body + (it.sol || '') + (it.opts || []).map(o => typeof o === 'string' ? o : '').join(' ')).replace(/\$\$?|\\(?:begin|end)\{[a-z]+\}|\\[a-zA-Z]+/g, ' ').replace(/[{}&]/g, ' ').replace(/\s+/g, ' ');
+    it.idx = ALL.length;
+    ALL.push(it); BYID[it.id] = it;
+  });
+});
+const TOTAL = ALL.length;
+
+const STORE_KEY = 'physics-final-review-v1';
+let S = { st:{}, notes:{} };
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw){ const d = JSON.parse(raw); if (d && d.st) S = { st:d.st || {}, notes:d.notes || {} }; }
+} catch(e){}
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch(e){} }
+
+let filter = 'all';
+let query = '';
+let secFilter = null;
+
+function esc(s){ return s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
+function statusOf(id){ return S.st[id] || 0; }
+function counts(){ const c = { 0:0, 1:0, 2:0 }; ALL.forEach(it => c[statusOf(it.id)]++); return c; }
+function badgeHTML(st){
+  if (st === 1) return '<span class="badge b-1">已会</span>';
+  if (st === 2) return '<span class="badge b-2">需复习</span>';
+  return '<span class="badge b-0">未做</span>';
+}
+
+/* =========================================================
+   视图切换
+   ========================================================= */
+let curView = 'home';
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]');
+  if (b) go(b.dataset.view);
+});
+function go(v){
+  curView = v;
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id === 'view-' + v));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  if (v === 'home') renderHome();
+  else if (v === 'drill') renderDrill();
+  else if (v === 'know') renderKnow();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* =========================================================
+   选项渲染
+   ========================================================= */
+function optsHTML(it, interactive, picked){
+  if (!it.opts) return '';
+  const gridCls = it.figOpts ? 'opts figs' : 'opts';
+  return '<div class="' + gridCls + '">' + it.opts.map((o, i) => {
+    const inner = (typeof o === 'object' && o.svg) ? '<div class="of">' + FIGS[o.svg] + '</div>' : '<span class="ov">' + renderMath('$' + o + '$') + '</span>';
+    const rightCls = (picked != null && i === it.ansIdx) ? ' right' : '';
+    const wrongCls = (picked === i && picked !== it.ansIdx) ? ' wrong' : '';
+    const lockCls = picked != null ? ' lock' : '';
+    const statCls = interactive ? '' : ' static';
+    return '<div class="opt' + statCls + rightCls + wrongCls + lockCls + '"' + (interactive ? ' data-opt="' + i + '"' : '') + '><span class="ol">(' + LETTERS[i] + ')</span>' + inner + '</div>';
+  }).join('') + '</div>';
+}
+
+/* =========================================================
+   题库视图
+   ========================================================= */
+function secStats(sec){
+  let c1 = 0, c2 = 0;
+  sec.items.forEach(it => { const s = statusOf(it.id); if (s === 1) c1++; else if (s === 2) c2++; });
+  return { c1, c2, n:sec.items.length, done:c1 + c2 };
+}
+
+function renderHome(){
+  const c = counts();
+  const chips = [
+    ['all','全部', c[0]+c[1]+c[2]],
+    ['0','未做', c[0]],
+    ['1','已会', c[1]],
+    ['2','需复习', c[2]]
+  ];
+  const secChips = SECTIONS.map(sec => {
+    const st = secStats(sec);
+    return `<button class="secchip ${secFilter === sec.id ? 'on' : ''}" data-sec="${sec.id}"><span class="sn">${sec.num}</span>${sec.name}<span style="opacity:.65">${st.c1}/${st.n}</span></button>`;
+  }).join('');
+
+  document.getElementById('view-home').innerHTML = `
+    <section class="hero">
+      <p class="eyebrow">大学物理期末 · 复习题与知识点</p>
+      <h1>六大章节，26 道题，<br>一题一题<em>过</em>。</h1>
+      <p class="lead">质点运动学、动量与能量、刚体转动、振动与波动、气体动理论、热力学基础。选择题可以直接点选项自测，计算题先自己想再看解析。公式全部在浏览器本地渲染，不联网也能用；标记、笔记、进度都存在本机。</p>
+      <div class="strip">
+        <span>六章</span><b>26 道题</b><span>·</span><span>已会</span><b id="h-w1">${c[1]}</b><span>·</span><span>需复习</span><b id="h-w2">${c[2]}</b><span>·</span><span>未做</span><b id="h-w0">${c[0]}</b>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="seg" id="filterSeg">
+        ${chips.map(([v, label, n]) => `<button data-filter="${v}" class="${filter === v ? 'on' : ''}">${label}<i>${n}</i></button>`).join('')}
+      </div>
+      <input class="search" id="searchInput" placeholder="搜题号或关键词，如：角动量、干涉、绝热…" value="${esc(query)}">
+      <button class="btn navy sm" data-act="random">随机抽一题</button>
+    </div>
+    <div class="secchips">${secChips}</div>
+    <div class="progress-line">
+      <div class="bar"><i id="progBarHome" style="width:${Math.round((c[1]+c[2])/TOTAL*100)}%"></i></div>
+      <span id="progTextHome">已做 ${c[1]+c[2]} / ${TOTAL}</span>
+    </div>
+
+    <div id="listWrap"></div>
+    <div class="foot">
+      <span>共 ${TOTAL} 题 · 源自《大学物理期末复习题-题目与解析》</span>
+      <button class="linkbtn" data-act="reset">清空全部记录与笔记</button>
+    </div>`;
+
+  updateList();
+  updateTopStat();
+}
+
+function matches(it){
+  if (secFilter && it.secId !== secFilter) return false;
+  if (filter !== 'all' && String(statusOf(it.id)) !== filter) return false;
+  if (query){
+    const q = query.trim().toLowerCase();
+    const hay = (it.no + ' ' + it.title + ' ' + it.secName + ' ' + it.plain).toLowerCase();
+    if (hay.indexOf(q) < 0) return false;
+  }
+  return true;
+}
+
+function probCardHTML(it){
+  const st = statusOf(it.id);
+  const hasNote = !!(S.notes[it.id] && S.notes[it.id].trim());
+  return `<article class="p-card st${st}" data-id="${it.id}">
+    <div class="p-head">
+      <span class="no">${it.no}</span>
+      <span class="p-title">${it.title}</span>
+      <span class="grow"></span>
+      <span class="st-toggle">
+        <button class="stbtn ${st === 1 ? 'on1' : ''}" data-st="1" data-id="${it.id}" title="标记已会">已会</button>
+        <button class="stbtn ${st === 2 ? 'on2' : ''}" data-st="2" data-id="${it.id}" title="标记需复习">需复习</button>
+      </span>
+      <button class="notebtn ${hasNote ? 'has' : ''}" data-note="${it.id}" title="记笔记">笔记</button>
+    </div>
+    <div class="prob-body">${it.html}${figHTML(it)}${optsHTML(it, false, null)}</div>
+    <div class="reveal-row"><button class="btn sm" data-reveal="${it.id}">看答案与解析</button></div>
+    <div class="sol-wrap">${it.solHTML}</div>
+    <div class="note-wrap"><textarea data-noteinput="${it.id}" placeholder="写下思路、易错点、答案要点…（自动保存）">${esc(S.notes[it.id] || '')}</textarea></div>
+  </article>`;
+}
+
+function updateList(){
+  const wrap = document.getElementById('listWrap');
+  if (!wrap) return;
+  let html = '';
+  let shown = 0;
+  SECTIONS.forEach(sec => {
+    const list = sec.items.filter(matches);
+    if (!list.length) return;
+    shown += list.length;
+    html += `<div class="sec-head">
+        <span class="num">${sec.num}</span>
+        <h2>${sec.name}</h2>
+        <span class="meta">${list.length} 题 / ${sec.items.length} 题</span>
+      </div>
+      ${sec.intro ? `<div class="sec-intro">${renderMath(sec.intro)}</div>` : ''}`;
+    html += list.map(it => probCardHTML(it)).join('');
+  });
+  if (!shown){
+    html = '<div class="empty-tip">没有符合条件的题目。换个筛选条件，或清空搜索词试试。</div>';
+  }
+  wrap.innerHTML = html;
+}
+
+function updateTopStat(){
+  const c = counts();
+  const el = document.getElementById('topStat');
+  if (el) el.textContent = '已会 ' + c[1] + ' / ' + TOTAL;
+  const h1 = document.getElementById('h-w1'); if (h1) h1.textContent = c[1];
+  const h2 = document.getElementById('h-w2'); if (h2) h2.textContent = c[2];
+  const h0 = document.getElementById('h-w0'); if (h0) h0.textContent = c[0];
+  const bar = document.getElementById('progBarHome');
+  const txt = document.getElementById('progTextHome');
+  if (bar){ bar.style.width = Math.round((c[1] + c[2]) / TOTAL * 100) + '%'; }
+  if (txt){ txt.textContent = '已做 ' + (c[1] + c[2]) + ' / ' + TOTAL; }
+  document.querySelectorAll('#filterSeg button').forEach(b => {
+    const v = b.dataset.filter;
+    const n = v === 'all' ? TOTAL : c[+v];
+    b.innerHTML = (v === 'all' ? '全部' : v === '0' ? '未做' : v === '1' ? '已会' : '需复习') + '<i>' + n + '</i>';
+  });
+  document.querySelectorAll('.secchip').forEach(chip => {
+    const sec = SECBYID[chip.dataset.sec];
+    if (!sec) return;
+    const st = secStats(sec);
+    const span = chip.querySelector('span:last-child');
+    if (span) span.textContent = st.c1 + '/' + st.n;
+  });
+}
+
+function patchCard(id){
+  const st = statusOf(id);
+  document.querySelectorAll('.p-card[data-id="' + id + '"]').forEach(card => {
+    card.classList.remove('st0', 'st1', 'st2');
+    card.classList.add('st' + st);
+    card.querySelectorAll('.stbtn').forEach(b => {
+      b.classList.toggle('on1', st === 1 && b.dataset.st === '1');
+      b.classList.toggle('on2', st === 2 && b.dataset.st === '2');
+    });
+  });
+  updateTopStat();
+}
+
+function setStatus(id, val){
+  const cur = statusOf(id);
+  S.st[id] = (cur === val) ? 0 : val;
+  save();
+  if (curView === 'home') patchCard(id);
+}
+
+/* =========================================================
+   刷题视图
+   ========================================================= */
+let drill = null;
+
+function buildQueue(scope, order){
+  let arr = scope === 'all' ? ALL.slice() : SECBYID[scope].items.slice();
+  if (order === 'rand'){
+    for (let k = arr.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [arr[k], arr[j]] = [arr[j], arr[k]]; }
+  }
+  return arr.map(it => it.id);
+}
+function startDrill(scope, order, ids){
+  drill = {
+    scope: scope || 'all', order: order || 'seq',
+    ids: ids || buildQueue(scope || 'all', order || 'seq'),
+    i: 0, counts: { 1:0, 2:0 }, failed: [], picked: null, revealed: false
+  };
+  go('drill');
+}
+function drillResetQ(){ drill.picked = null; drill.revealed = false; }
+
+function renderDrill(){
+  const root = document.getElementById('view-drill');
+  if (!drill){ root.innerHTML = `<div class="card" style="margin-top:26px;text-align:center;padding:44px 20px">
+      <p style="color:var(--ink2);margin:0 0 16px">还没开始刷题</p>
+      <button class="btn navy" data-act="drill-all">从第 1 题开始</button></div>`; return; }
+
+  const total = drill.ids.length;
+  const scopeOpts = ['<option value="all"' + (drill.scope === 'all' ? ' selected' : '') + '>全部章节</option>']
+    .concat(SECTIONS.map(s => `<option value="${s.id}"${drill.scope === s.id ? ' selected' : ''}>${s.num} · ${s.name}</option>`)).join('');
+  const bar = `<div class="toolbar">
+      <select class="sel" id="drillScope">${scopeOpts}</select>
+      <select class="sel" id="drillOrder">
+        <option value="seq"${drill.order === 'seq' ? ' selected' : ''}>按顺序</option>
+        <option value="rand"${drill.order === 'rand' ? ' selected' : ''}>随机打乱</option>
+      </select>
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" data-act="drill-restart">重开本轮</button>
+    </div>`;
+
+  if (drill.i >= total){
+    root.innerHTML = bar + `<div class="card"><div class="done-wrap">
+        <h3>本轮刷完</h3>
+        <p>共 ${total} 题${drill.failed.length ? '，其中 ' + drill.failed.length + ' 题标了“需复习”，建议隔一会儿再过一遍。' : '，全部一次拿下。'}</p>
+        <div class="done-stats">
+          <div class="s1"><b>${drill.counts[1]}</b>已会</div>
+          <div class="s2"><b>${drill.counts[2]}</b>需复习</div>
+        </div>
+        <div class="done-btns">
+          ${drill.failed.length ? `<button class="btn navy" data-act="drill-failed">只刷需复习的（${drill.failed.length}）</button>` : ''}
+          <button class="btn" data-act="drill-restart">再刷一轮</button>
+          <button class="btn ghost" data-act="go-home">回题库</button>
+        </div>
+      </div></div>
+      <div class="kbd-hint"><span><kbd>1</kbd> 已会并下一题</span><span><kbd>2</kbd> 需复习并下一题</span><span><kbd>←</kbd><kbd>→</kbd> 切换</span></div>`;
+    return;
+  }
+
+  const it = BYID[drill.ids[drill.i]];
+  const st = statusOf(it.id);
+  const hasNote = !!(S.notes[it.id] && S.notes[it.id].trim());
+  const pct = Math.round(drill.i / total * 100);
+  const picked = drill.picked;
+  const showSol = drill.revealed || picked != null;
+  let fb = '';
+  if (it.mcq && picked != null){
+    const ok = picked === it.ansIdx;
+    fb = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '✔ 答对了' : '✘ 答错了，正确答案是 (' + LETTERS[it.ansIdx] + ')'}</div>`;
+  }
+
+  root.innerHTML = bar + `
+    <div class="drill-progress">
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <span>第 ${drill.i + 1} / ${total} 题</span>
+    </div>
+    <div class="card drill-card">
+      <div class="drill-head">
+        <span class="badge b-0" style="background:#fbf8f0">第 ${it.secNum} 章</span>
+        <span class="no">${it.no}</span>
+        ${badgeHTML(st)}
+        <span style="flex:1"></span>
+        <button class="notebtn ${hasNote ? 'has' : ''}" data-note="${it.id}" title="记笔记">笔记</button>
+      </div>
+      <h2 class="drill-title">${it.title}</h2>
+      <div class="drill-body prob-body">${it.html}${figHTML(it)}${optsHTML(it, !!it.mcq, picked)}</div>
+      ${fb}
+      ${!it.mcq && !drill.revealed ? `<div class="reveal-row"><button class="btn sm" data-act="drill-reveal">显示解析与答案</button></div>` : ''}
+      <div class="sol-wrap${showSol ? ' on' : ''}">${it.solHTML}</div>
+      <div class="note-wrap"><textarea data-noteinput="${it.id}" placeholder="草稿思路、卡住的步骤、答案要点…（自动保存）">${esc(S.notes[it.id] || '')}</textarea></div>
+      <div class="drill-foot">
+        <button class="stbtn" style="padding:8px 14px;font-size:13px" data-drill="1" title="已会并进入下一题">✓ 已会 <span style="opacity:.55">(1)</span></button>
+        <button class="stbtn" style="padding:8px 14px;font-size:13px" data-drill="2" title="需复习并进入下一题">↻ 需复习 <span style="opacity:.55">(2)</span></button>
+        <span class="sp"></span>
+        <button class="btn ghost sm" data-act="drill-prev" ${drill.i === 0 ? 'disabled' : ''}>← 上一题</button>
+        <button class="btn ghost sm" data-act="drill-next">下一题 →</button>
+      </div>
+    </div>
+    <div class="kbd-hint">
+      <span><kbd>1</kbd> 已会并下一题</span><span><kbd>2</kbd> 需复习并下一题</span>${it.mcq ? '<span>点击选项即可自测</span>' : '<span><kbd>3</kbd> 显示解析</span>'}<span><kbd>←</kbd><kbd>→</kbd> 切换题目</span><span>标记会保存到题库</span>
+    </div>`;
+}
+
+function drillMark(val){
+  if (!drill || drill.i >= drill.ids.length) return;
+  const id = drill.ids[drill.i];
+  S.st[id] = val;
+  if (val === 2 && drill.failed.indexOf(id) < 0) drill.failed.push(id);
+  drill.counts[val]++;
+  save();
+  drill.i++;
+  drillResetQ();
+  renderDrill();
+  updateTopStat();
+}
+function drillNav(d){
+  if (!drill) return;
+  const n = drill.i + d;
+  if (n < 0) return;
+  drill.i = Math.min(n, drill.ids.length);
+  drillResetQ();
+  renderDrill();
+}
+
+/* =========================================================
+   知识点视图
+   ========================================================= */
+function renderKnow(){
+  const c = counts();
+  const chap = KNOW.map((k, i) => `
+    <details class="k-card"${i === 0 ? ' open' : ''}>
+      <summary>
+        <span class="k-num">${k.num}</span>
+        <h3>${k.name}</h3>
+        <span class="meta">${k.items.length} 条<svg width="10" height="10" viewBox="0 0 10 10" style="display:none"></svg><span class="caret">▶</span></span>
+      </summary>
+      <div class="k-body">${k.items.map(h => `<div class="k-item">${renderMath(h)}</div>`).join('')}</div>
+    </details>`).join('');
+
+  const t1 = `<details class="k-card">
+    <summary><span class="k-num">表</span><h3>常用转动惯量速查</h3><span class="meta">10 条<span class="caret">▶</span></span></summary>
+    <div class="k-body">
+      <table class="xtable"><tr><th style="width:38%">刚体</th><th style="width:32%">转轴</th><th>转动惯量</th></tr>
+      ${KT1.map(r => `<tr><td>${renderMath(r[0])}</td><td>${renderMath(r[1])}</td><td>${renderMath(r[2])}</td></tr>`).join('')}
+      </table>
+      <p class="tbl-note">依原资料表 3-1 及例 3-1 结论整理。</p>
+    </div></details>`;
+
+  const t2 = `<details class="k-card">
+    <summary><span class="k-num">表</span><h3>质点运动 vs 刚体定轴转动 对照</h3><span class="meta">8 条<span class="caret">▶</span></span></summary>
+    <div class="k-body">
+      <table class="xtable"><tr><th>质点运动</th><th>刚体定轴转动</th></tr>
+      ${KT2.map(r => `<tr><td>${renderMath(r[0])}</td><td>${renderMath(r[1])}</td></tr>`).join('')}
+      </table>
+    </div></details>`;
+
+  const mist = `<details class="k-card" open>
+    <summary><span class="k-num">⚠</span><h3>易错点速记（考前最后十分钟）</h3><span class="meta">6 条<span class="caret">▶</span></span></summary>
+    <div class="k-body">
+      <table class="xtable"><tr><th style="width:150px">章节</th><th>最易错的地方与正确做法</th></tr>
+      ${MIST.map(r => `<tr><td>${r[0]}</td><td>${renderMath(r[1])}</td></tr>`).join('')}
+      </table>
+    </div></details>`;
+
+  document.getElementById('view-know').innerHTML = `
+    <section class="hero">
+      <p class="eyebrow">知识点 · 力学部分</p>
+      <h1>先过一遍<em>骨架</em>，再去做题。</h1>
+      <p class="lead">质点运动学、动量·功和能·角动量、刚体定轴转动三章知识点，外加两张速查表和六条易错点，全部来自你的复习资料。左侧进度：已会 ${c[1]} / ${TOTAL}。</p>
+      <div class="strip"><span>知识点</span><b>3 章</b><span>·</span><span>速查表</span><b>2 张</b><span>·</span><span>易错点</span><b>6 条</b></div>
+    </section>
+    ${chap}${t1}${t2}${mist}`;
+}
+
+/* =========================================================
+   事件
+   ========================================================= */
+let noteTimer = null;
+
+document.addEventListener('click', e => {
+  const t = e.target;
+
+  const optEl = t.closest('[data-opt]');
+  if (optEl && curView === 'drill' && drill && drill.i < drill.ids.length){
+    const it = BYID[drill.ids[drill.i]];
+    if (it && it.mcq && drill.picked == null){
+      drill.picked = +optEl.dataset.opt;
+      renderDrill();
+    }
+    return;
+  }
+
+  const revBtn = t.closest('[data-reveal]');
+  if (revBtn){
+    const card = revBtn.closest('.p-card');
+    if (card) card.classList.add('sol-open');
+    return;
+  }
+
+  const act = t.closest('[data-act]');
+  if (act){
+    const a = act.dataset.act;
+    if (a === 'random'){ startDrill('all', 'rand'); }
+    else if (a === 'drill-all'){ startDrill('all', 'seq'); }
+    else if (a === 'drill-restart'){ startDrill(drill.scope, drill.order); }
+    else if (a === 'drill-failed'){ startDrill(drill.scope, drill.order, drill.failed.slice()); }
+    else if (a === 'drill-prev'){ drillNav(-1); }
+    else if (a === 'drill-next'){ drillNav(1); }
+    else if (a === 'drill-reveal'){ drill.revealed = true; renderDrill(); }
+    else if (a === 'go-home'){ go('home'); }
+    else if (a === 'reset'){
+      if (confirm('确定要清空全部“已会 / 需复习”标记和笔记吗？此操作不可恢复。')){
+        S = { st:{}, notes:{} }; save();
+        filter = 'all'; secFilter = null; query = '';
+        renderHome();
+      }
+    }
+    return;
+  }
+
+  const filterBtn = t.closest('[data-filter]');
+  if (filterBtn){
+    filter = filterBtn.dataset.filter;
+    document.querySelectorAll('#filterSeg button').forEach(b => b.classList.toggle('on', b === filterBtn));
+    updateList();
+    return;
+  }
+
+  const secChip = t.closest('[data-sec]');
+  if (secChip){
+    secFilter = (secFilter === secChip.dataset.sec) ? null : secChip.dataset.sec;
+    document.querySelectorAll('.secchip').forEach(c => c.classList.toggle('on', c.dataset.sec === secFilter));
+    updateList();
+    return;
+  }
+
+  const stBtn = t.closest('[data-st]');
+  if (stBtn){
+    const id = stBtn.dataset.id, val = +stBtn.dataset.st;
+    setStatus(id, val);
+    if (filter !== 'all' && String(statusOf(id)) !== filter) updateList();
+    return;
+  }
+
+  const noteBtn = t.closest('[data-note]');
+  if (noteBtn){
+    const card = noteBtn.closest('.p-card') || noteBtn.closest('.drill-card');
+    if (card){
+      card.classList.toggle('note-open');
+      const ta = card.querySelector('textarea');
+      if (ta && card.classList.contains('note-open')) ta.focus();
+    }
+    return;
+  }
+
+  const drillBtn = t.closest('[data-drill]');
+  if (drillBtn){ drillMark(+drillBtn.dataset.drill); return; }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'searchInput'){
+    query = t.value;
+    const pos = t.selectionStart;
+    updateList();
+    const inp = document.getElementById('searchInput');
+    if (inp){ inp.focus(); try { inp.setSelectionRange(pos, pos); } catch(err){} }
+    return;
+  }
+  if (t.dataset && t.dataset.noteinput){
+    const id = t.dataset.noteinput;
+    S.notes[id] = t.value;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(save, 300);
+    const btn = t.closest('.p-card, .drill-card').querySelector('.notebtn');
+    if (btn) btn.classList.toggle('has', !!t.value.trim());
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'drillScope' && drill){
+    startDrill(e.target.value, drill.order);
+  } else if (e.target.id === 'drillOrder' && drill){
+    startDrill(drill.scope, e.target.value);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (curView !== 'drill' || !drill) return;
+  const tag = e.target && e.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === '1'){ e.preventDefault(); drillMark(1); }
+  else if (e.key === '2'){ e.preventDefault(); drillMark(2); }
+  else if (e.key === '3'){
+    const it = BYID[drill.ids[drill.i]];
+    if (drill.i < drill.ids.length && it && !it.mcq && !drill.revealed){ e.preventDefault(); drill.revealed = true; renderDrill(); }
+  }
+  else if (e.key === 'ArrowRight'){ e.preventDefault(); drillNav(1); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); drillNav(-1); }
+});
+
+/* =========================================================
+   启动
+   ========================================================= */
+renderHome();
+</script>
+</body>
+</html>
