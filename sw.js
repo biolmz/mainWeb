@@ -1,13 +1,13 @@
 // sw.js — 站点 Service Worker
 //
 // 缓存策略：
-//   1. 页面导航（HTML）：网络优先，离线时回退缓存或 /offline.html
+//   1. 页面导航（HTML）：缓存优先 + 后台更新，离线时回退 /offline.html
 //   2. files.json：网络优先，保证资料列表始终是最新的
 //   3. 其他同源静态资源：缓存优先并后台更新（stale-while-revalidate）
 //
 // 修改本文件或需要强制刷新缓存时，递增 CACHE_VERSION 即可。
 
-const CACHE_VERSION = 'lmz-site-v2';
+const CACHE_VERSION = 'lmz-site-v3';
 const OFFLINE_URL = '/offline.html';
 
 // 安装时预缓存的核心页面（单个失败不影响整体安装）
@@ -85,9 +85,28 @@ self.addEventListener('fetch', event => {
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
-    // 页面导航
+    // 页面导航：缓存优先 + 后台更新（stale-while-revalidate），离线时回退 /offline.html
+    // 部署新版本后，用户第一次重访可能拿到旧页面，但新版本已在后台写入缓存，下次访问即为新版。
+    // 需要立即生效时递增 CACHE_VERSION。
     if (request.mode === 'navigate') {
-        event.respondWith(networkFirst(request, OFFLINE_URL));
+        event.respondWith((async () => {
+            const cache = await caches.open(CACHE_VERSION);
+            const cached = await cache.match(request);
+            const network = fetch(request)
+                .then(response => {
+                    if (response && response.ok) {
+                        cache.put(request, response.clone());
+                    }
+                    return response;
+                })
+                .catch(() => null);
+            event.waitUntil(network.catch(() => {}));
+            if (cached) return cached;
+            const fresh = await network;
+            if (fresh) return fresh;
+            const offline = await cache.match(OFFLINE_URL);
+            return offline || Response.error();
+        })());
         return;
     }
 
